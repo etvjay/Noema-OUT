@@ -1,0 +1,1 @@
+{"description":"Noema on TapeOut submission pack. Root package exists only so pnpm links the two undeclared imports the demo needs: viem (imported by the vendored noema-core package) and canonicalize (imported by phase3). See README.","devDependencies":{"canonicalize":"2.1.0","viem":"2.55.13"},"name":"noema-out","packageManager":"pnpm@11.19.0","private":true,"version":"0.0.0"}

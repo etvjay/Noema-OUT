@@ -1,5 +1,5 @@
 
- RUN  v3.2.7 <repo>/phase5
+ RUN  v3.2.7 /phase5
 
  ✓ tests/tamper.test.ts (9 tests) 307ms
  ✓ tests/pins.test.ts (5 tests) 18ms

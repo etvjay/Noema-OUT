@@ -3,7 +3,7 @@
 > vitest run
 
 
- RUN  v3.2.7 <repo>/phase6/evidence/clean-copy/phase6
+ RUN  v3.2.7 /phase6/evidence/clean-copy/phase6
 
  ✓ tests/encoding.test.ts (6 tests) 52ms
  ✓ tests/readonly-rpc.test.ts (13 tests) 79ms

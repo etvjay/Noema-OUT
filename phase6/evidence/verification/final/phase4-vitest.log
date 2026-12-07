@@ -1,5 +1,5 @@
 
- RUN  v3.2.4 <repo>/phase4
+ RUN  v3.2.4 /phase4
 
  ✓ tests/proof-availability.test.ts (19 tests) 192ms
  ❯ tests/manifest.test.ts (16 tests | 1 failed) 2055ms

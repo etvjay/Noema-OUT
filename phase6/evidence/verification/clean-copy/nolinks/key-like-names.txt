@@ -1,1 +1,1 @@
-<repo>/phase2/publish/wallet.key
+/phase2/publish/wallet.key

@@ -1,5 +1,5 @@
 
- RUN  v3.2.4 <repo>/phase3
+ RUN  v3.2.4 /phase3
 
  ✓ tests/capsule.test.ts (12 tests) 21ms
  ✓ tests/observations.test.ts (5 tests) 48ms

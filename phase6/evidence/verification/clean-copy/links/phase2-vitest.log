@@ -1,5 +1,5 @@
 
- RUN  v3.2.7 <repo>/phase6/evidence/clean-copy/phase2
+ RUN  v3.2.7 /phase6/evidence/clean-copy/phase2
 
  ✓ phase2.test.ts (12 tests) 11ms
 

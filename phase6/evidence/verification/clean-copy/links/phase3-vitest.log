@@ -1,5 +1,5 @@
 
- RUN  v3.2.4 <repo>/phase6/evidence/clean-copy/phase3
+ RUN  v3.2.4 /phase6/evidence/clean-copy/phase3
 
  ✓ tests/capsule.test.ts (12 tests) 40ms
  ✓ tests/replay.test.ts (10 tests) 322ms

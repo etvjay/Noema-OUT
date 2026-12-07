@@ -297,7 +297,7 @@ possible, so it cannot drift from the one source of truth).
   its own `package.json`/`tsconfig.json`/`vitest.config.ts` purely to make the existing `.ts` files
   type-checkable and runnable against the real sources; a small set of Node module-resolution
   symlinks for shared dependencies (`@noema/*`, `@tapeout/*`, `viem`, `zod`, `canonicalize`) was
-  added at the workspace root (`<repo>/node_modules/`, a sibling of
+  added at the workspace root (`/noema-tapeout/node_modules/`, a sibling of
   `tapeout/`, `noema-private/`, and `phase1/`, not inside any of them) because Node's module
   resolution walks up from the *importing file's own directory*, and those packages' source files
   live inside `tapeout/`; nothing inside `tapeout/` or `noema-private/` was written to or edited.

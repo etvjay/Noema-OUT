@@ -1,6 +1,6 @@
 TSC_EXIT=0
 
- RUN  v3.2.4 <repo>/phase1
+ RUN  v3.2.4 /phase1
 
  ✓ phase1.test.ts (37 tests) 387ms
 

@@ -1,5 +1,5 @@
 
- RUN  v3.2.7 <repo>/phase6
+ RUN  v3.2.7 /phase6
 
  ✓ tests/readonly-rpc.test.ts (13 tests) 108ms
  ✓ tests/xlayer-readonly.test.ts (13 tests) 183ms

@@ -1,0 +1,4 @@
+packages:
+  - 'tapeout/vendor/noema/packages/*'
+  - 'tapeout/adapters/tapeout'
+  - 'tapeout/packages/evidence-capsules'
