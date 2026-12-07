@@ -3,7 +3,9 @@
 Companion to `VIDEO-SCRIPT.md` (the narration). This list is the camera plan:
 scene, on-screen action, exact URL or command, narration pointer, seconds.
 Verified end to end on the current build, 2026-12-07 ~15:05 WAT, from a fresh
-production build. Do not record video from this file; record it yourself.
+production build. Re-verified 2026-12-07 ~16:30 WAT against HEAD `c745a94`
+for the two changes below only (USDY v2 capsule now served; `/showcase`
+added): every other scene re-checked from the files and unchanged. Do not record video from this file; record it yourself.
 
 ## Setup (before you record)
 
@@ -113,10 +115,16 @@ for all eight served documents.
   5. `/capsules/0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212`
      — the capsule page verifies on open: PASS, roots matching the seal.
 - Narration: script Scene 3. Do not read the superseded Scene 3.
-- Do NOT open the USDY capsule page on camera: it FAILs honestly at
-  schema.parse (the sealed object uses identifier schemes outside the
-  vendored kernel; the seal itself replays PASS). The NVDAX capsule is the
-  shot. The USDY v2 re-seal is a separate lane.
+- The USDY v2 capsule page MAY be opened on camera (re-sealed 2026-12-07,
+  commit `58336b1`): `/capsules/0x20144297bfecf11c5565bad2a12f71c12614295d3399f76c7e6bb9075fcce7f1`
+  verifies PASS on open (22/22). The workbench serves the v2 bundle from
+  `tapeout/apps/web/src/data/usdy-capsule.json` (integrity capsuleRoot
+  `0x20144297…`, predecessor the v1 root `0xd23f1f3c…`); the NVDAX capsule
+  above is still the main capsule shot — USDY v2 is an optional second.
+  Do NOT open the USDY **v1** capsule page
+  (`/capsules/0xd23f1f3c8656aeb5ae70db8122ce58d3c168db4559b46f388d1fb4dec4c08a81`):
+  it still FAILs honestly at schema.parse (superseded; kept so the
+  supersession stays checkable). The v1 seal itself replays PASS.
 
 ### Scene 4 — Checkable (1:10–1:35, 25 s)
 
@@ -152,6 +160,13 @@ for all eight served documents.
      CONFLICTING claims still open".
   2. Click through to the NVDAX object page and open the Evaluate panel:
      it shows the full input breakdown and why the verdict is 0.
+  3. Optional beat, same 25 s (swap for step 2 if short on time, do not
+     extend the scene): `/showcase` — the listing-gate walkthrough. It
+     opens on XAUT first (verdict 1, ACCEPT), then switch to NVDAX
+     (verdict 0, REFUSE, with the named reasons: the two CONFLICTING
+     claims and the PoR gap ~947,000). Live eval in the browser; if the
+     endpoint does not answer, the page falls back to the last-verified
+     verdict — say so on camera, do not edit the output.
 - Narration: script Scene 6. Say the zeros are the verdicts, not circuit
   failures (every circuit returns 1 on all-ones inputs). Say nothing is
   signed, nothing is sent, no fee is paid.
@@ -170,15 +185,19 @@ for all eight served documents.
 
 ### Scene 8 — What is not done (2:45–2:55, 10 s)
 
-- On screen: slide — open items (USDY capsule page, nothing on DeWEB yet,
+- On screen: slide — open items (nothing on DeWEB yet,
   pins still in-repo, PoR gap ~947,000 unexplained, attestation signature
   UNVERIFIED, factory provenance WAIVED not PASS) and the repository link.
+  The USDY capsule page is NOT on this list any more: the v2 re-seal
+  (`58336b1`) made it PASS, and the v1 page is kept only as the superseded
+  record.
 - Narration: script Scene 8. Six circuits are live (circuitId 1 is the AND
   demo; circuits 2–6 are the verdict circuits).
 
 ## Do not show on camera
 
-- The USDY capsule page (honest FAIL; NVDAX is the capsule shot).
+- The USDY **v1** capsule page (honest FAIL; superseded by v2 — the v2 page
+  at `/capsules/0x20144297…` PASSes and may be shown, Scene 3).
 - The old `phase6/` live demo (checks the evaluation processor's XOR
   circuit 1; not a Noema verdict).
 - The demo/synthetic object (`obj:demo-custody-bond`) — Scene 3 is the real
