@@ -2,7 +2,7 @@
 
 Noema on TapeOut, 2026-12-07. Deadline: **7 Dec 2026 23:59 UTC (8 Dec 00:59 WAT)**.
 This file is the only thing Jason has to approve to unblock the filing.
-Each item shows the draft text exactly as it stands in `verification/demo/SUBMISSION.md`,
+Each item shows the draft text exactly as it stands in `docs/submission.md`,
 what is still missing, and a box to mark. Nothing here invents a price, a team
 name, or a validated customer — where the draft says "not set", it stays "not
 set" until Jason writes something in.
@@ -117,7 +117,7 @@ Facts, verified:
   (`phase13-deweb/REPO-PUSH-CHECKLIST.md`) has the exclusion check
   (`find . -name wallet.key` must print nothing).
 - The §7.4 subset is defined in `verification/demo/PHASE6.md` §7.4 (tapeout subset,
-  `docs/PHASE0.md`, `packages/object-model/`–`packages/replay-demo/`, `verification/demo/`).
+  `docs/foundation.md`, `packages/object-model/`–`packages/replay-demo/`, `verification/demo/`).
 
 Decisions needed — three boxes, one per question:
 
@@ -131,9 +131,9 @@ Decisions needed — three boxes, one per question:
 
 ## 6. Video — SUBMISSION.md §8
 
-Nothing is recorded yet. The shot list (`verification/demo/VIDEO-SHOT-LIST.md`,
+Nothing is recorded yet. The shot list (`docs/video-shot-list.md`,
 2m 55s, scenes verified) and the single-session checklist
-(`verification/demo/RECORD-CHECKLIST.md`) are ready. Recording is Jason-only.
+(`docs/record-checklist.md`) are ready. Recording is Jason-only.
 
 - [ ] **YES** — I will record from the shot list, upload unlisted, and
       paste the link into §8. (About 30 minutes.)
@@ -206,7 +206,7 @@ field when pasting.
 
 ## What happens after this file is marked
 
-1. The marked boxes are copied verbatim into `verification/demo/SUBMISSION.md`,
+1. The marked boxes are copied verbatim into `docs/submission.md`,
    replacing the five `[TODO: Jason]` fields.
 2. If item 7 is YES and the OKB lands, the DeWEB publish runs and §7 is
    updated with the `tape://` link.
@@ -214,5 +214,5 @@ field when pasting.
    enforced), the O2 pin text is published with it, and §7 is updated
    with the repo URL.
 4. If item 6 is YES and the video link is pasted, §8 is filled.
-5. Jason files the form. Status line in `SUBMISSION.md` changes from
+5. Jason files the form. Status line in `docs/submission.md` changes from
    "draft for Jason. Not submitted." to submitted, with the time.

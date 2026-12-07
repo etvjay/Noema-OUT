@@ -3,7 +3,7 @@
 Do not publish without main-agent approval. Cost: $0 (text in a public repo README).
 Venue: the public submission repository Jason creates (GitHub App token cannot create
 repos — Jason creates it, connector pushes), plus the same text in the submission form's
-repo link. Until this is published, the pins live in-repo only (`phase5/src/pins.ts`)
+repo link. Until this is published, the pins live in-repo only (`packages/replay-demo/src/pins.ts`)
 and a consistent rewrite of capsule + roots + receipt passes internal checks.
 
 ## Exact text to publish — obj:nvdax-2026 v6 (CURRENT)

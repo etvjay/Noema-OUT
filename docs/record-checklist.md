@@ -1,6 +1,6 @@
 # Recording checklist — Noema on TapeOut (one session, ≤ 3 min)
 
-Shot list: `VIDEO-SHOT-LIST.md`. Script: `VIDEO-SCRIPT.md`. Record it yourself;
+Shot list: `docs/video-shot-list.md`. Script: `docs/video-script.md`. Record it yourself;
 nothing here records anything. Total target 2 m 55 s. If it runs long, **cut
 Scene 5 first**.
 
@@ -57,7 +57,7 @@ npx -y serve@14.2.1 -l 3101
 - [ ] **Scene 4 (1:10–1:35)** — terminal in `phase9/`:
       `npx tsx cli/replay-capsule.ts` (PASS 22/22 unpinned), then
       `npx tsx cli/demo.ts` (24/24 PASS pinned). Tamper beat — no CLI for it in
-      `phase9/` (only `tests/tamper.test.ts`); run it from `packages/replay-demo/` instead:
+      `phase9/` (only `packages/replay-demo/tests/tamper.test.ts`); run it from `packages/replay-demo/` instead:
       `npm run replay -- --tamper=forged --pinned` (exit 1 by design: passes
       internal checks, FAILs against the pins). Say the pins still sit in this
       repository, not external.
@@ -90,8 +90,8 @@ npx -y serve@14.2.1 -l 3101
 
 - [ ] Runtime ≤ 3:00 (target 2:55). If over, cut Scene 5 first, re-check total.
 - [ ] Upload as **unlisted**.
-- [ ] Paste the link into `SUBMISSION.md` section 8.
-- [ ] State the live-verdict status as recorded in `SUBMISSION.md` section 11:
+- [ ] Paste the link into `docs/submission.md` section 8.
+- [ ] State the live-verdict status as recorded in `docs/submission.md` section 11:
       the five digits (NVDAX 0, OUSG 0, NVDAON 0, USDY 0, XAUT 1) and the
       endpoint actually used (public `rpc.xlayer.tech` or the Alchemy host).
 - [ ] Do NOT commit anything from this session; recording is Jason-only.

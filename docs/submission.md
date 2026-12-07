@@ -141,7 +141,7 @@ How to run it: see `README.md`, section "Run it".
 
 **[DRAFT — for Jason to approve; the TODO field above stays unfilled until he confirms.]** Existing-project status, as the evidence stands: Noema (upstream `etvjay/Noema`) was created 14 August 2026; the TapeOut Accelerate event opened 16 October 2026. Noema is therefore an existing project under the event rules, and only the new work in the event window is judged. The new work is the additions list below (Phases 0–13, 1–7 December 2026): the Economic Object was re-created natively in TapeOut terms on X Layer rather than vendored in — five real assets sealed as Economic Objects with predecessor-chained Evidence Capsules, six live circuits on our own processor (one mechanism demo, five per-object verdicts), a live evaluator, an MCP server, and a scheduled re-reader. None of that existed before the event window: the pre-existing components listed below are the vendored kernel, the v2 capsule, the adapter, and the workbench shell, all read-only inputs to the new work. Category: Tool (see the one-line description and §12).
 
-These components existed before Phase 1 began. This build reads them and does not change them (`docs/PHASE0.md`, section 3):
+These components existed before Phase 1 began. This build reads them and does not change them (`docs/foundation.md`, section 3):
 
 - The Economic Object reducer, schemas, and mandate logic in the upstream Noema packages, vendored from https://github.com/etvjay/Noema at commit `d8a2cc388f1d4b82d1bb71328aa366d8628c3913` (snapshot dated 16 November 2026).
 - Evidence Capsule v2 and its replay (`tapeout/packages/evidence-capsules/`).
@@ -149,7 +149,7 @@ These components existed before Phase 1 began. This build reads them and does no
 
 New work in this build. Files for each phase are dated 1 to 7 December 2026 (Phase 0 on 1 December; Phases 8–13 on 7 December):
 
-- **Phase 0.** The pinned record and entry criteria (`docs/PHASE0.md`).
+- **Phase 0.** The pinned record and entry criteria (`docs/foundation.md`).
 - **Phase 1.** The sample object, its evidence, and a capsule with recomputed roots. The live circuit was read, and it computes XOR.
 - **Phase 2.** A local AND circuit (two NAND gates). A dry run of publication on the processor. Two publication routes, both blocked at the time. A search over all 16 legitimate input and output encodings. None makes the XOR circuit match the mandate table on all four rows; the best matches three. Unblocked 7 Dec 2026 when Jason sent 0.13797730 BEM: the B1 route ran live — own Noema processor `0x7d846A3e…`, own Transistors `0xBE8fa0Be…`, circuit 1 published (tx `0x1aa85134…`, block 77871310), live eval AND. See §6.
 - **Phase 3.** Evidence Capsule v3 and a replay tool. Tamper tests: naive edit, consistent forgery, and eval-output edit.

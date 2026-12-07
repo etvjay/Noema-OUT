@@ -15,7 +15,7 @@ Noema keeps a checkable, time-stamped record of an asset. The record is the Econ
 
 A mandate (ALLOW, BLOCK, or CONDITIONAL) is one reader of the object. It is labelled `CONSUMER`. This build has one, a portfolio mandate. The object does not depend on it.
 
-The target users are portfolio and risk teams that decide whether to act on an asset they hold. The revenue model is not tested. See `verification/demo/SUBMISSION.md`.
+The target users are portfolio and risk teams that decide whether to act on an asset they hold. The revenue model is not tested. See `docs/submission.md`.
 
 ## What is verified, simulated, and blocked
 
@@ -25,7 +25,7 @@ The target users are portfolio and risk teams that decide whether to act on an a
 - **Blocked.** Publication needs 0.11 BEM, or 2 Transistors (id 0), in the publishing wallet. Neither is done. Nothing has been spent.
 - **Known failure.** The live circuit 1 computes XOR, not AND. The object does not use circuit 1.
 - **Waived.** Factory provenance. A waiver is not a check.
-- **Open.** One Phase 4 manifest check fails. See `verification/demo/FROZEN.md`, item O17.
+- **Open.** One Phase 4 manifest check fails. See `docs/frozen.md`, item O17.
 
 ## How to run the demo
 
@@ -58,13 +58,13 @@ Demo exit codes: 0 for PASS (a live DIFFERS result is reported), 1 for an offlin
 
 ## Tests
 
-Every suite passes except one Phase 4 test. It fails because its manifest does not list two prompt files that are on disk. Counts are in `verification/demo/FROZEN.md`, section 3.
+Every suite passes except one Phase 4 test. It fails because its manifest does not list two prompt files that are on disk. Counts are in `docs/frozen.md`, section 3.
 
 ## Read next
 
-- `verification/demo/SUBMISSION.md`: the submission text (draft).
-- `verification/demo/VIDEO-SCRIPT.md`: the demo video script.
-- `verification/demo/FROZEN.md`: frozen values and open items.
-- `packages/replay-demo/PHASE5.md`: the Economic Object demo and its findings.
+- `docs/submission.md`: the submission text (draft).
+- `docs/video-script.md`: the demo video script.
+- `docs/frozen.md`: frozen values and open items.
+- `packages/replay-demo/README.md`: the Economic Object demo and its findings.
 
-Licensing is not decided. See `verification/demo/SUBMISSION.md`, section 13.
+Licensing is not decided. See `docs/submission.md`, section 13.

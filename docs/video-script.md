@@ -12,10 +12,10 @@ Noema is the Economic Object: a checkable record of an asset with four parts (id
 
 1. Run `npm ci` once in `packages/replay-demo/` and in `phase9/` (and in `phase10/` if you run the MCP verify). Scenes 4 and 5 run from `phase9/` and `packages/replay-demo/`; Scenes 3 and 6 run from the workbench in a browser. Scene 6 needs network access.
 2. Run each command once, off camera. Scene 6 needs network access.
-3. Check that the five live verdicts show on the day (`/verdicts` compare view: NVDAX 0, OUSG 0, NVDAON 0, USDY 0, XAUT 1). The zeros are the verdicts, not failures. If an RPC does not answer, the panel shows unavailable rather than a stale verdict — say so on camera, do not edit the output. Then state that status in `SUBMISSION.md` section 11.
+3. Check that the five live verdicts show on the day (`/verdicts` compare view: NVDAX 0, OUSG 0, NVDAON 0, USDY 0, XAUT 1). The zeros are the verdicts, not failures. If an RPC does not answer, the panel shows unavailable rather than a stale verdict — say so on camera, do not edit the output. Then state that status in `docs/submission.md` section 11.
 4. Set the terminal to 16 point or larger, dark theme, 1920 by 1080. Clear the screen before each scene.
 5. Keep wallet files and anything under `packages/onchain-publish/publish/` off screen.
-6. Upload as unlisted. Paste the link into `SUBMISSION.md` section 8.
+6. Upload as unlisted. Paste the link into `docs/submission.md` section 8.
 
 ## Timeline
 
