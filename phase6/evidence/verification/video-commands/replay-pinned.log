@@ -1,0 +1,45 @@
+
+> phase5-economic-object-demo@0.0.0 replay
+> tsx cli/replay.ts --pinned
+
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+Capsule: ../phase3/phase3-capsule.json, sha256 a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3
+File matches recorded pin: yes
+Mode: the capsule as stored
+Pins compared: objectRoot 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd; capsuleRoot 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9
+
+PASS  envelope:schema  schemaVersion evidence-capsule/v3-noema-proposed, status PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD
+PASS  envelope:provenance-waived  state WAIVED, verified false, scope factory provenance only
+PASS  envelope:integrity-labels  capsuleDomain phase3:evidence-capsule-v3:v1, hashingVersion noema-hashing-v1, sealedScope every top-level field except integrity
+PASS  subject:object-root  re-derived 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd, capsule 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd
+PASS  subject:evidence-root  re-derived 0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a, capsule 0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a
+PASS  subject:identity  objectId obj:phase1-custody-bond-2026 v1
+PASS  receipt:verification-roots  receipt objectRoot and evidenceRoot compared with the re-derived roots
+PASS  evidence:section  evidence section re-derived from subject evidence and claims, compared as canonical JSON
+PASS  policy:decision-receipt  re-derived BLOCK with 7 reason codes, compared as canonical JSON
+PASS  policy:decision-label  re-derived BLOCK, capsule BLOCK
+PASS  policy:mandate-inputs  re-derived 0x01, capsule 0x01
+PASS  program:netlist-hex  capsule 0x0000000200000300000004000004, expected 0x0000000200000300000004000004
+PASS  program:gate-count  decoded 2 NAND records, capsule gateCount 2, nIn 2, nOut 1
+PASS  program:truth-table  re-evaluated 0x00->0x00 0x01->0x00 0x02->0x00 0x03->0x01
+PASS  execution:local-input  capsule 0x01, re-derived 0x01
+PASS  execution:local-output  re-evaluated 0x00, capsule 0x00
+PASS  execution:local-decoded  re-derived decodedAs BLOCK, capsule BLOCK, matchesPolicyDecision true
+PASS  execution:equivalence  re-derived equivalence true, capsule true
+PASS  execution:live-label  label LIVE_READ_RECORDED, matchesPhase3AndCircuit false
+PASS  execution:simulated-label  label SIMULATED, published false
+PASS  receipt:decision-receipt  capsule decision receipt compared with the re-derived receipt
+PASS  receipt:decision-hash  re-derived 0xe147e24bcc25e9e2baf960574598fbac780497d5d56787fcaa5079b07de5b9df, capsule 0xe147e24bcc25e9e2baf960574598fbac780497d5d56787fcaa5079b07de5b9df
+PASS  receipt:verification-hash  capsule 0x87065c4696f023fe2d07740ee930c8f37952e4608f9d1438010490f8c0d50bdb
+PASS  integrity:capsule-root  re-derived 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9, capsule 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9
+PASS  pin:object-root  pinned 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd, re-derived 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd
+PASS  pin:capsule-root  pinned 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9, re-derived 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9
+
+Not re-checked by replay:
+  - execution.liveRead: a recorded LIVE_READ observation. Replay checks its labels only, not the chain.
+  - execution.simulated: a recorded SIMULATED observation. Replay checks its labels only.
+  - receipt.verificationReceipt.overallStatus and checks: recorded verifier output. Replay does not re-run the verifier.
+  - subject.object and policy.mandate: raw inputs. Only a pinned objectRoot or capsuleRoot (ReplayOptions) detects a replaced input.
+  - provenance: the WAIVED label is checked, but factory provenance itself is not verified.
+
+OVERALL PASS (26/26 checks passed)

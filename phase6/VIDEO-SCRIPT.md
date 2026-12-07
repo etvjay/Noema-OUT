@@ -1,0 +1,74 @@
+# Demo video script: Noema on TapeOut
+
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+
+**Limit: three minutes or less** (event rule). At a steady pace the narration below runs about two minutes and fifty seconds. Read it aloud once before you record. If it runs long, cut scene 5 first.
+
+## The one line the video must land
+
+Noema is the Economic Object: a checkable record of an asset with four parts (identity, representation, rights and obligations, evidence and time). It is built for portfolio and risk teams. It uses TapeOut on X Layer for one live, read-only check. The mandate is one labelled reader of the object. It is not the product.
+
+## Before you record
+
+1. Run `npm ci` once in `phase5/` and in `phase6/`. Scenes 3 to 5 run from `phase5/`. Scene 6 runs from `phase6/`.
+2. Run each command once, off camera. Scene 6 needs network access.
+3. Check that the live check shows PASS for all six checks on the day. If it does not, do not edit the output. Record the offline part, and say what the live check showed. Then state that status in `SUBMISSION.md` section 11.
+4. Set the terminal to 16 point or larger, dark theme, 1920 by 1080. Clear the screen before each scene.
+5. Keep wallet files and anything under `phase2/publish/` off screen.
+6. Upload as unlisted. Paste the link into `SUBMISSION.md` section 8.
+
+## Timeline
+
+| Time | Scene | On screen | Narration |
+| --- | --- | --- | --- |
+| 0:00 to 0:15 | 1. Title | Title card: "Noema on TapeOut", subtitle "The Economic Object" | Scene 1 |
+| 0:15 to 0:35 | 2. Problem | Title card with the problem line | Scene 2 |
+| 0:35 to 1:10 | 3. The object | `npm run demo -- --object` in `phase5/`. Scroll through identity, representation, rights, evidence and time, and status. | Scene 3 |
+| 1:10 to 1:35 | 4. Checkable | `npm run replay -- --pinned`, then `npm run replay -- --tamper=forged --pinned` in `phase5/` | Scene 4 |
+| 1:35 to 2:00 | 5. Cases | `npm run demo` in `phase5/`. Stop at section 2: Case A 7 of 7, Case B 6 of 6, Case C 8 of 8. | Scene 5 |
+| 2:00 to 2:25 | 6. TapeOut on X Layer | `npm run demo` in `phase6/`. Scroll past section 1 to the live section: six checks, overall, demo path. | Scene 6 |
+| 2:25 to 2:45 | 7. Users and revenue | Slide: target users, revenue model, first channel, "not tested" | Scene 7 |
+| 2:45 to 2:55 | 8. What is not done | Slide: open items and the repository link | Scene 8 |
+
+## Narration
+
+**Scene 1 (0:00 to 0:15).** This is Noema on TapeOut. Noema keeps a checkable record of an asset. We call that record the Economic Object.
+
+**Scene 2 (0:15 to 0:35).** Asset records often hide stale or conflicting evidence, or drop it when a newer record arrives. A reader can then act on an outdated view without knowing it. Noema keeps the evidence, its times, and the open issues in view.
+
+**Scene 3 (0:35 to 1:10).** This is the sample object for one bond. The data is synthetic. Its identity: a bond, held as secondary custodied collateral. Its representation: three claims. Custody is verified. The NAV is observed, but stale. The risk rating is an inference, not verified. Rights and obligations: none recorded. The record shows that as a gap. Evidence and time: the NAV is 60 days old, outside our 7-day window. The recorded status and the derived status both appear. They disagree, and the object shows both.
+
+**Scene 4 (1:10 to 1:35).** Anyone can check the roots. Replay passes 26 of 26 checks against the recorded pins. A forgery, re-sealed with new roots, passes all 24 internal checks. With the pins, it passes 24 of 26 and fails the two pin checks, for the object root and the capsule root. The pins still sit in this repository, so they are not yet external.
+
+**Scene 5 (1:35 to 2:00).** Three adversarial cases run on copies of the object. Case A: stale evidence stays visible, and a recorded version cannot be rewritten. Case B: conflicting evidence shows both sides, and the object picks no winner. Case C: a tampered capsule fails replay. Each case also says what it does not prove.
+
+**Scene 6 (2:00 to 2:25).** The demo ends with a live, read-only check on X Layer. It reads the TapeOut factory, the evaluation processor, and circuit 1, and compares each with the recorded value. All six checks pass in this run. Nothing is signed, nothing is sent, and no fee is paid. The check shows what the public endpoint returned at the blocks it reports. It does not show that the contracts are correct.
+
+**Scene 7 (2:25 to 2:45).** Who pays? Portfolio and risk teams that decide whether to act on an asset they hold. The model is a recurring fee for current, time-stamped checks on each asset. We have not set a price, and we have not tested demand. The first step is outreach to portfolio and risk leads.
+
+**Scene 8 (2:45 to 2:55).** Not done yet. Circuit 107 is simulated only and not published, because publishing needs a funding step we have not taken. Circuit 1 computes XOR, not AND, and the object does not use it. The mandate in this demo is one reader of the object. The repository link is in the submission.
+
+## Do not say
+
+- That the mandate is the product.
+- That the bond is custodied, or that the NAV is correct.
+- That the chain confirms the contracts are correct or safe.
+- That the live circuit enforces AND.
+- That factory provenance is verified. It is WAIVED.
+- That any user pays, or that there is revenue, a customer, or a hosted app.
+- That the pins are external. They are not yet.
+
+## Commands for the recording
+
+```
+# in phase5/
+npm run demo -- --object
+npm run replay -- --pinned
+npm run replay -- --tamper=forged --pinned
+npm run demo
+
+# in phase6/
+npm run demo
+```
+
+Each `phase5/` command takes a few seconds, including tsx startup. The `phase6/` run takes longer because of the network check. The forged replay exits with code 1 by design, so show it as a failure.

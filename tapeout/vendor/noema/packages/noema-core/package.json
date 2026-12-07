@@ -1,0 +1,15 @@
+{
+  "name": "@noema/noema-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./evidence": "./src/evidence.ts"
+  },
+  "dependencies": {
+    "@noema/canonicalization": "workspace:*",
+    "@noema/economic-kernel": "workspace:*",
+    "@noema/verification": "workspace:*"
+  }
+}

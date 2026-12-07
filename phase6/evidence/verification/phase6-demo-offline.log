@@ -1,0 +1,8 @@
+Noema on TapeOut: demo path
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+
+Economic Object demo (phase 5, offline)
+    exit 0. OVERALL PASS (9/9 self-checks PASS)
+
+Demo path: PASS for the offline part. The live check was skipped (--offline). (exit 0)
+EXIT=0

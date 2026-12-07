@@ -1,0 +1,104 @@
+{
+  "probeTimestamp": "2026-12-01T16:03:00.002Z",
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "chainId": "0xc4",
+  "blockNumber": "0x49c9a28",
+  "processor": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+  "note": "Exact-fee eth_call probes to isolate the order and content of TAP-02 revert reasons on X Layer: well-formedness (string revert, matches TAP-02 table verbatim) vs the transistor-token burn (custom error, selector 0x03dee4c5, args observed as (account, 0, gateCount)).",
+  "results": [
+    {
+      "label": "well-formed 1-gate NAND circuit, exact fee paid",
+      "netlistHex": "0x00000002000003",
+      "nIn": 2,
+      "nOut": 1,
+      "calldata": "0x7bd3ac1d00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000070000000200000300000000000000000000000000000000000000000000000000",
+      "value": "0x049e57d6354000",
+      "from": "0x000000000000000000000000000000000000dEaD",
+      "rpcResponse": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0x03dee4c5000000000000000000000000000000000000000000000000000000000000dead000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "id": 1
+      }
+    },
+    {
+      "label": "well-formed 2-gate AND circuit, exact fee paid",
+      "netlistHex": "0x0000000200000300000004000004",
+      "nIn": 2,
+      "nOut": 1,
+      "calldata": "0x7bd3ac1d000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000e0000000200000300000004000004000000000000000000000000000000000000",
+      "value": "0x049e57d6354000",
+      "from": "0x000000000000000000000000000000000000dEaD",
+      "rpcResponse": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0x03dee4c5000000000000000000000000000000000000000000000000000000000000dead000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "id": 1
+      }
+    },
+    {
+      "label": "ill-formed: nOut=0, exact fee paid",
+      "netlistHex": "0x00000002000003",
+      "nIn": 2,
+      "nOut": 0,
+      "calldata": "0x7bd3ac1d00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070000000200000300000000000000000000000000000000000000000000000000",
+      "value": "0x049e57d6354000",
+      "from": "0x000000000000000000000000000000000000dEaD",
+      "rpcResponse": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": 3,
+          "message": "execution reverted: no outputs",
+          "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a6e6f206f75747075747300000000000000000000000000000000000000000000"
+        },
+        "id": 1
+      }
+    }
+  ],
+  "transistorBurnCustomError": {
+    "selector": "0x03dee4c5",
+    "observedArgsBy3rdWord": {
+      "gateCount=1 (one-gate netlist)": "...0001 (decimal 1)",
+      "gateCount=2 (AND netlist)": "...0002 (decimal 2)"
+    },
+    "interpretation": "3-word payload (address, uint256, uint256): first word is the caller account (0x...dEaD, the probe from-address), second word is 0 in both cases (this account holds 0 transistor tokens), third word scales exactly with the netlists top-level NAND gate count (1 vs 2) -- matching TAP-02 6s description that tapeout() burns the callers top-level NAND+LATCH count in transistor tokens. The selector 0x03dee4c5 does not match any name guess tried (see FEE-RESOLUTION.md); the function/error name itself is not confirmed, only its behavior.",
+    "nameGuessesTried": [
+      "InsufficientTransistorTokens(address,uint256,uint256)",
+      "InsufficientTransistorBalance(address,uint256,uint256)",
+      "NotEnoughTransistorTokens(address,uint256,uint256)",
+      "TransistorTokensInsufficient(address,uint256,uint256)",
+      "InsufficientBalance(address,uint256,uint256)",
+      "InsufficientGateTokens(address,uint256,uint256)",
+      "InsufficientGates(address,uint256,uint256)",
+      "NotEnoughTransistors(address,uint256,uint256)",
+      "ERC20InsufficientBalance(address,uint256,uint256)",
+      "TapeoutInsufficientBalance(address,uint256,uint256)",
+      "InsufficientNandTokens(address,uint256,uint256)",
+      "InsufficientTokens(address,uint256,uint256)",
+      "InsufficientTransistors(address,uint256,uint256)",
+      "TransistorBalanceTooLow(address,uint256,uint256)",
+      "NotEnoughTransistorBalance(address,uint256,uint256)",
+      "TransistorsRequired(address,uint256,uint256)",
+      "InsufficientGateBalance(address,uint256,uint256)",
+      "InsufficientGateCount(address,uint256,uint256)",
+      "NoTransistors(address,uint256,uint256)",
+      "TransistorUnderflow(address,uint256,uint256)",
+      "InsufficientNANDBalance(address,uint256,uint256)",
+      "InsufficientNandBalance(address,uint256,uint256)",
+      "InsufficientNandLatchBalance(address,uint256,uint256)",
+      "BurnInsufficientBalance(address,uint256,uint256)",
+      "InsufficientBurnBalance(address,uint256,uint256)",
+      "TransistorBalanceInsufficient(address,uint256,uint256)",
+      "InsufficientChipBalance(address,uint256,uint256)",
+      "InsufficientTapeoutBalance(address,uint256,uint256)",
+      "NotEnoughGates(address,uint256,uint256)",
+      "LowTransistorBalance(address,uint256,uint256)"
+    ]
+  }
+}

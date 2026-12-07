@@ -1,0 +1,75 @@
+{
+  "probeTimestamp": "2026-12-01T16:17:14.441Z",
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "chainId": 196,
+  "blockNumber": 77372799,
+  "source": "Verified ABI read from https://bscscan.com/address/0x8E1D125Def6d3826C278299273a0760D47626068#code",
+  "targets": {
+    "evaluationProcessor": {
+      "address": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+      "calls": {
+        "transistors()": {
+          "signature": "transistors()",
+          "selector": "0x6fbd1719",
+          "outcome": "RETURNED",
+          "rawResult": "0x000000000000000000000000be0eee424c49d44592e4d498740f5b031ef8e26d",
+          "decodedAddress": "0xbe0eeE424C49d44592e4D498740F5B031Ef8e26D"
+        },
+        "transistorsContract()": {
+          "signature": "transistorsContract()",
+          "selector": "0x36e07b61",
+          "outcome": "RETURNED",
+          "rawResult": "0x000000000000000000000000be0eee424c49d44592e4d498740f5b031ef8e26d",
+          "decodedAddress": "0xbe0eeE424C49d44592e4D498740F5B031Ef8e26D"
+        },
+        "TREASURY()": {
+          "signature": "TREASURY()",
+          "selector": "0x2d2c5565",
+          "outcome": "RETURNED",
+          "rawResult": "0x000000000000000000000000ebecedea36e598b64e17f8d519eb77441c539f76",
+          "decodedAddress": "0xEBeceDeA36e598b64E17f8d519EB77441C539F76"
+        },
+        "factory()": {
+          "signature": "factory()",
+          "selector": "0xc45a0155",
+          "outcome": "RETURNED",
+          "rawResult": "0x0000000000000000000000001f09daefa827f02cbb40967cc91b259763760761",
+          "decodedAddress": "0x1f09DAeFA827f02CBb40967cc91b259763760761"
+        }
+      }
+    },
+    "circuitImplementation": {
+      "address": "0x977f217887E085D298Cb3819cDAD5A0ee35F29B2",
+      "calls": {
+        "transistors()": {
+          "signature": "transistors()",
+          "selector": "0x6fbd1719",
+          "outcome": "RETURNED",
+          "rawResult": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "decodedAddress": "0x0000000000000000000000000000000000000000"
+        },
+        "transistorsContract()": {
+          "signature": "transistorsContract()",
+          "selector": "0x36e07b61",
+          "outcome": "RETURNED",
+          "rawResult": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "decodedAddress": "0x0000000000000000000000000000000000000000"
+        },
+        "TREASURY()": {
+          "signature": "TREASURY()",
+          "selector": "0x2d2c5565",
+          "outcome": "RETURNED",
+          "rawResult": "0x000000000000000000000000ebecedea36e598b64e17f8d519eb77441c539f76",
+          "decodedAddress": "0xEBeceDeA36e598b64E17f8d519EB77441C539F76"
+        },
+        "factory()": {
+          "signature": "factory()",
+          "selector": "0xc45a0155",
+          "outcome": "RETURNED",
+          "rawResult": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "decodedAddress": "0x0000000000000000000000000000000000000000"
+        }
+      }
+    }
+  }
+}

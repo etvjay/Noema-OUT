@@ -1,0 +1,59 @@
+
+ RUN  v3.2.4 <repo>/phase4
+
+ ✓ tests/proof-availability.test.ts (19 tests) 127ms
+ ❯ tests/manifest.test.ts (16 tests | 1 failed) 1958ms
+   ✓ deployment manifest > uses the schema and label this build writes 2ms
+   ✓ deployment manifest > every listed file exists, and its sha256 and byte count match 260ms
+   × deployment manifest > passes every verification check on the saved file 319ms
+     → expected [ { id: 'files:complete', …(2) } ] to deeply equal []
+   ✓ deployment manifest > names the key file without listing it, and records that it was not opened 1ms
+   ✓ deployment manifest > lists publication blockers B1, B2, and B3 with their exact amounts and addresses 1ms
+   ✓ deployment manifest > states Phase 4 results that match the receipts 1ms
+   ✓ deployment manifest > uses only the status vocabulary 1ms
+   ✓ deployment manifest > indexes an address that only a data file records, with its file and count 1ms
+   ✓ deployment manifest > keeps the bytecode scan windows out of the address index, and gives a named address its artifact's status 1ms
+   ✓ deployment manifest > fails when an address that a data file records is dropped from the index 196ms
+   ✓ deployment manifest > fails when a recorded file digest is changed 178ms
+   ✓ deployment manifest > fails when a recorded Phase 4 result is changed 196ms
+   ✓ deployment manifest > fails when a publication blocker is removed 132ms
+   ✓ deployment manifest > fails when a cited line moves 265ms
+   ✓ deployment manifest > fails when a block named in a phase document is missing from the manifest 206ms
+   ✓ deployment manifest > fails when an address named in a script has no artifact 192ms
+ ✓ tests/receipt.test.ts (7 tests) 407ms
+ ✓ tests/hashing.test.ts (8 tests) 80ms
+ ✓ tests/gate.test.ts (8 tests) 93ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/manifest.test.ts > deployment manifest > passes every verification check on the saved file
+AssertionError: expected [ { id: 'files:complete', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "on disk but not listed: phase5-prompt.md, phase6-prompt.md",
++     "id": "files:complete",
++     "result": "FAIL",
++   },
++ ]
+
+ ❯ tests/manifest.test.ts:44:30
+     42|     const outcome = verifyManifest(manifest);
+     43|     expect(outcome.checks.length).toBeGreaterThan(100);
+     44|     expect(outcome.failures).toEqual([]);
+       |                              ^
+     45|   });
+     46| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 57 passed (58)
+   Start at  15:09:00
+   Duration  4.42s (transform 1.45s, setup 0ms, collect 6.04s, tests 2.67s, environment 1ms, prepare 1.18s)
+

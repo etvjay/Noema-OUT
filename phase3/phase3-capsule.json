@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "evidence-capsule/v3-noema-proposed",
+  "status": "PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD",
+  "label": "Proposed Noema artifact. NOT an official TapeOut standard. The demo case is synthetic.",
+  "provenance": {
+    "subject": "X Layer TapeOut factory implementation",
+    "implementation": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+    "state": "WAIVED",
+    "verified": false,
+    "scope": "factory provenance only",
+    "note": "WAIVED is not PASS. This capsule does not verify the factory."
+  },
+  "demo": {
+    "synthetic": true,
+    "text": "SYNTHETIC DEMO CASE. obj:phase1-custody-bond-2026 is a synthetic Phase 1 object, not a real bond."
+  },
+  "subject": {
+    "objectId": "obj:phase1-custody-bond-2026",
+    "objectVersion": 1,
+    "classificationPrimary": "BOND",
+    "objectStatus": "PARTIALLY_RESOLVED",
+    "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+    "rootMethod": "RFC 8785 JCS + Keccak-256 (noema-hashing-v1). objectRoot domain noema:economic-object:v1. evidenceRoot is a sorted Merkle root, domain noema:evidence-merkle:v1.",
+    "object": {
+      "id": "obj:phase1-custody-bond-2026",
+      "version": 1,
+      "classification": {
+        "primary": "BOND",
+        "secondary": [
+          "CUSTODIED_COLLATERAL"
+        ],
+        "confidence": 0.95,
+        "claimRef": "claim:phase1-custody-verified"
+      },
+      "identifiers": [],
+      "representations": [],
+      "relationships": [],
+      "parties": [],
+      "rights": [],
+      "obligations": [],
+      "restrictions": [],
+      "economics": {
+        "asOf": 1796119200000,
+        "values": {},
+        "claimRefs": []
+      },
+      "claims": [
+        {
+          "id": "claim:phase1-custody-verified",
+          "subject": "obj:phase1-custody-bond-2026",
+          "property": "collateral.custodied",
+          "value": true,
+          "state": "VERIFIED",
+          "sourceRefs": [],
+          "evidenceRefs": [
+            "ev:phase1-custody-filing"
+          ],
+          "attestationRefs": [],
+          "createdAt": 1795946400000
+        },
+        {
+          "id": "claim:phase1-nav-stale",
+          "subject": "obj:phase1-custody-bond-2026",
+          "property": "nav.published",
+          "value": 1250.75,
+          "state": "OBSERVED",
+          "sourceRefs": [],
+          "evidenceRefs": [
+            "ev:phase1-nav-legacy"
+          ],
+          "attestationRefs": [],
+          "createdAt": 1795946400000
+        },
+        {
+          "id": "claim:phase1-rating-inferred",
+          "subject": "obj:phase1-custody-bond-2026",
+          "property": "risk.assessment",
+          "value": "A",
+          "state": "INFERRED",
+          "sourceRefs": [],
+          "evidenceRefs": [
+            "ev:phase1-ai-analysis"
+          ],
+          "attestationRefs": [],
+          "createdAt": 1796032800000
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev:phase1-custody-filing",
+          "type": "FILING",
+          "source": "src:phase1-custody-registry",
+          "contentHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "observedAt": 1796032800000,
+          "fetchedAt": 1796036400000,
+          "authority": "PRIMARY_SOURCE",
+          "freshness": "FRESH",
+          "metadata": {}
+        },
+        {
+          "id": "ev:phase1-nav-legacy",
+          "type": "API_RESPONSE",
+          "source": "src:phase1-nav-service",
+          "contentHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+          "observedAt": 1790935200000,
+          "fetchedAt": 1790938800000,
+          "authority": "REFERENCE_DATA",
+          "freshness": "STALE",
+          "metadata": {}
+        },
+        {
+          "id": "ev:phase1-ai-analysis",
+          "type": "DOCUMENT",
+          "source": "src:phase1-ai-model",
+          "contentHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+          "observedAt": 1796076000000,
+          "fetchedAt": 1796079600000,
+          "authority": "AI_INFERENCE",
+          "freshness": "FRESH",
+          "metadata": {}
+        }
+      ],
+      "attestations": [],
+      "exceptions": [
+        {
+          "id": "exc:phase1-nav-stale",
+          "objectId": "obj:phase1-custody-bond-2026",
+          "type": "EVIDENCE_STALE",
+          "severity": "WARNING",
+          "affectedClaims": [
+            "claim:phase1-nav-stale"
+          ],
+          "evidence": [
+            "ev:phase1-nav-legacy"
+          ],
+          "detectedAt": 1796119200000,
+          "status": "OPEN"
+        }
+      ],
+      "provenance": {
+        "edges": []
+      },
+      "verification": {
+        "status": "FAIL",
+        "verifierVersion": "noema-verifier-v1",
+        "checks": []
+      },
+      "status": "PARTIALLY_RESOLVED",
+      "createdAt": 1795946400000,
+      "updatedAt": 1796119200000
+    }
+  },
+  "snapshot": {
+    "snapshotId": "snap:phase1-custody-bond-2026@v1",
+    "version": 1,
+    "immutable": true,
+    "asOfMs": 1796119200000,
+    "asOfIso": "2026-12-01T10:00:00.000Z",
+    "effectiveTimeBasis": "evidence.observedAt: when the evidence says the fact was true",
+    "observationTimeBasis": "evidence.fetchedAt: when the system fetched the evidence",
+    "note": "Object state and evidence ages are evaluated at asOfMs. Execution observations carry their own recorded block numbers and sit outside this snapshot."
+  },
+  "program": {
+    "name": "AND (two NAND gates)",
+    "netlistFormat": "TAP-02 NAND record: opcode 0x00, u24 a, u24 b, big-endian, no header (local encoder)",
+    "netlistHex": "0x0000000200000300000004000004",
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 2,
+    "totalSignals": 6,
+    "signals": [
+      {
+        "index": 0,
+        "meaning": "const 0"
+      },
+      {
+        "index": 1,
+        "meaning": "const 1"
+      },
+      {
+        "index": 2,
+        "meaning": "input 0"
+      },
+      {
+        "index": 3,
+        "meaning": "input 1"
+      },
+      {
+        "index": 4,
+        "meaning": "NAND(2, 3)"
+      },
+      {
+        "index": 5,
+        "meaning": "NAND(4, 4)"
+      }
+    ],
+    "inputBits": [
+      "bit 0: custodyVerified",
+      "bit 1: navEvidenceFresh"
+    ],
+    "outputBits": [
+      "bit 0: 1 = ALLOW, 0 = BLOCK"
+    ],
+    "truthTable": [
+      {
+        "input": "0x00",
+        "output": "0x00"
+      },
+      {
+        "input": "0x01",
+        "output": "0x00"
+      },
+      {
+        "input": "0x02",
+        "output": "0x00"
+      },
+      {
+        "input": "0x03",
+        "output": "0x01"
+      }
+    ],
+    "deployedNetlistPublished": false,
+    "scopeNote": "This is the local program. The deployed circuit 1 on the evaluation processor is a different, unpublished netlist that behaves as XOR (see execution.liveRead)."
+  },
+  "policy": {
+    "mandate": {
+      "id": "mandate:phase1-custody-eligible",
+      "version": 1,
+      "principal": "party:phase1-portfolio-manager",
+      "objective": "Acquire custodied bond positions only when custody is verified and NAV evidence is fresh",
+      "expiresAt": 1798761600000,
+      "allowedAssetClasses": [
+        "BOND"
+      ],
+      "prohibitedAssetClasses": [],
+      "jurisdictions": [],
+      "requiredClaims": [
+        {
+          "property": "collateral.custodied",
+          "requiredState": "VERIFIED"
+        }
+      ],
+      "requiredEvidence": [
+        {
+          "type": "API_RESPONSE",
+          "maxAgeMs": 604800000
+        }
+      ]
+    },
+    "policyEngineVersion": "noema-policy-v1",
+    "allowConditionalOnWarnings": false,
+    "evaluatedAtMs": 1796119200000,
+    "decision": "BLOCK",
+    "decisionReceipt": {
+      "id": "decision:mandate:phase1-custody-eligible:obj:phase1-custody-bond-2026:v1",
+      "objectId": "obj:phase1-custody-bond-2026",
+      "objectVersion": 1,
+      "mandateId": "mandate:phase1-custody-eligible",
+      "mandateVersion": 1,
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "MANDATE_ACTIVE",
+        "VERIFICATION_FAILED",
+        "OBJECT_PARTIALLY_RESOLVED",
+        "NOT_PROHIBITED",
+        "ASSET_CLASS_ALLOWED",
+        "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED",
+        "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+      ],
+      "policyChecks": [
+        {
+          "ruleId": "rule:mandate:validity",
+          "result": "PASS",
+          "claimRefs": [],
+          "evidenceRefs": [],
+          "reasonCode": "MANDATE_ACTIVE"
+        },
+        {
+          "ruleId": "rule:verification:status",
+          "result": "FAIL",
+          "claimRefs": [
+            "claim:phase1-nav-stale"
+          ],
+          "evidenceRefs": [
+            "ev:phase1-nav-legacy"
+          ],
+          "reasonCode": "VERIFICATION_FAILED"
+        },
+        {
+          "ruleId": "rule:object:state",
+          "result": "UNRESOLVED",
+          "claimRefs": [
+            "claim:phase1-custody-verified",
+            "claim:phase1-nav-stale",
+            "claim:phase1-rating-inferred"
+          ],
+          "evidenceRefs": [
+            "ev:phase1-custody-filing",
+            "ev:phase1-nav-legacy",
+            "ev:phase1-ai-analysis"
+          ],
+          "reasonCode": "OBJECT_PARTIALLY_RESOLVED"
+        },
+        {
+          "ruleId": "rule:asset-class:prohibited",
+          "result": "PASS",
+          "claimRefs": [
+            "claim:phase1-custody-verified"
+          ],
+          "evidenceRefs": [],
+          "reasonCode": "NOT_PROHIBITED"
+        },
+        {
+          "ruleId": "rule:asset-class:allowed",
+          "result": "PASS",
+          "claimRefs": [
+            "claim:phase1-custody-verified"
+          ],
+          "evidenceRefs": [],
+          "reasonCode": "ASSET_CLASS_ALLOWED"
+        },
+        {
+          "ruleId": "rule:required-claim:collateral.custodied",
+          "result": "PASS",
+          "claimRefs": [
+            "claim:phase1-custody-verified"
+          ],
+          "evidenceRefs": [
+            "ev:phase1-custody-filing"
+          ],
+          "reasonCode": "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED"
+        },
+        {
+          "ruleId": "rule:required-evidence:API_RESPONSE",
+          "result": "FAIL",
+          "claimRefs": [],
+          "evidenceRefs": [
+            "ev:phase1-nav-legacy"
+          ],
+          "reasonCode": "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+        }
+      ],
+      "supportingClaims": [
+        "claim:phase1-custody-verified"
+      ],
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "verificationReceiptRef": "verification:phase3-synthetic-object",
+      "policyEngineVersion": "noema-policy-v1",
+      "createdAt": 1796119200000
+    },
+    "mandateInputs": {
+      "custodyVerified": true,
+      "navEvidenceFresh": false
+    },
+    "mandateInputEncoding": "0x01",
+    "limitations": [
+      "The circuit is a two-bit slice. It reproduces the mandate decision for this object and mandate only. It is not evaluateMandate in general.",
+      "Mandate expiry, verification status, object state, and the asset-class lists are not circuit inputs. They are recorded in policy.decisionReceipt.",
+      "Phase 2 mandate variants (phase2/mandate-variants.ts) change several fields together with the NAV bit, so the Phase 2 two-bit table does not test each field alone.",
+      "verificationReceipt.overallStatus is a recorded verifier output. Replay does not re-run the verifier."
+    ]
+  },
+  "execution": {
+    "localEval": {
+      "label": "LOCAL_EVAL",
+      "source": "src/netlist.ts AND_PROGRAM, TAP-02 one-beat semantics, run locally",
+      "input": "0x01",
+      "output": "0x00",
+      "decodedAs": "BLOCK",
+      "matchesPolicyDecision": true,
+      "equivalence": {
+        "rule": "ALLOW corresponds to output 1. BLOCK or CONDITIONAL corresponds to output 0.",
+        "holds": true
+      }
+    },
+    "liveRead": {
+      "label": "LIVE_READ_RECORDED",
+      "ownership": "NOT OURS: circuit 1 is deployed on the X Layer evaluation processor. Phase 3 neither owns nor modifies it.",
+      "chainId": 196,
+      "processorAddress": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+      "circuitId": "1",
+      "method": "eth_call (read-only), recorded by Phase 1 and Phase 2. Not re-read in Phase 3.",
+      "observedShape": "XOR of the two input bits (4 rows observed)",
+      "matchesPhase3AndCircuit": false,
+      "verdictVerified": false,
+      "truthTable": [
+        {
+          "input": "0x00",
+          "output": "0x00",
+          "blockNumber": "77369722",
+          "source": "phase1/xlayer-onchain-truth-table.json"
+        },
+        {
+          "input": "0x01",
+          "output": "0x01",
+          "blockNumber": "77369729",
+          "source": "phase1/xlayer-onchain-truth-table.json"
+        },
+        {
+          "input": "0x02",
+          "output": "0x01",
+          "blockNumber": "77369735",
+          "source": "phase1/xlayer-onchain-truth-table.json"
+        },
+        {
+          "input": "0x03",
+          "output": "0x00",
+          "blockNumber": "77369742",
+          "source": "phase1/xlayer-onchain-truth-table.json"
+        }
+      ],
+      "input0x01Reads": [
+        {
+          "output": "0x01",
+          "blockNumber": "77369716",
+          "source": "phase1/xlayer-read-result.json"
+        },
+        {
+          "output": "0x01",
+          "blockNumber": "77369729",
+          "source": "phase1/xlayer-onchain-truth-table.json"
+        },
+        {
+          "output": "0x01",
+          "blockNumber": "77369748",
+          "source": "phase1/xlayer-onchain-circuit-note.json"
+        }
+      ],
+      "note": "Three block numbers are recorded for the input 0x01 read, and all three return 0x01. The capsule does not pick one as canonical. The phase 2 live XOR table (phase2/xlayer-live-result.json) agrees on all four rows."
+    },
+    "simulated": {
+      "label": "SIMULATED",
+      "published": false,
+      "circuitId": "107",
+      "chainId": 196,
+      "processorAddress": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+      "method": "eth_call with stateOverrides (read-only simulation). Not a transaction.",
+      "blockNumber": "77374023",
+      "tapeoutGasEstimate": "235461",
+      "overrides": [
+        "native balance of the fresh wallet 0xD8E03769d8620af7a11f485C48FC076Fc15cbf46 set to 0.1 OKB",
+        "Transistors id 0 balance of that wallet set to 2 (stateDiff on the Transistors token)"
+      ],
+      "executableWithoutOverridesByPublishingWallet": false,
+      "source": "phase2/publish/final-costs-result.json",
+      "note": "Circuit 107 exists only in this simulation. The publishing wallet could not run this call as-is: it held about 0.0025 OKB (phase2/BLOCKERS.md), and Blocker 2 there records the id-0 Transistors it still needs."
+    }
+  },
+  "evidence": {
+    "effectiveTimeBasis": "evidence.observedAt",
+    "observationTimeBasis": "evidence.fetchedAt",
+    "asOfMs": 1796119200000,
+    "items": [
+      {
+        "id": "ev:phase1-custody-filing",
+        "type": "FILING",
+        "source": "src:phase1-custody-registry",
+        "contentHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+        "observedAt": 1796032800000,
+        "fetchedAt": 1796036400000,
+        "authority": "PRIMARY_SOURCE",
+        "declaredFreshness": "FRESH",
+        "ageAtAsOfMs": 86400000,
+        "referencedBy": [
+          "claim:phase1-custody-verified"
+        ]
+      },
+      {
+        "id": "ev:phase1-nav-legacy",
+        "type": "API_RESPONSE",
+        "source": "src:phase1-nav-service",
+        "contentHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+        "observedAt": 1790935200000,
+        "fetchedAt": 1790938800000,
+        "authority": "REFERENCE_DATA",
+        "declaredFreshness": "STALE",
+        "ageAtAsOfMs": 5184000000,
+        "referencedBy": [
+          "claim:phase1-nav-stale"
+        ]
+      },
+      {
+        "id": "ev:phase1-ai-analysis",
+        "type": "DOCUMENT",
+        "source": "src:phase1-ai-model",
+        "contentHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+        "observedAt": 1796076000000,
+        "fetchedAt": 1796079600000,
+        "authority": "AI_INFERENCE",
+        "declaredFreshness": "FRESH",
+        "ageAtAsOfMs": 43200000,
+        "referencedBy": [
+          "claim:phase1-rating-inferred"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim:phase1-custody-verified",
+        "property": "collateral.custodied",
+        "value": true,
+        "state": "VERIFIED",
+        "evidenceRefs": [
+          "ev:phase1-custody-filing"
+        ],
+        "displayStatus": "VERIFIED"
+      },
+      {
+        "id": "claim:phase1-nav-stale",
+        "property": "nav.published",
+        "value": 1250.75,
+        "state": "OBSERVED",
+        "evidenceRefs": [
+          "ev:phase1-nav-legacy"
+        ],
+        "displayStatus": "STALE_NOT_VERIFIED"
+      },
+      {
+        "id": "claim:phase1-rating-inferred",
+        "property": "risk.assessment",
+        "value": "A",
+        "state": "INFERRED",
+        "evidenceRefs": [
+          "ev:phase1-ai-analysis"
+        ],
+        "displayStatus": "INFERRED_NOT_VERIFIED"
+      }
+    ],
+    "verifiedClaimIds": [
+      "claim:phase1-custody-verified"
+    ],
+    "notVerifiedClaimIds": [
+      "claim:phase1-nav-stale",
+      "claim:phase1-rating-inferred"
+    ],
+    "inferredClaimIds": [
+      "claim:phase1-rating-inferred"
+    ],
+    "exceptions": [
+      {
+        "id": "exc:phase1-nav-stale",
+        "type": "EVIDENCE_STALE",
+        "severity": "WARNING",
+        "status": "OPEN"
+      }
+    ],
+    "openExceptionIds": [
+      "exc:phase1-nav-stale"
+    ],
+    "displayRule": "VERIFIED only when the claim state is VERIFIED and no referenced evidence is declared STALE. INFERRED claims are never VERIFIED. Other claims show their state with the suffix _NOT_VERIFIED."
+  },
+  "receipt": {
+    "verificationReceipt": {
+      "id": "verification:phase3-synthetic-object",
+      "objectId": "obj:phase1-custody-bond-2026",
+      "objectVersion": 1,
+      "overallStatus": "FAIL",
+      "verifierVersion": "noema-verifier-v1",
+      "checks": [
+        {
+          "id": "check:phase3-stale-nav",
+          "type": "EVIDENCE_FRESHNESS",
+          "subject": "claim:phase1-nav-stale",
+          "result": "FAIL",
+          "evidence": [
+            "ev:phase1-nav-legacy"
+          ],
+          "ruleVersion": "v1",
+          "timestamp": 1796119200000,
+          "reason": "NAV evidence is 60 days old, exceeds acceptable age"
+        }
+      ],
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "createdAt": 1796119200000
+    },
+    "verificationReceiptHash": "0x87065c4696f023fe2d07740ee930c8f37952e4608f9d1438010490f8c0d50bdb",
+    "decisionReceipt": {
+      "id": "decision:mandate:phase1-custody-eligible:obj:phase1-custody-bond-2026:v1",
+      "objectId": "obj:phase1-custody-bond-2026",
+      "objectVersion": 1,
+      "mandateId": "mandate:phase1-custody-eligible",
+      "mandateVersion": 1,
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "MANDATE_ACTIVE",
+        "VERIFICATION_FAILED",
+        "OBJECT_PARTIALLY_RESOLVED",
+        "NOT_PROHIBITED",
+        "ASSET_CLASS_ALLOWED",
+        "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED",
+        "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+      ],
+      "policyChecks": [
+        {
+          "ruleId": "rule:mandate:validity",
+          "result": "PASS",
+          "claimRefs": [],
+          "evidenceRefs": [],
+          "reasonCode": "MANDATE_ACTIVE"
+        },
+        {
+          "ruleId": "rule:verification:status",
+          "result": "FAIL",
+          "claimRefs": [
+            "claim:phase1-nav-stale"
+          ],
+          "evidenceRefs": [
+            "ev:phase1-nav-legacy"
+          ],
+          "reasonCode": "VERIFICATION_FAILED"
+        },
+        {
+          "ruleId": "rule:object:state",
+          "result": "UNRESOLVED",
+          "claimRefs": [
+            "claim:phase1-custody-verified",
+            "claim:phase1-nav-stale",
+            "claim:phase1-rating-inferred"
+          ],
+          "evidenceRefs": [
+            "ev:phase1-custody-filing",
+            "ev:phase1-nav-legacy",
+            "ev:phase1-ai-analysis"
+          ],
+          "reasonCode": "OBJECT_PARTIALLY_RESOLVED"
+        },
+        {
+          "ruleId": "rule:asset-class:prohibited",
+          "result": "PASS",
+          "claimRefs": [
+            "claim:phase1-custody-verified"
+          ],
+          "evidenceRefs": [],
+          "reasonCode": "NOT_PROHIBITED"
+        },
+        {
+          "ruleId": "rule:asset-class:allowed",
+          "result": "PASS",
+          "claimRefs": [
+            "claim:phase1-custody-verified"
+          ],
+          "evidenceRefs": [],
+          "reasonCode": "ASSET_CLASS_ALLOWED"
+        },
+        {
+          "ruleId": "rule:required-claim:collateral.custodied",
+          "result": "PASS",
+          "claimRefs": [
+            "claim:phase1-custody-verified"
+          ],
+          "evidenceRefs": [
+            "ev:phase1-custody-filing"
+          ],
+          "reasonCode": "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED"
+        },
+        {
+          "ruleId": "rule:required-evidence:API_RESPONSE",
+          "result": "FAIL",
+          "claimRefs": [],
+          "evidenceRefs": [
+            "ev:phase1-nav-legacy"
+          ],
+          "reasonCode": "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+        }
+      ],
+      "supportingClaims": [
+        "claim:phase1-custody-verified"
+      ],
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "verificationReceiptRef": "verification:phase3-synthetic-object",
+      "policyEngineVersion": "noema-policy-v1",
+      "createdAt": 1796119200000
+    },
+    "decisionReceiptHash": "0xe147e24bcc25e9e2baf960574598fbac780497d5d56787fcaa5079b07de5b9df",
+    "note": "Each hash is RFC 8785 JCS + Keccak-256 of the receipt. Replay recomputes the decision and its hash from the subject and mandate."
+  },
+  "integrity": {
+    "hashingVersion": "noema-hashing-v1",
+    "capsuleDomain": "phase3:evidence-capsule-v3:v1",
+    "sealedScope": "every top-level field except integrity",
+    "capsuleRoot": "0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9"
+  }
+}

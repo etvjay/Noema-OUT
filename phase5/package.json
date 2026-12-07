@@ -1,0 +1,24 @@
+{
+  "name": "phase5-economic-object-demo",
+  "description": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "tsx cli/demo.ts",
+    "replay": "tsx cli/replay.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "canonicalize": "^2.1.0",
+    "viem": "^2.55.13"
+  }
+}

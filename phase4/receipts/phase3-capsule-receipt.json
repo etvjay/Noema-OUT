@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "phase4-capsule-receipt/v1",
+  "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "capsule": {
+    "path": "phase3/phase3-capsule.json",
+    "sha256": "a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3",
+    "bytes": 22511,
+    "schemaVersion": "evidence-capsule/v3-noema-proposed",
+    "status": "PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD",
+    "objectId": "obj:phase1-custody-bond-2026",
+    "snapshotId": "snap:phase1-custody-bond-2026@v1"
+  },
+  "commitment": {
+    "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+    "capsuleRoot": "0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9",
+    "asOfMs": 1796119200000,
+    "asOfIso": "2026-12-01T10:00:00.000Z",
+    "decision": "BLOCK",
+    "hashingVersion": "noema-hashing-v1",
+    "verificationReceiptHash": "0x87065c4696f023fe2d07740ee930c8f37952e4608f9d1438010490f8c0d50bdb",
+    "decisionReceiptHash": "0xe147e24bcc25e9e2baf960574598fbac780497d5d56787fcaa5079b07de5b9df",
+    "commitmentDigest": "0x8ba15bfc0e2346117100e06ae16ce6bf10be2ad6b3c1803960d4a28368593ef3"
+  },
+  "replay": {
+    "overall": "PASS",
+    "checks": 24,
+    "passed": 24,
+    "failed": 0,
+    "checkIds": [
+      "envelope:schema",
+      "envelope:provenance-waived",
+      "envelope:integrity-labels",
+      "subject:object-root",
+      "subject:evidence-root",
+      "subject:identity",
+      "receipt:verification-roots",
+      "evidence:section",
+      "policy:decision-receipt",
+      "policy:decision-label",
+      "policy:mandate-inputs",
+      "program:netlist-hex",
+      "program:gate-count",
+      "program:truth-table",
+      "execution:local-input",
+      "execution:local-output",
+      "execution:local-decoded",
+      "execution:equivalence",
+      "execution:live-label",
+      "execution:simulated-label",
+      "receipt:decision-receipt",
+      "receipt:decision-hash",
+      "receipt:verification-hash",
+      "integrity:capsule-root"
+    ],
+    "notRechecked": [
+      "execution.liveRead: a recorded LIVE_READ observation. Replay checks its labels only, not the chain.",
+      "execution.simulated: a recorded SIMULATED observation. Replay checks its labels only.",
+      "receipt.verificationReceipt.overallStatus and checks: recorded verifier output. Replay does not re-run the verifier.",
+      "subject.object and policy.mandate: raw inputs. Only a pinned objectRoot or capsuleRoot (ReplayOptions) detects a replaced input.",
+      "provenance: the WAIVED label is checked, but factory provenance itself is not verified."
+    ]
+  },
+  "externalPin": {
+    "published": false,
+    "statement": "Recorded in-repo only (phase5/src/pins.ts), not yet published outside the repository (Phase 4 item 46). Internal checks cannot detect a consistent rewrite of the capsule, its roots, and this receipt together. A second party detects it only by comparing the commitment values with values pinned outside this repository.",
+    "verifyWith": "npm run receipt:verify -- --expect-object-root=<objectRoot> --expect-capsule-root=<capsuleRoot> --expect-commitment=<commitmentDigest>"
+  }
+}

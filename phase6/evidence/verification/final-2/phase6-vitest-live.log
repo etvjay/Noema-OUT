@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 <repo>/phase6
+
+ ✓ tests/live/xlayer-live.test.ts (1 test) 5195ms
+   ✓ live read-only check against X Layer mainnet > reads the chain and the TapeOut contracts without sending anything  5193ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:09:37
+   Duration  6.01s (transform 96ms, setup 0ms, collect 328ms, tests 5.19s, environment 0ms, prepare 132ms)
+

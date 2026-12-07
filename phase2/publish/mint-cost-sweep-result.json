@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-01T16:36:44.917Z",
+  "sweeps": {
+    "mint(0,2)_value_0": {
+      "ok": false,
+      "shortMessage": "RPC Request failed.",
+      "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c696e73756666696369656e740000000000000000000000000000000000000000",
+      "details": "execution reverted: insufficient"
+    },
+    "mint(0,2)_value_660000000000000": {
+      "ok": false,
+      "shortMessage": "Transaction creation failed.",
+      "data": null,
+      "details": "EVM error: OutOfFunds"
+    },
+    "mint(0,2)_value_1320000000000000": {
+      "ok": false,
+      "shortMessage": "Transaction creation failed.",
+      "data": null,
+      "details": "EVM error: OutOfFunds"
+    },
+    "mint(0,2)_value_1300000000000000": {
+      "ok": false,
+      "shortMessage": "Transaction creation failed.",
+      "data": null,
+      "details": "EVM error: OutOfFunds"
+    },
+    "mint(0,2)_value_2600000000000000": {
+      "ok": false,
+      "shortMessage": "Transaction creation failed.",
+      "data": null,
+      "details": "EVM error: OutOfFunds"
+    },
+    "mint(0,1)_value_660000000000000": {
+      "ok": false,
+      "shortMessage": "Transaction creation failed.",
+      "data": null,
+      "details": "EVM error: OutOfFunds"
+    },
+    "mint(0,1)_value_0": {
+      "ok": false,
+      "shortMessage": "RPC Request failed.",
+      "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c696e73756666696369656e740000000000000000000000000000000000000000",
+      "details": "execution reverted: insufficient"
+    }
+  },
+  "balances": {
+    "deployer_id0": "99989",
+    "deployer_id1": "0",
+    "evalProcessor_id0": "0",
+    "freshWallet_id0": "0"
+  }
+}

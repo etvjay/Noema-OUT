@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "phase4-sourcify-recheck/v1",
+  "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "runAt": "2026-12-02T07:42:36.668Z",
+  "chainId": 196,
+  "address": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+  "method": "HTTP GET only (no keys, no signing, no transactions)",
+  "timeoutMs": 45000,
+  "calls": [
+    {
+      "id": "chains",
+      "scheme": "https",
+      "host": "sourcify.dev",
+      "path": "/server/chains",
+      "httpStatus": 200,
+      "error": null,
+      "bodyBytes": 79639,
+      "chain196Listed": true,
+      "ms": 1193
+    },
+    {
+      "id": "full-match-metadata",
+      "scheme": "https",
+      "host": "repo.sourcify.dev",
+      "path": "/contracts/full_match/196/0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a/metadata.json",
+      "httpStatus": 404,
+      "error": null,
+      "bodyBytes": 1131,
+      "chain196Listed": null,
+      "ms": 1613
+    },
+    {
+      "id": "partial-match-metadata",
+      "scheme": "https",
+      "host": "repo.sourcify.dev",
+      "path": "/contracts/partial_match/196/0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a/metadata.json",
+      "httpStatus": 404,
+      "error": null,
+      "bodyBytes": 1131,
+      "chain196Listed": null,
+      "ms": 707
+    }
+  ]
+}

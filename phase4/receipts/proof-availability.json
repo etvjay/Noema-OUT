@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "phase4-proof-availability/v1",
+  "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "policy": "TAP-21 section 8.2: an outcome is proven only when a proof verifies against the header that two operators agree on, at the block of the read. Anything else is proof-unavailable; proof-mismatch needs a verified proof that contradicts the agreed answer.",
+  "inputs": {
+    "rpcRecheck": {
+      "path": "phase4/evidence/rpc-recheck-output.json",
+      "sha256": "feae8ad3b7de488d0bf1931e6c1b02a0656911d1d7cca04280e9eac2e2ee4326",
+      "bytes": 68940,
+      "runAt": "2026-12-02T09:38:08.409Z"
+    },
+    "proofLatest": {
+      "path": "phase4/evidence/proof-latest-output.json",
+      "sha256": "5e616eea40006a8323ea73abd63592063f1fb39989cc924a55124b081bcdde48",
+      "bytes": 73993,
+      "runAt": "2026-12-02T09:38:17.610Z"
+    }
+  },
+  "endpoints": [
+    {
+      "name": "rpc.xlayer.tech",
+      "operator": "OKX",
+      "scheme": "https",
+      "host": "rpc.xlayer.tech"
+    },
+    {
+      "name": "xlayerrpc.okx.com",
+      "operator": "OKX",
+      "scheme": "https",
+      "host": "xlayerrpc.okx.com"
+    },
+    {
+      "name": "xlayer.drpc.org",
+      "operator": "dRPC",
+      "scheme": "https",
+      "host": "xlayer.drpc.org"
+    }
+  ],
+  "target": {
+    "address": "0x1f09daefa827f02cbb40967cc91b259763760761",
+    "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+    "what": "factory EIP-1967 implementation slot"
+  },
+  "pinnedBlock": {
+    "number": 77435233,
+    "hex": "0x49d9161",
+    "ruleCheck": {
+      "operatorHeads": {
+        "OKX": 77435237,
+        "dRPC": 77435235
+      },
+      "quorum": 2,
+      "offset": 2,
+      "computed": 77435233,
+      "recorded": 77435233,
+      "match": true
+    },
+    "header": {
+      "adopted": true,
+      "operators": 2,
+      "blockHex": "0x49d9161",
+      "stateRoot": "0x6598c457c4aa7242292a0943a4d0c45064d180b67bca1e8989d9384f07d55041",
+      "hash": "0xd532e56f25ecdc5ad2790d5fc7aaf343e9f1cd779549d6bfa69933ea4bb6e2e6",
+      "blockMatchesPinned": true
+    },
+    "proofAttempts": 12,
+    "proofsServed": 0,
+    "proofsVerified": 0,
+    "targets": [
+      {
+        "target": "factory-implementation-slot",
+        "address": "0x1f09daefa827f02cbb40967cc91b259763760761",
+        "slots": [
+          "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
+        ],
+        "attempts": [
+          {
+            "endpoint": "rpc.xlayer.tech",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayerrpc.okx.com",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayer.drpc.org",
+            "operator": "dRPC",
+            "status": "rpc-error",
+            "errorCode": 27,
+            "errorMessage": "Unknown state. First available state is 1"
+          }
+        ],
+        "servedBy": [],
+        "verifiedBy": [],
+        "observation": "not-served",
+        "tap21Outcome": "proof-unavailable",
+        "detail": "no endpoint served eth_getProof at this block"
+      },
+      {
+        "target": "site-store-implementation-slot",
+        "address": "0xd6efb7adcc9c83dc4924ad56f6a8e4e969b9adb6",
+        "slots": [
+          "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
+        ],
+        "attempts": [
+          {
+            "endpoint": "rpc.xlayer.tech",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayerrpc.okx.com",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayer.drpc.org",
+            "operator": "dRPC",
+            "status": "rpc-error",
+            "errorCode": 27,
+            "errorMessage": "Unknown state. First available state is 1"
+          }
+        ],
+        "servedBy": [],
+        "verifiedBy": [],
+        "observation": "not-served",
+        "tap21Outcome": "proof-unavailable",
+        "detail": "no endpoint served eth_getProof at this block"
+      },
+      {
+        "target": "processor-beacon-slot",
+        "address": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+        "slots": [
+          "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"
+        ],
+        "attempts": [
+          {
+            "endpoint": "rpc.xlayer.tech",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayerrpc.okx.com",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayer.drpc.org",
+            "operator": "dRPC",
+            "status": "rpc-error",
+            "errorCode": 27,
+            "errorMessage": "Unknown state. First available state is 1"
+          }
+        ],
+        "servedBy": [],
+        "verifiedBy": [],
+        "observation": "not-served",
+        "tap21Outcome": "proof-unavailable",
+        "detail": "no endpoint served eth_getProof at this block"
+      },
+      {
+        "target": "beacon-implementation-slot",
+        "address": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+        "slots": [
+          "0x0000000000000000000000000000000000000000000000000000000000000001"
+        ],
+        "attempts": [
+          {
+            "endpoint": "rpc.xlayer.tech",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayerrpc.okx.com",
+            "operator": "OKX",
+            "status": "rpc-error",
+            "errorCode": -32601,
+            "errorMessage": "rpc method is not whitelisted"
+          },
+          {
+            "endpoint": "xlayer.drpc.org",
+            "operator": "dRPC",
+            "status": "rpc-error",
+            "errorCode": 27,
+            "errorMessage": "Unknown state. First available state is 1"
+          }
+        ],
+        "servedBy": [],
+        "verifiedBy": [],
+        "observation": "not-served",
+        "tap21Outcome": "proof-unavailable",
+        "detail": "no endpoint served eth_getProof at this block"
+      }
+    ]
+  },
+  "latestObservation": {
+    "observation": "verified-at-agreed-header",
+    "servedBy": [
+      "xlayer.drpc.org"
+    ],
+    "agreedBlocks": [
+      77435253,
+      77435254,
+      77435255,
+      77435256,
+      77435257
+    ],
+    "verifiedBlocks": [
+      77435256
+    ],
+    "stateRoots": [
+      "0x184a9c3703964ee39380397d52984f6cff43b2f033e27d342718b3d534e64289"
+    ],
+    "values": [
+      "0x000000000000000000000000336e9f0f4c3fee7c8c803377e4dea00293f4ae2a"
+    ],
+    "detail": "served proof verifies against the state root that two operators agree on for block 77435256",
+    "tag": "latest",
+    "window": {
+      "from": 77435253,
+      "to": 77435257,
+      "size": 5,
+      "limit": 12,
+      "fetched": true
+    },
+    "headsBefore": {
+      "rpc.xlayer.tech": 77435254,
+      "xlayerrpc.okx.com": 77435255,
+      "xlayer.drpc.org": 77435253
+    },
+    "headsAfter": {
+      "rpc.xlayer.tech": 77435256,
+      "xlayerrpc.okx.com": 77435257,
+      "xlayer.drpc.org": 77435257
+    },
+    "proofAttempts": 3,
+    "tap21Outcome": "not-assigned"
+  },
+  "allowedClaims": [
+    "At block 77435233 the header is adopted: 2 operators agree on state root 0x6598c457c4aa7242292a0943a4d0c45064d180b67bca1e8989d9384f07d55041 (TAP-21 section 3).",
+    "No endpoint served eth_getProof at block 77435233 (0 of 12 attempts). Each pinned target is proof-unavailable under TAP-21 section 8.2.",
+    "The factory implementation slot at latest verifies against the state root that two operators agree on for block 77435256 (served by xlayer.drpc.org). This describes the window, not the pinned block."
+  ],
+  "disallowedClaims": [
+    "Presenting any read at block 77435233 as proof-verified (a TAP-21 proven outcome). This receipt assigns none.",
+    "Presenting the latest-tag observation as the proof for the pinned block.",
+    "Presenting one operator's answer as proof-verified on its own: TAP-21 section 3 item 3 requires two operators for the state root."
+  ]
+}

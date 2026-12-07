@@ -1,0 +1,10 @@
+
+ RUN  v3.2.4 <repo>/phase1
+
+ ✓ phase1.test.ts (37 tests) 35ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  15:08:29
+   Duration  1.60s (transform 400ms, setup 0ms, collect 895ms, tests 35ms, environment 3ms, prepare 261ms)
+

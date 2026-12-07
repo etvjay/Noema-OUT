@@ -1,0 +1,178 @@
+[
+  {
+    "label": "phase1 tsc",
+    "dir": "phase1",
+    "cmd": "npx tsc --noEmit",
+    "log": "phase1-tsc.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase1 vitest (default config, live excluded)",
+    "dir": "phase1",
+    "cmd": "npx vitest run",
+    "log": "phase1-vitest.log",
+    "exit": "0",
+    "files": "1 passed (1)",
+    "tests": "37 passed (37)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase2 tsc",
+    "dir": "phase2",
+    "cmd": "npx tsc --noEmit",
+    "log": "phase2-tsc.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase2 vitest (default config, live excluded)",
+    "dir": "phase2",
+    "cmd": "npx vitest run",
+    "log": "phase2-vitest.log",
+    "exit": "0",
+    "files": "1 passed (1)",
+    "tests": "12 passed (12)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase3 tsc",
+    "dir": "phase3",
+    "cmd": "npx tsc --noEmit",
+    "log": "phase3-tsc.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase3 vitest",
+    "dir": "phase3",
+    "cmd": "npx vitest run",
+    "log": "phase3-vitest.log",
+    "exit": "0",
+    "files": "5 passed (5)",
+    "tests": "43 passed (43)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase4 tsc",
+    "dir": "phase4",
+    "cmd": "npx tsc --noEmit",
+    "log": "phase4-tsc.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase4 vitest",
+    "dir": "phase4",
+    "cmd": "npx vitest run",
+    "log": "phase4-vitest.log",
+    "exit": "1",
+    "files": "1 failed | 4 passed (5)",
+    "tests": "1 failed | 57 passed (58)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase5 tsc",
+    "dir": "phase5",
+    "cmd": "npx tsc --noEmit",
+    "log": "phase5-tsc.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase5 vitest",
+    "dir": "phase5",
+    "cmd": "npx vitest run",
+    "log": "phase5-vitest.log",
+    "exit": "0",
+    "files": "6 passed (6)",
+    "tests": "51 passed (51)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase5 demo (full)",
+    "dir": "phase5",
+    "cmd": "npm run demo",
+    "log": "phase5-demo.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": "OVERALL PASS (9/9 self-checks PASS)",
+    "demoPath": null
+  },
+  {
+    "label": "phase6 tsc",
+    "dir": "phase6",
+    "cmd": "npx tsc --noEmit",
+    "log": "phase6-tsc.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase6 vitest (offline suite)",
+    "dir": "phase6",
+    "cmd": "npx vitest run",
+    "log": "phase6-vitest.log",
+    "exit": "0",
+    "files": "6 passed (6)",
+    "tests": "49 passed (49)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase6 vitest (live suite, read-only)",
+    "dir": "phase6",
+    "cmd": "npx vitest run --config vitest.live.config.ts",
+    "log": "phase6-vitest-live.log",
+    "exit": "0",
+    "files": "1 passed (1)",
+    "tests": "1 passed (1)",
+    "overall": null,
+    "demoPath": null
+  },
+  {
+    "label": "phase6 demo --offline",
+    "dir": "phase6",
+    "cmd": "npm run demo -- --offline",
+    "log": "phase6-demo-offline.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": "OVERALL PASS (9/9 self-checks PASS)",
+    "demoPath": "Demo path: PASS for the offline part. The live check was skipped (--offline). (exit 0)"
+  },
+  {
+    "label": "phase6 demo (offline + live read-only)",
+    "dir": "phase6",
+    "cmd": "npm run demo",
+    "log": "phase6-demo-full.log",
+    "exit": "0",
+    "files": null,
+    "tests": null,
+    "overall": "OVERALL PASS (9/9 self-checks PASS)",
+    "demoPath": "Demo path: PASS (exit 0)"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "chainId": 196,
+  "xorTruthTable": [
+    {
+      "input": "0x00",
+      "output": "0x00",
+      "state": "PASS",
+      "reason": null
+    },
+    {
+      "input": "0x01",
+      "output": "0x01",
+      "state": "PASS",
+      "reason": null
+    },
+    {
+      "input": "0x02",
+      "output": "0x01",
+      "state": "PASS",
+      "reason": null
+    },
+    {
+      "input": "0x03",
+      "output": "0x00",
+      "state": "PASS",
+      "reason": null
+    }
+  ],
+  "dryRun": {
+    "state": "REVERTED_AS_EXPECTED",
+    "rpcUrl": "https://rpc.xlayer.tech",
+    "processor": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+    "calldata": "0x7bd3ac1d000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000e0000000200000300000004000004000000000000000000000000000000000000",
+    "rpcError": {
+      "code": 3,
+      "message": "execution reverted: tapeout fee",
+      "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b746170656f757420666565000000000000000000000000000000000000000000"
+    },
+    "note": "eth_call reverted, as TAP-02 §6 says a zero-value simulated tapeout() call does (it reaches the fee check first). This confirms the function selector is callable on this address; it does NOT confirm X Layer's TAPEOUT_FEE value, confirm the netlist would pass §3 checks, or confirm any transistor-token balance requirement -- none of that is reachable without paying the real fee from a funded, signing wallet.",
+    "timestamp": 1796140357804
+  }
+}

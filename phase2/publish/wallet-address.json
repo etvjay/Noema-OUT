@@ -1,0 +1,7 @@
+{
+  "address": "0xD8E03769d8620af7a11f485C48FC076Fc15cbf46",
+  "chain": "X Layer (chain id 196)",
+  "purpose": "dedicated tapeout() publishing wallet for the Phase 2 AND circuit",
+  "createdAt": "2026-12-01T16:34:07.161Z",
+  "keyFile": "wallet.key (chmod 600, gitignored, never printed)"
+}

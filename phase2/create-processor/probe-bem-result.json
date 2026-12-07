@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-01T17:06:52.875Z",
+  "block": "77375778",
+  "codeBytes": 13138,
+  "push4Count": 80,
+  "push20Literals": [],
+  "matchedSelectors": [
+    {
+      "selector": "0x715018a6",
+      "signatures": [
+        "renounceOwnership()"
+      ]
+    },
+    {
+      "selector": "0xf2fde38b",
+      "signatures": [
+        "transferOwnership(address)"
+      ]
+    }
+  ],
+  "getterProbes": {},
+  "balances": {
+    "deployer": {
+      "baseUnits": "41764512395",
+      "bem": 417.64512395
+    },
+    "deadProbe": {
+      "baseUnits": "88100000",
+      "bem": 0.881
+    },
+    "publishWallet": {
+      "baseUnits": "0",
+      "bem": 0
+    }
+  },
+  "writeSimulations": {
+    "mint(address,uint256)": {
+      "skipped": "selector not in bytecode"
+    },
+    "mint(uint256)": {
+      "skipped": "selector not in bytecode"
+    },
+    "buy()": {
+      "skipped": "selector not in bytecode"
+    },
+    "claim()": {
+      "skipped": "selector not in bytecode"
+    },
+    "faucet()": {
+      "skipped": "selector not in bytecode"
+    }
+  }
+}

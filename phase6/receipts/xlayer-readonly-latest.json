@@ -1,0 +1,161 @@
+{
+  "schema": "phase6-xlayer-readonly/v1",
+  "label": "LIVE READ-ONLY. Chain reads only: eth_chainId, eth_blockNumber, eth_getBlockByNumber, eth_getCode, eth_getStorageAt, eth_call. No signing, no transaction, no fee.",
+  "observedAtUtc": "2026-12-02T14:09:48.053Z",
+  "readTag": "latest",
+  "blocks": {
+    "before": "77451553",
+    "after": "77451556",
+    "timestampUtc": "2026-12-02T14:09:52.000Z"
+  },
+  "endpointHosts": [
+    "rpc.xlayer.tech",
+    "xlayerrpc.okx.com"
+  ],
+  "endpointAttempts": [
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_chainId",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_blockNumber",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_getCode",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_getStorageAt",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_getCode",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_call",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_call",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_call",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_call",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_call",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_blockNumber",
+      "outcome": "OK",
+      "detail": "result"
+    },
+    {
+      "host": "rpc.xlayer.tech",
+      "method": "eth_getBlockByNumber",
+      "outcome": "OK",
+      "detail": "result"
+    }
+  ],
+  "methodsSent": [
+    "eth_chainId",
+    "eth_blockNumber",
+    "eth_getCode",
+    "eth_getStorageAt",
+    "eth_call",
+    "eth_getBlockByNumber"
+  ],
+  "checks": [
+    {
+      "id": "chain-id",
+      "what": "X Layer chain id (eth_chainId)",
+      "recorded": "196",
+      "source": "phase0/PHASE0.md section 1.3; phase1/xlayer-read-result.json",
+      "status": "PASS",
+      "observed": "196",
+      "reason": null
+    },
+    {
+      "id": "factory-code",
+      "what": "TapeOut factory proxy has code (eth_getCode)",
+      "recorded": "code present",
+      "source": "phase0/PHASE0.md section 1.4",
+      "status": "PASS",
+      "observed": "130 bytes of code",
+      "reason": null
+    },
+    {
+      "id": "factory-implementation",
+      "what": "factory EIP-1967 implementation slot (eth_getStorageAt)",
+      "recorded": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "source": "phase4/PHASE4.md section 1 (agreed at block 77435233)",
+      "status": "PASS",
+      "observed": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "reason": null
+    },
+    {
+      "id": "processor-code",
+      "what": "evaluation processor has code (eth_getCode)",
+      "recorded": "code present",
+      "source": "phase1/xlayer-read-result.json; phase2/xlayer-live-result.json",
+      "status": "PASS",
+      "observed": "295 bytes of code",
+      "reason": null
+    },
+    {
+      "id": "circuit-1-arity",
+      "what": "circuit 1 arity (circuitInfo, eth_call)",
+      "recorded": "nIn=2 nOut=1 nState=0 gateCount=4",
+      "source": "tapeout/adapters/tapeout/src/abi.ts (EVALUATION_CIRCUIT)",
+      "status": "PASS",
+      "observed": "nIn=2 nOut=1 nState=0 gateCount=4",
+      "reason": null
+    },
+    {
+      "id": "circuit-1-truth-table",
+      "what": "circuit 1 outputs for inputs 0 to 3 (eval, eth_call)",
+      "recorded": "0x00>0x00 0x01>0x01 0x02>0x01 0x03>0x00 (XOR)",
+      "source": "phase1/xlayer-onchain-truth-table.json; phase2/xlayer-live-result.json (xorTruthTable)",
+      "status": "PASS",
+      "observed": "0x00>0x00 0x01>0x01 0x02>0x01 0x03>0x00",
+      "reason": null
+    }
+  ],
+  "overall": "PASS",
+  "notClaimed": [
+    "The Economic Object does not use this result. Its roots, status, and decisions are unchanged by it.",
+    "A PASS shows what the endpoints returned at the observed blocks. It does not show that the contracts are correct or safe.",
+    "Factory provenance stays WAIVED, not PASS. Nothing here checks the factory's source code.",
+    "Circuit 1 on the evaluation processor is read, not used. Its recorded behavior is XOR, not AND.",
+    "No circuit of ours is published. Circuit 107 is simulated only."
+  ]
+}

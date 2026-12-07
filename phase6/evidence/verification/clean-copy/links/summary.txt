@@ -1,0 +1,38 @@
+mode links
+start 2026-12-02T14:26:10Z
+node v24.22.1 npm 10.9.4
+copy tapeout EXIT=0
+copy phase1 EXIT=0
+copy phase2 EXIT=0
+copy phase3 EXIT=0
+copy phase4 EXIT=0
+copy phase5 EXIT=0
+copy phase6 EXIT=0
+copy phase0/PHASE0.md (read by a phase6 test) EXIT=0
+key-like names in copy: 0
+key-like names listed: 1
+npm ci phase1 EXIT=0
+npm ci phase2 EXIT=0
+npm ci phase3 EXIT=0
+npm ci phase4 EXIT=0
+npm ci phase5 EXIT=0
+npm ci phase6 EXIT=0
+relative root links created EXIT=0
+phase5 demo EXIT=0
+phase5 tsc EXIT=0
+phase5 vitest EXIT=0
+phase1 tsc EXIT=0
+phase1 vitest EXIT=0
+phase2 tsc EXIT=0
+phase2 vitest EXIT=0
+phase3 tsc EXIT=0
+phase3 vitest EXIT=0
+phase4 receipt verify with pins EXIT=0
+phase6 typecheck EXIT=0
+phase6 vitest offline EXIT=0
+phase6 vitest live EXIT=0
+phase6 demo offline EXIT=0
+phase6 demo with live check EXIT=0
+files in copy that contain an absolute workspace path: 2
+remove clean copy EXIT=0
+end 2026-12-02T14:28:23Z

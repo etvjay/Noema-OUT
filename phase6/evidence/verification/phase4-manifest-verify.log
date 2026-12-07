@@ -1,0 +1,4 @@
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+FAIL files:complete: on disk but not listed: phase5-prompt.md, phase6-prompt.md
+checks 324 PASS, 1 FAIL
+EXIT=1

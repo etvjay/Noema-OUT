@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "phase4-hashing-analysis/v1",
+  "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "question": "Phase 3 PARTIAL (criterion 16): which hashing payloads in the vendored code differ from HASHING_SPEC.md, and which rule reproduces the roots recorded in the Phase 3 capsule?",
+  "method": "Read-only. The vendored rule runs through @noema/canonicalization (computeRoots) and through the parameterized rule in phase4/src/hashing.ts; the two must agree. Each variant changes one rule option and is compared with the recorded roots. No root is changed or written back.",
+  "inputs": {
+    "hashingSpec": {
+      "path": "noema-private/HASHING_SPEC.md",
+      "sha256": "fdcdce820d252252331644851e14e38a30a157aea378b1e1a6dd1452bfdbb26c",
+      "bytes": 2460
+    },
+    "vendoredCanonicalization": {
+      "path": "tapeout/vendor/noema/packages/canonicalization/src/index.ts",
+      "sha256": "f24f4bf0cd192795951bade906f05365e029c98f59c83a87079493849d709bc5",
+      "bytes": 4422
+    },
+    "replayRoots": {
+      "path": "phase3/replay/roots.ts",
+      "sha256": "575953bd29916fb7ed5db6295286f0dfabba63fdd51b120be0026bb9a363aba1",
+      "bytes": 5488
+    },
+    "phase3Hashing": {
+      "path": "phase3/src/hashing.ts",
+      "sha256": "584b128c8ee17ae0bbbdc7a69a3c5636dd85e301e1945e2a3092e6fdb3c47952",
+      "bytes": 1159
+    },
+    "phase3Capsule": {
+      "path": "phase3/phase3-capsule.json",
+      "sha256": "a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3",
+      "bytes": 22511
+    },
+    "upstreamHistory": {
+      "path": "phase4/evidence/upstream/canonicalization-history.json",
+      "sha256": "0e496d97d4af96fd28ff75085493d774246e8a3a1e44c1691f2213d9a49f5d92",
+      "bytes": 4523
+    },
+    "phase1Capsule": {
+      "path": "phase1/phase1-capsule-final.json",
+      "sha256": "561989fc924bfcdb83e0fd722b939dfa1c9d5398cb114322b8743e11891b77f3",
+      "bytes": 2524
+    }
+  },
+  "recorded": {
+    "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+    "capsuleRoot": "0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9",
+    "verificationReceiptObjectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "verificationReceiptEvidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a"
+  },
+  "phase3Inputs": {
+    "evidenceItems": 3,
+    "itemsWithoutLocator": 3,
+    "itemsWithoutFreshness": 0,
+    "verificationChecks": 0
+  },
+  "vendoredParity": {
+    "libraryObjectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "libraryEvidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+    "reproducedObjectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "reproducedEvidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+    "equal": true,
+    "leafRootsEqual": true
+  },
+  "payloadShapes": [
+    "object projection",
+    "evidence leaf",
+    "Merkle pair",
+    "Merkle empty evidence set"
+  ],
+  "payloads": [
+    {
+      "payload": "object projection",
+      "vendoredKeys": [
+        "attestations",
+        "claims",
+        "classification",
+        "domain",
+        "economics",
+        "evidence",
+        "exceptions",
+        "hashingVersion",
+        "id",
+        "identifiers",
+        "obligations",
+        "parties",
+        "provenance",
+        "relationships",
+        "representations",
+        "restrictions",
+        "rights",
+        "status",
+        "verification",
+        "version"
+      ],
+      "specListedKeys": [
+        "attestations",
+        "claims",
+        "classification",
+        "economics",
+        "evidence",
+        "exceptions",
+        "id",
+        "identifiers",
+        "obligations",
+        "parties",
+        "provenance",
+        "relationships",
+        "representations",
+        "restrictions",
+        "rights",
+        "status",
+        "verification",
+        "version"
+      ],
+      "onlyVendored": [
+        "domain",
+        "hashingVersion"
+      ],
+      "onlySpecListed": []
+    },
+    {
+      "payload": "evidence leaf",
+      "vendoredKeys": [
+        "authority",
+        "contentHash",
+        "domain",
+        "fetchedAt",
+        "freshness",
+        "hashingVersion",
+        "id",
+        "locator",
+        "metadata",
+        "observedAt",
+        "source",
+        "type"
+      ],
+      "specListedKeys": [
+        "authority",
+        "contentHash",
+        "domain",
+        "fetchedAt",
+        "freshness",
+        "id",
+        "locator",
+        "metadata",
+        "observedAt",
+        "source",
+        "type"
+      ],
+      "onlyVendored": [
+        "hashingVersion"
+      ],
+      "onlySpecListed": []
+    },
+    {
+      "payload": "Merkle node: pair",
+      "vendoredKeys": [
+        "domain",
+        "hashingVersion",
+        "left",
+        "right"
+      ],
+      "specListedKeys": [
+        "domain",
+        "left",
+        "right"
+      ],
+      "onlyVendored": [
+        "hashingVersion"
+      ],
+      "onlySpecListed": []
+    },
+    {
+      "payload": "Merkle node: empty evidence set",
+      "vendoredKeys": [
+        "domain",
+        "hashingVersion",
+        "leaves"
+      ],
+      "specListedKeys": [
+        "domain",
+        "leaves"
+      ],
+      "onlyVendored": [
+        "hashingVersion"
+      ],
+      "onlySpecListed": []
+    }
+  ],
+  "specSentences": [
+    {
+      "sentence": "Object domain: noema:economic-object:v1",
+      "lines": [
+        12
+      ]
+    },
+    {
+      "sentence": "The object root hashes this projection:",
+      "lines": [
+        21
+      ]
+    },
+    {
+      "sentence": "createdAt, updatedAt, verification.objectRoot, and",
+      "lines": [
+        46
+      ]
+    },
+    {
+      "sentence": "Each evidence leaf hashes the canonical object",
+      "lines": [
+        57
+      ]
+    },
+    {
+      "sentence": "A pair is formed",
+      "lines": [
+        75
+      ]
+    },
+    {
+      "sentence": "An empty evidence set hashes the canonical object",
+      "lines": [
+        78
+      ]
+    },
+    {
+      "sentence": "The implementation must reject values that cannot be represented as valid JSON",
+      "lines": [
+        16
+      ]
+    }
+  ],
+  "vendoredLines": {
+    "export function toObjectHashProjection": [
+      31
+    ],
+    "domain: OBJECT_DOMAIN": [
+      33
+    ],
+    "hashingVersion: HASHING_VERSION": [
+      34,
+      71,
+      96,
+      111
+    ],
+    "function evidenceLeafPayload": [
+      68
+    ],
+    "locator: evidence.locator ?? null": [
+      76
+    ],
+    "freshness: evidence.freshness ?? \"UNKNOWN\"": [
+      80
+    ],
+    "leaves: []": [
+      96
+    ],
+    "const ordered = [left, right].sort()": [
+      107
+    ],
+    "layer = next.sort()": [
+      117
+    ],
+    "checks: object.verification.checks.map": [
+      55
+    ]
+  },
+  "variants": [
+    {
+      "id": "vendored",
+      "description": "the rule as shipped",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": true
+    },
+    {
+      "id": "spec-listed",
+      "description": "HASHING_SPEC.md field lists: no hashingVersion, no object domain key",
+      "objectRoot": "0xb342cc78559821d34932004e1bae85aba3aa7bf2f1a569cb93079191b4dac6bd",
+      "evidenceRoot": "0x3ded099e14901c647647ae8eb9039f15d968512baabac959bda3f5f3919d59d3",
+      "objectRootMatchesRecorded": false,
+      "evidenceRootMatchesRecorded": false
+    },
+    {
+      "id": "vendored-without-object-domain",
+      "description": "vendored, object payload without the domain key",
+      "objectRoot": "0xacfe59d1f5e0d39cbab0da67feb1f5f5ac1d5b0f3e51bbf6a704df6dcebfd523",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "objectRootMatchesRecorded": false,
+      "evidenceRootMatchesRecorded": true
+    },
+    {
+      "id": "vendored-without-object-hashingVersion",
+      "description": "vendored, object payload without hashingVersion",
+      "objectRoot": "0x99dffaff457a6b12133c8dc26ddc0844547c13b555d608d1acdd702e0a635bcc",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "objectRootMatchesRecorded": false,
+      "evidenceRootMatchesRecorded": true
+    },
+    {
+      "id": "vendored-without-leaf-hashingVersion",
+      "description": "vendored, leaf payload without hashingVersion",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x94f06a60b19ddc0d21ea150a89b99114191886cc718b636c2f00f7b0dfe67617",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": false
+    },
+    {
+      "id": "vendored-without-pair-hashingVersion",
+      "description": "vendored, Merkle pair payload without hashingVersion",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0xd7977c8ad86487f6953959271320d5a5f0c178fabbcf01f97dc4237ac7672be7",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": false
+    },
+    {
+      "id": "vendored-without-empty-set-hashingVersion",
+      "description": "vendored, empty-set payload without hashingVersion",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": true
+    },
+    {
+      "id": "vendored-absent-locator-omitted",
+      "description": "vendored, absent locator left out instead of null",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x9df4c60d0ab3787eb8f80d4d44dee47e4ef13d3575008dbbc0c2b1791637941c",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": false
+    },
+    {
+      "id": "vendored-absent-freshness-omitted",
+      "description": "vendored, absent freshness left out instead of UNKNOWN",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": true
+    },
+    {
+      "id": "vendored-layers-not-sorted",
+      "description": "vendored, Merkle layers kept in construction order",
+      "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+      "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a",
+      "objectRootMatchesRecorded": true,
+      "evidenceRootMatchesRecorded": true
+    }
+  ],
+  "capsuleRoot": {
+    "formula": "keccak256(JCS({ domain, hashingVersion, body })), body = every top-level field except integrity",
+    "domain": "phase3:evidence-capsule-v3:v1",
+    "specCoverage": "not defined in HASHING_SPEC.md",
+    "recordedCapsuleRoot": "0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9",
+    "recomputedCapsuleRoot": "0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9",
+    "matches": true
+  },
+  "phase1Capsule": {
+    "formula": "keccak256(JCS({ domain: phase1:capsule-record:v1, hashingVersion, ...content })); content = every top-level field except capsuleRoot",
+    "hashingVersion": "noema-hashing-v1",
+    "hashingVersionMatchesPhase4Constant": true,
+    "recordedCapsuleRoot": "0x34e63f94f231724c12980926548d8c87a8069acf426e4a161ca1a08ffb5d0f1a",
+    "recomputedWithVendoredHashCanonical": "0x34e63f94f231724c12980926548d8c87a8069acf426e4a161ca1a08ffb5d0f1a",
+    "recomputedWithPhase4Canonicalize": "0x34e63f94f231724c12980926548d8c87a8069acf426e4a161ca1a08ffb5d0f1a",
+    "matches": true
+  },
+  "syntheticLayerCheck": {
+    "leaves": 5,
+    "description": "five synthetic items derived from the first Phase 3 evidence item; not part of the capsule",
+    "vendoredRoot": "0xc57c1dc2c78b1e312a4bccba52856b798c8247194eeefa5a78034cbcf2ed708b",
+    "layersNotSortedRoot": "0xc57c1dc2c78b1e312a4bccba52856b798c8247194eeefa5a78034cbcf2ed708b",
+    "rootsDiffer": false
+  },
+  "emptySetCheck": {
+    "vendoredRoot": "0x49d4d383bec900caa25dd980e864dd9209bd84ff20fb4b0835f07be5680ad922",
+    "specListedRoot": "0xd6c181e3bea403ebddfe4b08923ae5ce764d158060d34e6008104c390d50f752",
+    "note": "no empty evidence set occurs in the Phase 3 capsule, so no recorded root tests this payload"
+  },
+  "conclusion": {
+    "vendoredReproducesRecordedObjectRoot": true,
+    "vendoredReproducesRecordedEvidenceRoot": true,
+    "vendoredReproducesRecordedCapsuleRoot": true,
+    "vendoredReproducesPhase1CapsuleRoot": true,
+    "specListedReproducesRecordedObjectRoot": false,
+    "specListedReproducesRecordedEvidenceRoot": false,
+    "recommendation": "Keep the roots as computed (vendored rule, noema-hashing-v1). Amend HASHING_SPEC.md upstream in Noema to state the four payload shapes, the object domain key, the absent-field defaults, the check fields that are hashed, and the Merkle layer order. Do not change Phase 1 or Phase 3 roots."
+  },
+  "upstreamHistory": {
+    "schemaVersion": "phase4-upstream-history/v1",
+    "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+    "source": {
+      "repository": "https://github.com/etvjay/Noema",
+      "pinnedCommit": "d8a2cc388f1d4b82d1bb71328aa366d8628c3913",
+      "pinnedBy": "tapeout/vendor/noema/SOURCE.md"
+    },
+    "method": "Read-only GET requests: api.github.com commit listings and commit details, and raw.githubusercontent.com for HASHING_SPEC.md. No credentials, no write requests.",
+    "specHistory": {
+      "path": "HASHING_SPEC.md",
+      "commitCount": 1,
+      "commits": [
+        {
+          "sha": "841f991386840b3bfb64725a737a638fa11b10c6",
+          "date": "2026-08-14T05:23:08Z",
+          "message": "bootstrap Noema economic intelligence foundation"
+        }
+      ]
+    },
+    "specAtPinnedCommit": {
+      "identicalToLocalCopy": true,
+      "localPath": "noema-private/HASHING_SPEC.md",
+      "localBytes": 2460,
+      "upstreamBytes": 2460
+    },
+    "codeHistory": {
+      "path": "packages/canonicalization/src/index.ts",
+      "commitCount": 4,
+      "commits": [
+        {
+          "sha": "315699102af6983e0096da247f5072a025d25f5d",
+          "date": "2026-08-15T22:01:02Z",
+          "message": "Merge remote-tracking branch 'origin/agent/noema-integration-lab' into agent/bootstrap-foundation"
+        },
+        {
+          "sha": "ac2abcb5a31156f43ed1b9b611f988ae3b15c32f",
+          "date": "2026-08-15T21:19:13Z",
+          "message": "feat(semantic): make semantic A/B/C fixtures executable from evidence"
+        },
+        {
+          "sha": "81c74920485e1e8e4b3ffff558a336a3b2549d21",
+          "date": "2026-08-15T20:58:55Z",
+          "message": "fix(canonicalization): exclude verification timestamps from object roots"
+        },
+        {
+          "sha": "841f991386840b3bfb64725a737a638fa11b10c6",
+          "date": "2026-08-14T05:23:08Z",
+          "message": "bootstrap Noema economic intelligence foundation"
+        }
+      ]
+    },
+    "introducingCommit": {
+      "sha": "81c74920485e1e8e4b3ffff558a336a3b2549d21",
+      "date": "2026-08-15T20:58:55Z",
+      "message": "fix(canonicalization): exclude verification timestamps from object roots",
+      "file": "packages/canonicalization/src/index.ts",
+      "patch": "@@ -31,6 +31,7 @@ export function hashCanonical(value: JsonValue | Record): Hex {\n export function toObjectHashProjection(object: EconomicObject): Record {\n   return {\n     domain: OBJECT_DOMAIN,\n+    hashingVersion: HASHING_VERSION,\n     id: object.id,\n     version: object.version,\n     classification: object.classification,\n@@ -51,14 +52,23 @@ export function toObjectHashProjection(object: EconomicObject): Record ({\n+        id: check.id,\n+        type: check.type,\n+        subject: check.subject,\n+        result: check.result,\n+        evidence: check.evidence,\n+        ruleVersion: check.ruleVersion,\n+        ...(check.reason === undefined ? {} : { reason: check.reason })\n+      }))\n     }\n   };\n }\n \n function evidenceLeafPayload(evidence: Evidence): Record {\n   return {\n     domain: EVIDENCE_LEAF_DOMAIN,\n+    hashingVersion: HASHING_VERSION,\n     id: evidence.id,\n     type: evidence.type,\n     source: evidence.source,\n@@ -83,7 +93,7 @@ export function evidenceLeaves(evidence: readonly Evidence[]): Hex[] {\n export function evidenceMerkleRoot(evidence: readonly Evidence[]): Hex {\n   let layer = evidenceLeaves(evidence);\n   if (layer.length === 0) {\n-    return hashCanonical({ domain: MERKLE_DOMAIN, leaves: [] });\n+    return hashCanonical({ domain: MERKLE_DOMAIN, hashingVersion: HASHING_VERSION, leaves: [] });\n   }\n \n   while (layer.length > 1) {\n@@ -98,6 +108,7 @@ export function evidenceMerkleRoot(evidence: readonly Evidence[]): Hex {\n       next.push(\n         hashCanonical({\n           domain: MERKLE_DOMAIN,\n+          hashingVersion: HASHING_VERSION,\n           left: ordered[0],\n           right: ordered[1]\n         })",
+      "summary": "Adds hashingVersion to the object projection, the evidence leaf, the Merkle pair, and the empty evidence set. Replaces verification.checks (full check objects) with a whitelist (id, type, subject, result, evidence, ruleVersion, reason) that drops timestamp."
+    },
+    "bootstrapCommit": {
+      "sha": "841f991386840b3bfb64725a737a638fa11b10c6",
+      "date": "2026-08-14T05:23:08Z",
+      "message": "bootstrap Noema economic intelligence foundation",
+      "note": "Adds HASHING_SPEC.md and the first canonicalization code. The exported HASHING_VERSION constant is present, but no payload uses it."
+    }
+  }
+}

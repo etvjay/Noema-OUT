@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "phase4-upstream-history/v1",
+  "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "source": {
+    "repository": "https://github.com/etvjay/Noema",
+    "pinnedCommit": "d8a2cc388f1d4b82d1bb71328aa366d8628c3913",
+    "pinnedBy": "tapeout/vendor/noema/SOURCE.md"
+  },
+  "method": "Read-only GET requests: api.github.com commit listings and commit details, and raw.githubusercontent.com for HASHING_SPEC.md. No credentials, no write requests.",
+  "specHistory": {
+    "path": "HASHING_SPEC.md",
+    "commitCount": 1,
+    "commits": [
+      {
+        "sha": "841f991386840b3bfb64725a737a638fa11b10c6",
+        "date": "2026-08-14T05:23:08Z",
+        "message": "bootstrap Noema economic intelligence foundation"
+      }
+    ]
+  },
+  "specAtPinnedCommit": {
+    "identicalToLocalCopy": true,
+    "localPath": "noema-private/HASHING_SPEC.md",
+    "localBytes": 2460,
+    "upstreamBytes": 2460
+  },
+  "codeHistory": {
+    "path": "packages/canonicalization/src/index.ts",
+    "commitCount": 4,
+    "commits": [
+      {
+        "sha": "315699102af6983e0096da247f5072a025d25f5d",
+        "date": "2026-08-15T22:01:02Z",
+        "message": "Merge remote-tracking branch 'origin/agent/noema-integration-lab' into agent/bootstrap-foundation"
+      },
+      {
+        "sha": "ac2abcb5a31156f43ed1b9b611f988ae3b15c32f",
+        "date": "2026-08-15T21:19:13Z",
+        "message": "feat(semantic): make semantic A/B/C fixtures executable from evidence"
+      },
+      {
+        "sha": "81c74920485e1e8e4b3ffff558a336a3b2549d21",
+        "date": "2026-08-15T20:58:55Z",
+        "message": "fix(canonicalization): exclude verification timestamps from object roots"
+      },
+      {
+        "sha": "841f991386840b3bfb64725a737a638fa11b10c6",
+        "date": "2026-08-14T05:23:08Z",
+        "message": "bootstrap Noema economic intelligence foundation"
+      }
+    ]
+  },
+  "introducingCommit": {
+    "sha": "81c74920485e1e8e4b3ffff558a336a3b2549d21",
+    "date": "2026-08-15T20:58:55Z",
+    "message": "fix(canonicalization): exclude verification timestamps from object roots",
+    "file": "packages/canonicalization/src/index.ts",
+    "patch": "@@ -31,6 +31,7 @@ export function hashCanonical(value: JsonValue | Record): Hex {\n export function toObjectHashProjection(object: EconomicObject): Record {\n   return {\n     domain: OBJECT_DOMAIN,\n+    hashingVersion: HASHING_VERSION,\n     id: object.id,\n     version: object.version,\n     classification: object.classification,\n@@ -51,14 +52,23 @@ export function toObjectHashProjection(object: EconomicObject): Record ({\n+        id: check.id,\n+        type: check.type,\n+        subject: check.subject,\n+        result: check.result,\n+        evidence: check.evidence,\n+        ruleVersion: check.ruleVersion,\n+        ...(check.reason === undefined ? {} : { reason: check.reason })\n+      }))\n     }\n   };\n }\n \n function evidenceLeafPayload(evidence: Evidence): Record {\n   return {\n     domain: EVIDENCE_LEAF_DOMAIN,\n+    hashingVersion: HASHING_VERSION,\n     id: evidence.id,\n     type: evidence.type,\n     source: evidence.source,\n@@ -83,7 +93,7 @@ export function evidenceLeaves(evidence: readonly Evidence[]): Hex[] {\n export function evidenceMerkleRoot(evidence: readonly Evidence[]): Hex {\n   let layer = evidenceLeaves(evidence);\n   if (layer.length === 0) {\n-    return hashCanonical({ domain: MERKLE_DOMAIN, leaves: [] });\n+    return hashCanonical({ domain: MERKLE_DOMAIN, hashingVersion: HASHING_VERSION, leaves: [] });\n   }\n \n   while (layer.length > 1) {\n@@ -98,6 +108,7 @@ export function evidenceMerkleRoot(evidence: readonly Evidence[]): Hex {\n       next.push(\n         hashCanonical({\n           domain: MERKLE_DOMAIN,\n+          hashingVersion: HASHING_VERSION,\n           left: ordered[0],\n           right: ordered[1]\n         })",
+    "summary": "Adds hashingVersion to the object projection, the evidence leaf, the Merkle pair, and the empty evidence set. Replaces verification.checks (full check objects) with a whitelist (id, type, subject, result, evidence, ruleVersion, reason) that drops timestamp."
+  },
+  "bootstrapCommit": {
+    "sha": "841f991386840b3bfb64725a737a638fa11b10c6",
+    "date": "2026-08-14T05:23:08Z",
+    "message": "bootstrap Noema economic intelligence foundation",
+    "note": "Adds HASHING_SPEC.md and the first canonicalization code. The exported HASHING_VERSION constant is present, but no payload uses it."
+  }
+}

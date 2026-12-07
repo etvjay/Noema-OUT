@@ -1,0 +1,62 @@
+[
+  {
+    "custodyVerified": false,
+    "navEvidenceFresh": false,
+    "packedInput": "0x00",
+    "decision": "BLOCK",
+    "reasonCodes": [
+      "MANDATE_ACTIVE",
+      "VERIFICATION_FAILED",
+      "OBJECT_PARTIALLY_RESOLVED",
+      "NOT_PROHIBITED",
+      "ASSET_CLASS_ALLOWED",
+      "CLAIM_STATE_MISMATCH_COLLATERAL.CUSTODIED",
+      "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+    ]
+  },
+  {
+    "custodyVerified": true,
+    "navEvidenceFresh": false,
+    "packedInput": "0x01",
+    "decision": "BLOCK",
+    "reasonCodes": [
+      "MANDATE_ACTIVE",
+      "VERIFICATION_FAILED",
+      "OBJECT_PARTIALLY_RESOLVED",
+      "NOT_PROHIBITED",
+      "ASSET_CLASS_ALLOWED",
+      "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED",
+      "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+    ]
+  },
+  {
+    "custodyVerified": false,
+    "navEvidenceFresh": true,
+    "packedInput": "0x02",
+    "decision": "BLOCK",
+    "reasonCodes": [
+      "MANDATE_ACTIVE",
+      "VERIFICATION_PASSED",
+      "OBJECT_RESOLVED",
+      "NOT_PROHIBITED",
+      "ASSET_CLASS_ALLOWED",
+      "CLAIM_STATE_MISMATCH_COLLATERAL.CUSTODIED",
+      "REQUIRED_EVIDENCE_API_RESPONSE_SATISFIED"
+    ]
+  },
+  {
+    "custodyVerified": true,
+    "navEvidenceFresh": true,
+    "packedInput": "0x03",
+    "decision": "ALLOW",
+    "reasonCodes": [
+      "MANDATE_ACTIVE",
+      "VERIFICATION_PASSED",
+      "OBJECT_RESOLVED",
+      "NOT_PROHIBITED",
+      "ASSET_CLASS_ALLOWED",
+      "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED",
+      "REQUIRED_EVIDENCE_API_RESPONSE_SATISFIED"
+    ]
+  }
+]

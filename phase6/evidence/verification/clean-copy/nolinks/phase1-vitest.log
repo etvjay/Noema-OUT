@@ -1,0 +1,10 @@
+
+ RUN  v3.2.4 <repo>/phase6/evidence/clean-copy/phase1
+
+ ✓ phase1.test.ts (37 tests) 66ms
+
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  15:29:31
+   Duration  1.83s (transform 417ms, setup 0ms, collect 1.19s, tests 66ms, environment 0ms, prepare 204ms)
+

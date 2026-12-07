@@ -1,0 +1,10 @@
+{
+  "note": "The live on-chain circuit's observed truth table is XOR of the two input bits, not the AND this file's own local circuit-evaluation.ts assumes. See xlayer-onchain-truth-table.json for the observed values and xlayer-read.ts's file header for the full explanation.",
+  "localCircuitInput": "0x01",
+  "localCircuitOutput": "0x00",
+  "localReplayConsistent": true,
+  "liveReadState": "PASS",
+  "liveReadOutput": "0x01",
+  "liveReadBlockNumber": "77369748",
+  "liveAndLocalOutputsMatch": false
+}

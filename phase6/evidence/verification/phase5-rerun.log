@@ -1,0 +1,29 @@
+TSC_EXIT=0
+
+ RUN  v3.2.7 <repo>/phase5
+
+ ✓ tests/tamper.test.ts (9 tests) 1122ms
+   ✓ the Phase 3 capsule > replays PASS on internal checks, 24 of 24  304ms
+ ✓ tests/cases.test.ts (13 tests) 93ms
+ ✓ tests/pins.test.ts (5 tests) 175ms
+ ✓ tests/object-view.test.ts (6 tests) 13ms
+ ✓ tests/demo.test.ts (10 tests) 21200ms
+   ✓ cli/demo.ts > exits 0, prints the label first, prints the object before the cases, and reports 9 of 9  10733ms
+   ✓ cli/demo.ts > --object prints section 1 only  7599ms
+   ✓ cli/demo.ts > exits 2 for an unknown argument  2773ms
+ ✓ tests/replay-cli.test.ts (8 tests) 37143ms
+   ✓ cli/replay.ts > replays the Phase 3 capsule: exit 0, label first, 24 of 24  13509ms
+   ✓ cli/replay.ts > compares with the pins: exit 0, 26 of 26  10980ms
+   ✓ cli/replay.ts > FAILs a naive edit visibly: exit 1, and FAIL lines for the roots  4907ms
+   ✓ cli/replay.ts > passes a consistent forgery without pins, with a note, and FAILs it with pins  3920ms
+   ✓ cli/replay.ts > FAILs when an expected root differs from the replayed one  980ms
+   ✓ cli/replay.ts > exits 2 for an unknown option  917ms
+   ✓ cli/replay.ts > exits 2 for an unknown tamper name  964ms
+   ✓ cli/replay.ts > exits 2 for a file that cannot be read  961ms
+
+ Test Files  6 passed (6)
+      Tests  51 passed (51)
+   Start at  14:26:16
+   Duration  42.46s (transform 5.42s, setup 0ms, collect 34.12s, tests 59.75s, environment 10ms, prepare 6.77s)
+
+VITEST_EXIT=0

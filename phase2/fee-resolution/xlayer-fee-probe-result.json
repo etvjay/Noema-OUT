@@ -1,0 +1,1008 @@
+{
+  "probeTimestamp": "2026-12-01T16:00:07.610Z",
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "chainId": 196,
+  "blockNumber": 77371734,
+  "codeChecks": {
+    "evaluationProcessor": {
+      "address": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+      "hasCode": true,
+      "codeLength": 295
+    },
+    "circuitImplementation": {
+      "address": "0x977f217887E085D298Cb3819cDAD5A0ee35F29B2",
+      "hasCode": true,
+      "codeLength": 12562
+    },
+    "circuitBeacon": {
+      "address": "0xf70d1ed4f62CF3780157B0b421b7E2F45bD0991C",
+      "hasCode": true,
+      "codeLength": 619
+    },
+    "processorFactory": {
+      "address": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+      "hasCode": true,
+      "codeLength": 130
+    },
+    "bemTokenXLayer": {
+      "address": "0x60e62efa9405d6873c5deabd4e6cc91c25363952",
+      "hasCode": true,
+      "codeLength": 13138
+    }
+  },
+  "functionProbeResults": {
+    "evaluationProcessor": {
+      "address": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+      "calls": {
+        "TAPEOUT_FEE()": {
+          "signature": "TAPEOUT_FEE()",
+          "selector": "0xadfb2b69",
+          "data": "0xadfb2b69",
+          "outcome": "RETURNED",
+          "rawResult": "0x00000000000000000000000000000000000000000000000000049e57d6354000",
+          "decodedUint256": "1300000000000000"
+        },
+        "tapeoutFee()": {
+          "signature": "tapeoutFee()",
+          "selector": "0xe01ddd10",
+          "data": "0xe01ddd10",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TAPE_OUT_FEE()": {
+          "signature": "TAPE_OUT_FEE()",
+          "selector": "0x11e7836b",
+          "data": "0x11e7836b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "FEE()": {
+          "signature": "FEE()",
+          "selector": "0xc57981b5",
+          "data": "0xc57981b5",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "fee()": {
+          "signature": "fee()",
+          "selector": "0xddca3f43",
+          "data": "0xddca3f43",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "getFee()": {
+          "signature": "getFee()",
+          "selector": "0xced72f87",
+          "data": "0xced72f87",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "deployFee()": {
+          "signature": "deployFee()",
+          "selector": "0xeb2a5d2c",
+          "data": "0xeb2a5d2c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "DEPLOY_FEE()": {
+          "signature": "DEPLOY_FEE()",
+          "selector": "0x4f23daf3",
+          "data": "0x4f23daf3",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_DEPLOY_FEE()": {
+          "signature": "MAX_DEPLOY_FEE()",
+          "selector": "0xc5c4a614",
+          "data": "0xc5c4a614",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_PROTOCOL_FEE()": {
+          "signature": "MAX_PROTOCOL_FEE()",
+          "selector": "0xb8ca3b83",
+          "data": "0xb8ca3b83",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_MINT_PRICE()": {
+          "signature": "MAX_MINT_PRICE()",
+          "selector": "0x8efc9196",
+          "data": "0x8efc9196",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "protocolFee()": {
+          "signature": "protocolFee()",
+          "selector": "0xb0e21e8a",
+          "data": "0xb0e21e8a",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "mintPrice()": {
+          "signature": "mintPrice()",
+          "selector": "0x6817c76c",
+          "data": "0x6817c76c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorToken()": {
+          "signature": "transistorToken()",
+          "selector": "0x000b3ed9",
+          "data": "0x000b3ed9",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TRANSISTOR_TOKEN()": {
+          "signature": "TRANSISTOR_TOKEN()",
+          "selector": "0x79e0e979",
+          "data": "0x79e0e979",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorTokenAddress()": {
+          "signature": "transistorTokenAddress()",
+          "selector": "0xa9a46f8d",
+          "data": "0xa9a46f8d",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "gateToken()": {
+          "signature": "gateToken()",
+          "selector": "0x4ee2e2d8",
+          "data": "0x4ee2e2d8",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "GATE_TOKEN()": {
+          "signature": "GATE_TOKEN()",
+          "selector": "0x1526c836",
+          "data": "0x1526c836",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "nandToken()": {
+          "signature": "nandToken()",
+          "selector": "0x9b4c7dce",
+          "data": "0x9b4c7dce",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "tokenAddress()": {
+          "signature": "tokenAddress()",
+          "selector": "0x9d76ea58",
+          "data": "0x9d76ea58",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "bem()": {
+          "signature": "bem()",
+          "selector": "0x8765cf7b",
+          "data": "0x8765cf7b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "BEM()": {
+          "signature": "BEM()",
+          "selector": "0x65bcc02b",
+          "data": "0x65bcc02b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorBalance(address)": {
+          "signature": "transistorBalance(address)",
+          "selector": "0x566f5709",
+          "data": "0x566f57090000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "balanceOf(address)": {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        }
+      }
+    },
+    "circuitImplementation": {
+      "address": "0x977f217887E085D298Cb3819cDAD5A0ee35F29B2",
+      "calls": {
+        "TAPEOUT_FEE()": {
+          "signature": "TAPEOUT_FEE()",
+          "selector": "0xadfb2b69",
+          "data": "0xadfb2b69",
+          "outcome": "RETURNED",
+          "rawResult": "0x00000000000000000000000000000000000000000000000000049e57d6354000",
+          "decodedUint256": "1300000000000000"
+        },
+        "tapeoutFee()": {
+          "signature": "tapeoutFee()",
+          "selector": "0xe01ddd10",
+          "data": "0xe01ddd10",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TAPE_OUT_FEE()": {
+          "signature": "TAPE_OUT_FEE()",
+          "selector": "0x11e7836b",
+          "data": "0x11e7836b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "FEE()": {
+          "signature": "FEE()",
+          "selector": "0xc57981b5",
+          "data": "0xc57981b5",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "fee()": {
+          "signature": "fee()",
+          "selector": "0xddca3f43",
+          "data": "0xddca3f43",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "getFee()": {
+          "signature": "getFee()",
+          "selector": "0xced72f87",
+          "data": "0xced72f87",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "deployFee()": {
+          "signature": "deployFee()",
+          "selector": "0xeb2a5d2c",
+          "data": "0xeb2a5d2c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "DEPLOY_FEE()": {
+          "signature": "DEPLOY_FEE()",
+          "selector": "0x4f23daf3",
+          "data": "0x4f23daf3",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_DEPLOY_FEE()": {
+          "signature": "MAX_DEPLOY_FEE()",
+          "selector": "0xc5c4a614",
+          "data": "0xc5c4a614",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_PROTOCOL_FEE()": {
+          "signature": "MAX_PROTOCOL_FEE()",
+          "selector": "0xb8ca3b83",
+          "data": "0xb8ca3b83",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_MINT_PRICE()": {
+          "signature": "MAX_MINT_PRICE()",
+          "selector": "0x8efc9196",
+          "data": "0x8efc9196",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "protocolFee()": {
+          "signature": "protocolFee()",
+          "selector": "0xb0e21e8a",
+          "data": "0xb0e21e8a",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "mintPrice()": {
+          "signature": "mintPrice()",
+          "selector": "0x6817c76c",
+          "data": "0x6817c76c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorToken()": {
+          "signature": "transistorToken()",
+          "selector": "0x000b3ed9",
+          "data": "0x000b3ed9",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TRANSISTOR_TOKEN()": {
+          "signature": "TRANSISTOR_TOKEN()",
+          "selector": "0x79e0e979",
+          "data": "0x79e0e979",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorTokenAddress()": {
+          "signature": "transistorTokenAddress()",
+          "selector": "0xa9a46f8d",
+          "data": "0xa9a46f8d",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "gateToken()": {
+          "signature": "gateToken()",
+          "selector": "0x4ee2e2d8",
+          "data": "0x4ee2e2d8",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "GATE_TOKEN()": {
+          "signature": "GATE_TOKEN()",
+          "selector": "0x1526c836",
+          "data": "0x1526c836",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "nandToken()": {
+          "signature": "nandToken()",
+          "selector": "0x9b4c7dce",
+          "data": "0x9b4c7dce",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "tokenAddress()": {
+          "signature": "tokenAddress()",
+          "selector": "0x9d76ea58",
+          "data": "0x9d76ea58",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "bem()": {
+          "signature": "bem()",
+          "selector": "0x8765cf7b",
+          "data": "0x8765cf7b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "BEM()": {
+          "signature": "BEM()",
+          "selector": "0x65bcc02b",
+          "data": "0x65bcc02b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorBalance(address)": {
+          "signature": "transistorBalance(address)",
+          "selector": "0x566f5709",
+          "data": "0x566f57090000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "balanceOf(address)": {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        }
+      }
+    },
+    "processorFactory": {
+      "address": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+      "calls": {
+        "TAPEOUT_FEE()": {
+          "signature": "TAPEOUT_FEE()",
+          "selector": "0xadfb2b69",
+          "data": "0xadfb2b69",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "tapeoutFee()": {
+          "signature": "tapeoutFee()",
+          "selector": "0xe01ddd10",
+          "data": "0xe01ddd10",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TAPE_OUT_FEE()": {
+          "signature": "TAPE_OUT_FEE()",
+          "selector": "0x11e7836b",
+          "data": "0x11e7836b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "FEE()": {
+          "signature": "FEE()",
+          "selector": "0xc57981b5",
+          "data": "0xc57981b5",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "fee()": {
+          "signature": "fee()",
+          "selector": "0xddca3f43",
+          "data": "0xddca3f43",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "getFee()": {
+          "signature": "getFee()",
+          "selector": "0xced72f87",
+          "data": "0xced72f87",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "deployFee()": {
+          "signature": "deployFee()",
+          "selector": "0xeb2a5d2c",
+          "data": "0xeb2a5d2c",
+          "outcome": "RETURNED",
+          "rawResult": "0x0000000000000000000000000000000000000000000000000000000000989680",
+          "decodedUint256": "10000000"
+        },
+        "DEPLOY_FEE()": {
+          "signature": "DEPLOY_FEE()",
+          "selector": "0x4f23daf3",
+          "data": "0x4f23daf3",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_DEPLOY_FEE()": {
+          "signature": "MAX_DEPLOY_FEE()",
+          "selector": "0xc5c4a614",
+          "data": "0xc5c4a614",
+          "outcome": "RETURNED",
+          "rawResult": "0x00000000000000000000000000000000000000000000000000000002540be400",
+          "decodedUint256": "10000000000"
+        },
+        "MAX_PROTOCOL_FEE()": {
+          "signature": "MAX_PROTOCOL_FEE()",
+          "selector": "0xb8ca3b83",
+          "data": "0xb8ca3b83",
+          "outcome": "RETURNED",
+          "rawResult": "0x000000000000000000000000000000000000000000000000000000003b9aca00",
+          "decodedUint256": "1000000000"
+        },
+        "MAX_MINT_PRICE()": {
+          "signature": "MAX_MINT_PRICE()",
+          "selector": "0x8efc9196",
+          "data": "0x8efc9196",
+          "outcome": "RETURNED",
+          "rawResult": "0x000000000000000000000000000000000000000000000000000000e8d4a51000",
+          "decodedUint256": "1000000000000"
+        },
+        "protocolFee()": {
+          "signature": "protocolFee()",
+          "selector": "0xb0e21e8a",
+          "data": "0xb0e21e8a",
+          "outcome": "RETURNED",
+          "rawResult": "0x00000000000000000000000000000000000000000000000000000000000f4240",
+          "decodedUint256": "1000000"
+        },
+        "mintPrice()": {
+          "signature": "mintPrice()",
+          "selector": "0x6817c76c",
+          "data": "0x6817c76c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorToken()": {
+          "signature": "transistorToken()",
+          "selector": "0x000b3ed9",
+          "data": "0x000b3ed9",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TRANSISTOR_TOKEN()": {
+          "signature": "TRANSISTOR_TOKEN()",
+          "selector": "0x79e0e979",
+          "data": "0x79e0e979",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorTokenAddress()": {
+          "signature": "transistorTokenAddress()",
+          "selector": "0xa9a46f8d",
+          "data": "0xa9a46f8d",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "gateToken()": {
+          "signature": "gateToken()",
+          "selector": "0x4ee2e2d8",
+          "data": "0x4ee2e2d8",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "GATE_TOKEN()": {
+          "signature": "GATE_TOKEN()",
+          "selector": "0x1526c836",
+          "data": "0x1526c836",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "nandToken()": {
+          "signature": "nandToken()",
+          "selector": "0x9b4c7dce",
+          "data": "0x9b4c7dce",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "tokenAddress()": {
+          "signature": "tokenAddress()",
+          "selector": "0x9d76ea58",
+          "data": "0x9d76ea58",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "bem()": {
+          "signature": "bem()",
+          "selector": "0x8765cf7b",
+          "data": "0x8765cf7b",
+          "outcome": "RETURNED",
+          "rawResult": "0x00000000000000000000000060e62efa9405d6873c5deabd4e6cc91c25363952",
+          "decodedUint256": "553196377827251284865496621441754226025190275410"
+        },
+        "BEM()": {
+          "signature": "BEM()",
+          "selector": "0x65bcc02b",
+          "data": "0x65bcc02b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorBalance(address)": {
+          "signature": "transistorBalance(address)",
+          "selector": "0x566f5709",
+          "data": "0x566f57090000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "balanceOf(address)": {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        }
+      }
+    },
+    "bemTokenXLayer": {
+      "address": "0x60e62efa9405d6873c5deabd4e6cc91c25363952",
+      "calls": {
+        "TAPEOUT_FEE()": {
+          "signature": "TAPEOUT_FEE()",
+          "selector": "0xadfb2b69",
+          "data": "0xadfb2b69",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "tapeoutFee()": {
+          "signature": "tapeoutFee()",
+          "selector": "0xe01ddd10",
+          "data": "0xe01ddd10",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TAPE_OUT_FEE()": {
+          "signature": "TAPE_OUT_FEE()",
+          "selector": "0x11e7836b",
+          "data": "0x11e7836b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "FEE()": {
+          "signature": "FEE()",
+          "selector": "0xc57981b5",
+          "data": "0xc57981b5",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "fee()": {
+          "signature": "fee()",
+          "selector": "0xddca3f43",
+          "data": "0xddca3f43",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "getFee()": {
+          "signature": "getFee()",
+          "selector": "0xced72f87",
+          "data": "0xced72f87",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "deployFee()": {
+          "signature": "deployFee()",
+          "selector": "0xeb2a5d2c",
+          "data": "0xeb2a5d2c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "DEPLOY_FEE()": {
+          "signature": "DEPLOY_FEE()",
+          "selector": "0x4f23daf3",
+          "data": "0x4f23daf3",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_DEPLOY_FEE()": {
+          "signature": "MAX_DEPLOY_FEE()",
+          "selector": "0xc5c4a614",
+          "data": "0xc5c4a614",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_PROTOCOL_FEE()": {
+          "signature": "MAX_PROTOCOL_FEE()",
+          "selector": "0xb8ca3b83",
+          "data": "0xb8ca3b83",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "MAX_MINT_PRICE()": {
+          "signature": "MAX_MINT_PRICE()",
+          "selector": "0x8efc9196",
+          "data": "0x8efc9196",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "protocolFee()": {
+          "signature": "protocolFee()",
+          "selector": "0xb0e21e8a",
+          "data": "0xb0e21e8a",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "mintPrice()": {
+          "signature": "mintPrice()",
+          "selector": "0x6817c76c",
+          "data": "0x6817c76c",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorToken()": {
+          "signature": "transistorToken()",
+          "selector": "0x000b3ed9",
+          "data": "0x000b3ed9",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "TRANSISTOR_TOKEN()": {
+          "signature": "TRANSISTOR_TOKEN()",
+          "selector": "0x79e0e979",
+          "data": "0x79e0e979",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorTokenAddress()": {
+          "signature": "transistorTokenAddress()",
+          "selector": "0xa9a46f8d",
+          "data": "0xa9a46f8d",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "gateToken()": {
+          "signature": "gateToken()",
+          "selector": "0x4ee2e2d8",
+          "data": "0x4ee2e2d8",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "GATE_TOKEN()": {
+          "signature": "GATE_TOKEN()",
+          "selector": "0x1526c836",
+          "data": "0x1526c836",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "nandToken()": {
+          "signature": "nandToken()",
+          "selector": "0x9b4c7dce",
+          "data": "0x9b4c7dce",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "tokenAddress()": {
+          "signature": "tokenAddress()",
+          "selector": "0x9d76ea58",
+          "data": "0x9d76ea58",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "bem()": {
+          "signature": "bem()",
+          "selector": "0x8765cf7b",
+          "data": "0x8765cf7b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "BEM()": {
+          "signature": "BEM()",
+          "selector": "0x65bcc02b",
+          "data": "0x65bcc02b",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "transistorBalance(address)": {
+          "signature": "transistorBalance(address)",
+          "selector": "0x566f5709",
+          "data": "0x566f57090000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "REVERTED_OR_ERROR",
+          "error": {
+            "shortMessage": "RPC Request failed.",
+            "details": "execution reverted"
+          }
+        },
+        "balanceOf(address)": {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "data": "0x70a082310000000000000000000000000000000000000000000000000000000000000000",
+          "outcome": "RETURNED",
+          "rawResult": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "decodedUint256": "0"
+        }
+      }
+    }
+  },
+  "tapeoutBareSelectorCall": {
+    "note": "Calling just the 4-byte tapeout(bytes,uint32,uint32) selector with no ABI-encoded args, value 0 -- expected to revert either on fee (TAP-02 says fee check is first) or on an ABI decode/calldata-length issue inside the contract before reaching the fee check. Recorded exactly as returned.",
+    "selector": "0x7bd3ac1d",
+    "result": {
+      "ok": false,
+      "error": {
+        "shortMessage": "RPC Request failed.",
+        "details": "execution reverted"
+      }
+    }
+  }
+}

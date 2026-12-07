@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-01T16:38:17.761Z",
+  "simulatedTransfer_deployerToFreshWallet_id0_amount2": {
+    "ok": true,
+    "result": "0x"
+  },
+  "transferGasEstimate": "66118"
+}

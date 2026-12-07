@@ -1,0 +1,519 @@
+{
+  "schemaVersion": "phase4-factory-provenance-gate/v1",
+  "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "gate": {
+    "name": "Factory provenance (X Layer factory)",
+    "chain": "X Layer",
+    "chainId": 196,
+    "factoryProxy": "0x1f09daefa827f02cbb40967cc91b259763760761",
+    "pinnedBlock": 77424884,
+    "pinnedBlockHex": "0x49d68f4",
+    "liveImplementation": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+    "owner": "0xb3d85b42a045c1a88d800cad0f55d2566a4d3138",
+    "isSealed": false
+  },
+  "result": "WAIVED",
+  "neverPass": true,
+  "reasons": [
+    "WAIVED, not PASS. All 8 required items that are not PASS are covered by the user's waiver (2026-11-16).",
+    "tap21-factory-implementation-pin: MISMATCH recorded: TAP-21 pins 0x74956236ab64ed143933040b4137e8a352e4d17b, which was the factory implementation at block 72010735. The live slot holds 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a at block 77424884. TAP-21 is a Draft, so the pin and the live state conflict; neither can be verified against the other here. The accepted risk acknowledges this conflict. It does not resolve factoryImplementationCompatibility, which stays BLOCKED.",
+    "factory-not-sealed: The factory is not sealed, so the 3-of-5 Safe can change the implementation again. The waiver accepts this risk.",
+    "sourcify-full-match: No full-match source is published for the live implementation. The waiver covers this gap.",
+    "sourcify-partial-match: No partial-match source is published for the live implementation. The waiver covers this gap.",
+    "first-party-source-or-release: No first-party record binds the live implementation. The first-party records name other implementations; the waiver accepts that conflict.",
+    "tapekit-pin-factory-implementation: MISMATCH recorded: TapeKit's 2026-10-22 config pins the implementation that the live slot replaced at block 75368048. Its mainnet test would fail against the live state (read in the waiver record, not run here).",
+    "initializer-numeric-semantics: The two numbers are stored in factory slots 3 and 4 and are bounded by MAX_DEPLOY_FEE and MAX_PROTOCOL_FEE. Their units and meaning are not established.",
+    "legal-notice-v2-not-deployed: A first-party conflict recorded by the waiver. The waiver accepts it as a risk.",
+    "Feasibility is not waived and stays as recorded: factoryImplementationCompatibility BLOCKED, overallFeasibilityGate BLOCKED, containerOpened NOT_IMPLEMENTED. Publication stays blocked by Phase 2 Blockers 1 to 3."
+  ],
+  "waiver": {
+    "state": "WAIVED",
+    "decidedBy": "user",
+    "decidedOn": "2026-11-16",
+    "scope": "Factory-provenance criterion for the X Layer factory only: first-party source, release, or deployment binding for implementation 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a, and the meaning of its initializeV2 numeric arguments. BNB is not used by the workbench, so its implementation is outside this waiver.",
+    "scopeImplementation": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+    "appliesToLiveImplementation": true,
+    "waivedChecks": [
+      "factoryImplementationSourceVerification",
+      "factoryInitializerNumericSemantics"
+    ],
+    "acceptedRisks": [
+      "No published source or release note binds the new implementation, so it is not source-verified.",
+      "The meaning and units of the initializeV2 numeric arguments (10,000,000 and 1,000,000) are unknown.",
+      "The factory is not sealed. The 3-of-5 Safe can upgrade it again at any time.",
+      "First-party documents conflict with the live state: TAP drafts and TapeKit pin other implementations, and the official site says v2.0 is not deployed."
+    ]
+  },
+  "checks": [
+    {
+      "id": "tap21-factory-implementation-pin",
+      "question": "Does the live factory implementation at the pinned block equal the X Layer value pinned by TAP-21?",
+      "required": true,
+      "block": 77424884,
+      "source": "okx-tapeout-docs/tap-TAP-21.md line(s) 129, 287; phase4/evidence/rpc-recheck-output.json reads.factoryImplementationSlot",
+      "expected": "0x74956236ab64ed143933040b4137e8a352e4d17b",
+      "observed": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "result": "MISMATCH",
+      "reason": "MISMATCH recorded: TAP-21 pins 0x74956236ab64ed143933040b4137e8a352e4d17b, which was the factory implementation at block 72010735. The live slot holds 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a at block 77424884. TAP-21 is a Draft, so the pin and the live state conflict; neither can be verified against the other here. The accepted risk acknowledges this conflict. It does not resolve factoryImplementationCompatibility, which stays BLOCKED.",
+      "coveredBy": "userWaiver.acceptedRisks[3]"
+    },
+    {
+      "id": "factory-implementation-agreed",
+      "question": "Do two operators agree on the live factory implementation at the pinned block?",
+      "required": true,
+      "block": 77424884,
+      "source": "phase4/evidence/rpc-recheck-output.json reads.factoryImplementationSlot (state agreed)",
+      "expected": "two operators agree",
+      "observed": "2 operators across 3 endpoints: 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "result": "PASS",
+      "reason": "A read check, not provenance. Agreement shows the operators report the same slot value; it does not bind the bytecode to a release.",
+      "coveredBy": null
+    },
+    {
+      "id": "factory-implementation-history",
+      "question": "What did the factory slot hold at the recorded historical blocks?",
+      "required": false,
+      "block": null,
+      "source": "phase4/evidence/rpc-recheck-output.json reads.historical",
+      "expected": null,
+      "observed": "0x74956236ab64ed143933040b4137e8a352e4d17b at 72010735; 0xb41c1e7602eb5734be2430b72178ccb814a5293d at 75368047; 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a at 75368048; 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a at 77424884",
+      "result": "INFO",
+      "reason": "Recorded history. The TAP-21 pin matches only the value read at block 72010735. The TapeKit pin matches only the value read at block 75368047. The live value is the one read at block 75368048 and at the pinned block.",
+      "coveredBy": null
+    },
+    {
+      "id": "factory-upgrade-transaction",
+      "question": "Does the recorded upgrade transaction succeed and emit an Upgraded event for the live implementation?",
+      "required": false,
+      "block": 75368048,
+      "source": "phase4/evidence/rpc-recheck-output.json reads.upgradeReceipt and reads.upgradedLogs",
+      "expected": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "observed": "status 1, block 75368048, to 0xb3d85b42a045c1a88d800cad0f55d2566a4d3138; Upgraded event names 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "result": "PASS",
+      "reason": "The transaction is sent to the factory-owner Safe, which executes the upgrade. Phase 4 checks the receipt and the event. It does not verify the Safe's signers.",
+      "coveredBy": null
+    },
+    {
+      "id": "factory-deployment-transaction",
+      "question": "What does the recorded deployment transaction show?",
+      "required": false,
+      "block": 75367106,
+      "source": "phase4/evidence/rpc-recheck-output.json reads.deployReceipt",
+      "expected": null,
+      "observed": "status 1, block 75367106, to null (contract creation)",
+      "result": "INFO",
+      "reason": "A contract creation. The created address is not recorded in the Phase 4 evidence, so this check does not say which contract it created.",
+      "coveredBy": null
+    },
+    {
+      "id": "factory-owner",
+      "question": "Is the factory owner the 3-of-5 Safe recorded in the waiver?",
+      "required": false,
+      "block": 77424884,
+      "source": "phase4/evidence/rpc-recheck-output.json reads.factoryOwner; tapeout/qa/tapeout-integrity.json runtime.factory.owner",
+      "expected": "0xb3d85b42a045c1a88d800cad0f55d2566a4d3138",
+      "observed": "0xb3d85b42a045c1a88d800cad0f55d2566a4d3138",
+      "result": "PASS",
+      "reason": "The owner is the 3-of-5 Safe named in the waiver. Its signers are not verified here.",
+      "coveredBy": null
+    },
+    {
+      "id": "factory-not-sealed",
+      "question": "Is the factory sealed?",
+      "required": true,
+      "block": 77424884,
+      "source": "phase4/evidence/rpc-recheck-output.json reads.factoryIsSealed",
+      "expected": null,
+      "observed": "isSealed() = false",
+      "result": "BLOCKED",
+      "reason": "The factory is not sealed, so the 3-of-5 Safe can change the implementation again. The waiver accepts this risk.",
+      "coveredBy": "userWaiver.acceptedRisks[2]"
+    },
+    {
+      "id": "sourcify-chain-listed",
+      "question": "Does Sourcify list chain 196?",
+      "required": false,
+      "block": null,
+      "source": "phase4/evidence/sourcify-recheck-output.json (chains)",
+      "expected": null,
+      "observed": "chains endpoint HTTP 200, chain 196 listed true",
+      "result": "PASS",
+      "reason": "Sourcify knows the chain. That does not mean a source is published for this factory.",
+      "coveredBy": null
+    },
+    {
+      "id": "sourcify-full-match",
+      "question": "Does Sourcify hold a full-match source for the live implementation?",
+      "required": true,
+      "block": null,
+      "source": "phase4/evidence/sourcify-recheck-output.json (full-match-metadata)",
+      "expected": "HTTP 200",
+      "observed": "HTTP 404 from repo.sourcify.dev",
+      "result": "UNAVAILABLE",
+      "reason": "No full-match source is published for the live implementation. The waiver covers this gap.",
+      "coveredBy": "userWaiver.waivedChecks: factoryImplementationSourceVerification"
+    },
+    {
+      "id": "sourcify-partial-match",
+      "question": "Does Sourcify hold a partial-match source for the live implementation?",
+      "required": true,
+      "block": null,
+      "source": "phase4/evidence/sourcify-recheck-output.json (partial-match-metadata)",
+      "expected": "HTTP 200",
+      "observed": "HTTP 404 from repo.sourcify.dev",
+      "result": "UNAVAILABLE",
+      "reason": "No partial-match source is published for the live implementation. The waiver covers this gap.",
+      "coveredBy": "userWaiver.waivedChecks: factoryImplementationSourceVerification"
+    },
+    {
+      "id": "first-party-source-or-release",
+      "question": "Does a first-party record, release, or source name the live implementation?",
+      "required": true,
+      "block": null,
+      "source": "tapeout/qa/tapeout-integrity.json firstPartyRecords (X Layer)",
+      "expected": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "observed": "first-party X Layer implementations: 0x74956236ab64ed143933040b4137e8a352e4d17b, 0xb41c1e7602eb5734be2430b72178ccb814a5293d",
+      "result": "BLOCKED",
+      "reason": "No first-party record binds the live implementation. The first-party records name other implementations; the waiver accepts that conflict.",
+      "coveredBy": "userWaiver.waivedChecks: factoryImplementationSourceVerification"
+    },
+    {
+      "id": "tapekit-pin-factory-implementation",
+      "question": "Does the TapeKit pin equal the live implementation?",
+      "required": true,
+      "block": 77424884,
+      "source": "tapeout/qa/tapeout-integrity.json firstPartyRecords (TapeKit kernel config, X Layer)",
+      "expected": "0xb41c1e7602eb5734be2430b72178ccb814a5293d",
+      "observed": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "result": "MISMATCH",
+      "reason": "MISMATCH recorded: TapeKit's 2026-10-22 config pins the implementation that the live slot replaced at block 75368048. Its mainnet test would fail against the live state (read in the waiver record, not run here).",
+      "coveredBy": "userWaiver.acceptedRisks[3]"
+    },
+    {
+      "id": "factory-implementation-compatibility",
+      "question": "Is the live factory implementation compatible with the first-party TapeOut records?",
+      "required": false,
+      "block": 77424884,
+      "source": "tapeout/qa/tapeout-integrity.json checks.factoryImplementationCompatibility and userWaiver.notCoveredByWaiver; phase0/PHASE0.md",
+      "expected": "a first-party record that names the live implementation, reconciled with the TAP-21 and TapeKit pins",
+      "observed": "recorded BLOCKED; live implementation 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      "result": "BLOCKED",
+      "reason": "Not covered by the user's waiver. It stays BLOCKED until first-party evidence binds the live implementation to a release or deployment and reconciles the TAP-21 and TapeKit pins. The WAIVED provenance state does not change it.",
+      "coveredBy": null
+    },
+    {
+      "id": "initializer-numeric-semantics",
+      "question": "Are the meaning and units of the initializeV2 numeric arguments known?",
+      "required": true,
+      "block": 75368048,
+      "source": "tapeout/qa/tapeout-integrity.json runtime.factory.implementationAuthority.initializerArguments",
+      "expected": null,
+      "observed": "numeric arguments 10000000, 1000000; semantics UNRESOLVED",
+      "result": "BLOCKED",
+      "reason": "The two numbers are stored in factory slots 3 and 4 and are bounded by MAX_DEPLOY_FEE and MAX_PROTOCOL_FEE. Their units and meaning are not established.",
+      "coveredBy": "userWaiver.waivedChecks: factoryInitializerNumericSemantics"
+    },
+    {
+      "id": "initializer-selector",
+      "question": "Which initializer selector did the upgrade call use?",
+      "required": false,
+      "block": 75368048,
+      "source": "tapeout/qa/tapeout-integrity.json runtime.factory.implementationAuthority.initializerSelector",
+      "expected": null,
+      "observed": "0x5405712c (initializeV2)",
+      "result": "INFO",
+      "reason": "Decoded in the waiver record. Phase 4 does not re-read the upgrade calldata.",
+      "coveredBy": null
+    },
+    {
+      "id": "eth-getproof-pinned-block",
+      "question": "Did any endpoint serve a proof for the factory slot at the pinned block?",
+      "required": false,
+      "block": 77424884,
+      "source": "phase4/receipts/proof-availability.json pinnedBlock",
+      "expected": "a proof that verifies against the adopted header",
+      "observed": "0 of 12 attempts served at 0x49d68f4",
+      "result": "UNAVAILABLE",
+      "reason": "TAP-21 section 8.2: proof-unavailable. Proof support is optional (TAP-21 section 2 item 1), so this does not block the gate. No read at the pinned block can be called proof-verified.",
+      "coveredBy": null
+    },
+    {
+      "id": "eth-getproof-latest-observation",
+      "question": "Does a latest-tag proof verify against a header that two operators agree on?",
+      "required": false,
+      "block": 77425831,
+      "source": "phase4/receipts/proof-availability.json latestObservation (phase4/evidence/proof-latest-output.json)",
+      "expected": null,
+      "observed": "verified-at-agreed-header at block 77425831; served by xlayer.drpc.org",
+      "result": "INFO",
+      "reason": "An observation about the block window, not a TAP-21 outcome. It does not prove the pinned read.",
+      "coveredBy": null
+    },
+    {
+      "id": "tap21-pins-present-in-text",
+      "question": "Are the TAP-21 X Layer values for the factory and its contracts in the TAP-21 text this gate read?",
+      "required": false,
+      "block": null,
+      "source": "okx-tapeout-docs/tap-TAP-21.md",
+      "expected": "every pinned value present",
+      "observed": "factoryImplementation line(s) 129, 287; siteStoreImplementation line(s) 139, 288; processorCodeHash line(s) 161, 289; circuitBeacon line(s) 162, 289, 290; beaconCodeHash line(s) 163, 290; circuitImplementation line(s) 163, 290",
+      "result": "PASS",
+      "reason": "The gate cites TAP-21 by line. The raw fetch is not byte-verified (TAP-21 was fetched 2026-12-01).",
+      "coveredBy": null
+    },
+    {
+      "id": "tap21-pin-site-store-implementation",
+      "question": "Does the live site store implementation slot equal the TAP-21 X Layer value?",
+      "required": false,
+      "block": 77424884,
+      "source": "okx-tapeout-docs/tap-TAP-21.md line(s) 139, 288; phase4/evidence/rpc-recheck-output.json (site store implementation slot)",
+      "expected": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+      "observed": "0xa85c4143d1d4a77f54b8e4ecc9e6d1418afea45f",
+      "result": "PASS",
+      "reason": "A TAP-21 pin for a contract the factory relies on. Recorded for completeness; it is not a factory identity check.",
+      "coveredBy": null
+    },
+    {
+      "id": "tap21-pin-processor-code-hash",
+      "question": "Does the live processor code hash equal the TAP-21 X Layer value?",
+      "required": false,
+      "block": 77424884,
+      "source": "okx-tapeout-docs/tap-TAP-21.md line(s) 161, 289; phase4/evidence/rpc-recheck-output.json (processor code hash)",
+      "expected": "0x57aa306fd0be97087da3534e03398f5ff4efd533b5be4e45a405ce86fa6717d5",
+      "observed": "0x57aa306fd0be97087da3534e03398f5ff4efd533b5be4e45a405ce86fa6717d5",
+      "result": "PASS",
+      "reason": "A TAP-21 pin for a contract the factory relies on. Recorded for completeness; it is not a factory identity check.",
+      "coveredBy": null
+    },
+    {
+      "id": "tap21-pin-circuit-beacon-address",
+      "question": "Does the live processor beacon slot equal the TAP-21 X Layer value?",
+      "required": false,
+      "block": 77424884,
+      "source": "okx-tapeout-docs/tap-TAP-21.md line(s) 162, 289, 290; phase4/evidence/rpc-recheck-output.json (processor beacon slot)",
+      "expected": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "observed": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+      "result": "PASS",
+      "reason": "A TAP-21 pin for a contract the factory relies on. Recorded for completeness; it is not a factory identity check.",
+      "coveredBy": null
+    },
+    {
+      "id": "tap21-pin-beacon-code-hash",
+      "question": "Does the live circuit beacon code hash equal the TAP-21 X Layer value?",
+      "required": false,
+      "block": 77424884,
+      "source": "okx-tapeout-docs/tap-TAP-21.md line(s) 163, 290; phase4/evidence/rpc-recheck-output.json (circuit beacon code hash)",
+      "expected": "0xc7cc9854e1465f48d6d8d6d220c04efa6509939832930be4b04ee7fe86575362",
+      "observed": "0xc7cc9854e1465f48d6d8d6d220c04efa6509939832930be4b04ee7fe86575362",
+      "result": "PASS",
+      "reason": "A TAP-21 pin for a contract the factory relies on. Recorded for completeness; it is not a factory identity check.",
+      "coveredBy": null
+    },
+    {
+      "id": "tap21-pin-circuit-implementation",
+      "question": "Does the live circuit beacon implementation slot equal the TAP-21 X Layer value?",
+      "required": false,
+      "block": 77424884,
+      "source": "okx-tapeout-docs/tap-TAP-21.md line(s) 163, 290; phase4/evidence/rpc-recheck-output.json (circuit beacon implementation slot)",
+      "expected": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "observed": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+      "result": "PASS",
+      "reason": "A TAP-21 pin for a contract the factory relies on. Recorded for completeness; it is not a factory identity check.",
+      "coveredBy": null
+    },
+    {
+      "id": "capsule-provenance-labels",
+      "question": "Do the Phase 1 and Phase 3 capsules carry the WAIVED label without claiming verification?",
+      "required": false,
+      "block": null,
+      "source": "phase1/phase1-capsule-final.json; phase3/phase3-capsule.json",
+      "expected": "state WAIVED, verified false",
+      "observed": "phase1: state WAIVED, verified false; phase3: state WAIVED, verified false",
+      "result": "PASS",
+      "reason": "The label is carried forward unchanged.",
+      "coveredBy": null
+    },
+    {
+      "id": "legal-notice-v2-not-deployed",
+      "question": "Does the official legal notice conflict with the live upgrade?",
+      "required": true,
+      "block": null,
+      "source": "tapeout/qa/tapeout-integrity.json firstPartyRecords (legal notice)",
+      "expected": null,
+      "observed": "TapeOut Protocol v2.0 is still under development and not yet deployed; factory upgradeable under a 3/5 multisig for new versions and security fixes",
+      "result": "BLOCKED",
+      "reason": "A first-party conflict recorded by the waiver. The waiver accepts it as a risk.",
+      "coveredBy": "userWaiver.acceptedRisks[3]"
+    },
+    {
+      "id": "third-party-leads",
+      "question": "Do third-party repositories name the live implementation?",
+      "required": false,
+      "block": null,
+      "source": "tapeout/qa/tapeout-integrity.json thirdPartyLeads",
+      "expected": null,
+      "observed": "3 leads, 0 authoritative",
+      "result": "INFO",
+      "reason": "Third-party leads are not authoritative. The waiver record notes that they predate the upgrade or do not name it.",
+      "coveredBy": null
+    }
+  ],
+  "notRun": [
+    "Source-level comparison of the live bytecode with a first-party release: no first-party source or release was found to compare against.",
+    "Sourcify lookups at a block: Sourcify is not block-based. The lookups ran at the time recorded in the Sourcify evidence file.",
+    "eth_getProof at the finality tag 'safe': not requested in Phase 4.",
+    "TapeKit mainnet test: read in the waiver record, not run here.",
+    "BNB Smart Chain factory: outside this gate, which covers the X Layer factory only.",
+    "Created address of the deployment transaction: not recorded in the evidence (a contract creation).",
+    "Cambrian and OKX Onchain OS keys: not used. No keyed endpoint was contacted.",
+    "Signing, broadcasting, deployment, container opening, and fee spending: none performed."
+  ],
+  "context": {
+    "factoryImplementationCompatibility": "BLOCKED",
+    "containerOpened": "NOT_IMPLEMENTED",
+    "overallFeasibilityGate": "BLOCKED",
+    "note": "The user's waiver does not cover these three items. They stay as recorded, and this gate does not decide them."
+  },
+  "capsules": [
+    {
+      "role": "phase1",
+      "file": {
+        "path": "phase1/phase1-capsule-final.json",
+        "sha256": "561989fc924bfcdb83e0fd722b939dfa1c9d5398cb114322b8743e11891b77f3",
+        "bytes": 2524
+      },
+      "state": "WAIVED",
+      "verified": false,
+      "implementation": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a"
+    },
+    {
+      "role": "phase3",
+      "file": {
+        "path": "phase3/phase3-capsule.json",
+        "sha256": "a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3",
+        "bytes": 22511
+      },
+      "state": "WAIVED",
+      "verified": false,
+      "implementation": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a"
+    }
+  ],
+  "phaseEvidence": [
+    {
+      "phase": "0",
+      "path": "phase0/PHASE0.md",
+      "needle": "Sourcify returns 404",
+      "status": "BLOCKED",
+      "claim": "Phase 0 recorded Sourcify 404 for the live factory implementation. Phase 4 re-checked it on 2026-12-02 (sourcify-recheck-output.json).",
+      "found": true
+    },
+    {
+      "phase": "0",
+      "path": "phase0/PHASE0.md",
+      "needle": "Missing from this pull",
+      "status": "NOTE",
+      "claim": "Phase 0 reported TAP-21 as missing. Superseded: the TAP-21 text is in okx-tapeout-docs and was read by this gate.",
+      "found": true
+    },
+    {
+      "phase": "0",
+      "path": "phase0/PHASE0.md",
+      "needle": "**`WAIVED`, not `PASS`**",
+      "status": "WAIVED",
+      "claim": "Phase 0 labels factory provenance WAIVED, not PASS.",
+      "found": true
+    },
+    {
+      "phase": "1",
+      "path": "phase1/PHASE1-EXIT.md",
+      "needle": "| 9 | Factory provenance WAIVED labeling | PASS |",
+      "status": "PASS",
+      "claim": "Phase 1 criterion 9: factory provenance is labelled WAIVED, not PASS.",
+      "found": true
+    },
+    {
+      "phase": "1",
+      "path": "phase1/PHASE1-EXIT.md",
+      "needle": "| 8 | Deployed circuit matches local AND model | **FAIL** |",
+      "status": "FAIL",
+      "claim": "Phase 1 criterion 8 FAIL: the deployed circuit is XOR, not AND. Not a provenance item; listed for completeness.",
+      "found": true
+    },
+    {
+      "phase": "2",
+      "path": "phase2/BLOCKERS.md",
+      "needle": "## Blocker 3",
+      "status": "BLOCKED",
+      "claim": "Phase 2 Blocker 3: the factory is not sealed and its owner is a 3-of-5 Safe. Only the TapeOut owner can act.",
+      "found": true
+    },
+    {
+      "phase": "2",
+      "path": "phase2/BLOCKERS.md",
+      "needle": "## Blocker 1",
+      "status": "BLOCKED",
+      "claim": "Phase 2 Blocker 1: publication needs 11,000,000 BEM base units (0.11 BEM). Not a provenance item.",
+      "found": true
+    },
+    {
+      "phase": "2",
+      "path": "phase2/BLOCKERS.md",
+      "needle": "## Blocker 2",
+      "status": "BLOCKED",
+      "claim": "Phase 2 Blocker 2: publication needs 2 Transistors id 0. Not a provenance item.",
+      "found": true
+    }
+  ],
+  "files": [
+    {
+      "path": "phase4/evidence/rpc-recheck-output.json",
+      "sha256": "30e582d1b598957f4fe57688eeb261f7ab9104a9adb9fc4069bbe477fe615c2c",
+      "bytes": 69055
+    },
+    {
+      "path": "phase4/evidence/sourcify-recheck-output.json",
+      "sha256": "d0be2375fad42716ee7257fcdb3ebfe82666b52834c9870cc0fd4457a040f135",
+      "bytes": 1284
+    },
+    {
+      "path": "phase4/evidence/proof-latest-output.json",
+      "sha256": "ea5bb99f971e7fb0bda558f4b2a09126f79d8b33a01d98648aa2c84ac5fad528",
+      "bytes": 50275
+    },
+    {
+      "path": "tapeout/qa/tapeout-integrity.json",
+      "sha256": "cb72148f11d89f4ff3d9e6bee132674b62066bc01e8083caa688ca53eb958227",
+      "bytes": 22280
+    },
+    {
+      "path": "okx-tapeout-docs/tap-TAP-21.md",
+      "sha256": "f0906fff8d46abea632f774dfd6e9d49dbfd46a3ad62b30e19a455fd39c4c679",
+      "bytes": 44643
+    },
+    {
+      "path": "phase1/phase1-capsule-final.json",
+      "sha256": "561989fc924bfcdb83e0fd722b939dfa1c9d5398cb114322b8743e11891b77f3",
+      "bytes": 2524
+    },
+    {
+      "path": "phase3/phase3-capsule.json",
+      "sha256": "a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3",
+      "bytes": 22511
+    },
+    {
+      "path": "phase0/PHASE0.md",
+      "sha256": "10d42e3d24ed9b20347d7c192d3154ade17309787172a50520b1eabb0ec6818c",
+      "bytes": 20294
+    },
+    {
+      "path": "phase1/PHASE1-EXIT.md",
+      "sha256": "37a6f0c4f6e52b84f0ce6157e5505ee7a3061b9f4eda8eb015fbb04b2bcd6667",
+      "bytes": 10857
+    },
+    {
+      "path": "phase2/BLOCKERS.md",
+      "sha256": "b9895a7de4c57b27a5dfb046bdd5119823bba421ed75dde3134195aa7c526ff0",
+      "bytes": 6764
+    }
+  ]
+}

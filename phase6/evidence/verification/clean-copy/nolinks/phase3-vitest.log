@@ -1,0 +1,15 @@
+
+ RUN  v3.2.4 <repo>/phase6/evidence/clean-copy/phase3
+
+ ✓ tests/capsule.test.ts (12 tests) 63ms
+ ✓ tests/observations.test.ts (5 tests) 10ms
+ ✓ tests/replay.test.ts (10 tests) 377ms
+ ✓ tests/netlist.test.ts (7 tests) 11ms
+ ✓ tests/tamper.test.ts (9 tests) 4177ms
+   ✓ every field is covered by replay > changing or deleting any field of the genuine capsule makes replay FAIL  3866ms
+
+ Test Files  5 passed (5)
+      Tests  43 passed (43)
+   Start at  15:29:51
+   Duration  7.42s (transform 964ms, setup 0ms, collect 7.10s, tests 4.64s, environment 1ms, prepare 1.12s)
+

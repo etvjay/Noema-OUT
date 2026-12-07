@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-01T16:37:33.374Z",
+  "mintCostSweep": {
+    "mint(0,1)_value_0": {
+      "ok": false,
+      "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c696e73756666696369656e740000000000000000000000000000000000000000",
+      "details": "execution reverted: insufficient"
+    },
+    "mint(0,1)_value_660000000000000": {
+      "ok": true,
+      "result": "0x"
+    },
+    "mint(0,2)_value_660000000000000": {
+      "ok": true,
+      "result": "0x"
+    },
+    "mint(0,2)_value_1320000000000000": {
+      "ok": true,
+      "result": "0x"
+    },
+    "mint(0,2)_value_2640000000000000": {
+      "ok": true,
+      "result": "0x"
+    }
+  },
+  "nextCircuitId": "106",
+  "tapeoutSimulation": {
+    "ok": true,
+    "returnedCircuitId": "107",
+    "raw": "0x000000000000000000000000000000000000000000000000000000000000006b"
+  },
+  "tapeoutGasEstimate": "235461",
+  "mintGasEstimate": "110694",
+  "gasPriceWei": "20000001",
+  "block": "77374023"
+}

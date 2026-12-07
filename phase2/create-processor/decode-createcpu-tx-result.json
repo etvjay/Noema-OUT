@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-01T17:04:00.716Z",
+  "selectorMatch": [
+    {
+      "sig": "createCPU(string,string,string,uint256,uint256)",
+      "selector": "0x47f9b5fd",
+      "matches": true
+    },
+    {
+      "sig": "createCPU(string,string,uint256,uint256)",
+      "selector": "0x3c9d36cc",
+      "matches": false
+    },
+    {
+      "sig": "createCPU(string,string,string,uint256)",
+      "selector": "0x2a52b942",
+      "matches": false
+    },
+    {
+      "sig": "createCpu(string,string,string,uint256,uint256)",
+      "selector": "0x2863947c",
+      "matches": false
+    },
+    {
+      "sig": "createCPU(string,string,string,string,uint256,uint256)",
+      "selector": "0x80b6c701",
+      "matches": false
+    },
+    {
+      "sig": "createCPU(string,string,uint256)",
+      "selector": "0xdf704d1e",
+      "matches": false
+    },
+    {
+      "sig": "createProcessor(string,string,string,uint256,uint256)",
+      "selector": "0xc2ba7a28",
+      "matches": false
+    }
+  ],
+  "txValueWei": "0",
+  "txFrom": "0x0b1867f2f78adbc77d6efedb58d7a46533d5484c",
+  "decodedCalldata": {
+    "functionName": "createCPU",
+    "args": [
+      "Darwin",
+      "DRWN",
+      "Darwin: crypto and stock index baskets whose rules are circuits",
+      "1000000",
+      "0"
+    ]
+  },
+  "receipt": {
+    "status": "0x1",
+    "gasUsed": 733020,
+    "effectiveGasPriceWei": "20000001",
+    "logs": [
+      {
+        "address": "0x60e62efa9405d6873c5deabd4e6cc91c25363952",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000000b1867f2f78adbc77d6efedb58d7a46533d5484c",
+          "0x000000000000000000000000571d447f4f24688ec35ccf07f1d6993655f6af15"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000989680",
+        "transfer": {
+          "from": "0x0b1867f2f78adbc77d6efedb58d7a46533d5484c",
+          "to": "0x571d447f4f24688ec35ccf07f1d6993655f6af15",
+          "amountOrId": "10000000"
+        }
+      },
+      {
+        "address": "0x70154796718422206e153ddc1913a2e597384b59",
+        "topics": [
+          "0x1cf3b03a6cf19fa2baba4df148e9dcabedea7f8a5c07840e207e5c089be95d3e",
+          "0x00000000000000000000000041cb2bfd1ccca8f505eedad0181eef44f1b9ce65"
+        ],
+        "data": "0x"
+      },
+      {
+        "address": "0xe438c515597a446f305ce52d5aa240ca00db2143",
+        "topics": [
+          "0x1cf3b03a6cf19fa2baba4df148e9dcabedea7f8a5c07840e207e5c089be95d3e",
+          "0x000000000000000000000000f70d1ed4f62cf3780157b0b421b7e2f45bd0991c"
+        ],
+        "data": "0x"
+      },
+      {
+        "address": "0x70154796718422206e153ddc1913a2e597384b59",
+        "topics": [
+          "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+        "address": "0xe438c515597a446f305ce52d5aa240ca00db2143",
+        "topics": [
+          "0xc7f505b2f371ae2175ee4913f4499e1f2633a7b5936321eed1cdaeb6115181d2"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      {
+        "address": "0x1f09daefa827f02cbb40967cc91b259763760761",
+        "topics": [
+          "0x2e8868f18a1eaf0222b5b09484fdf12163e9741393f8457cd79d2ae42b2d2290",
+          "0x000000000000000000000000e438c515597a446f305ce52d5aa240ca00db2143",
+          "0x00000000000000000000000070154796718422206e153ddc1913a2e597384b59",
+          "0x0000000000000000000000000b1867f2f78adbc77d6efedb58d7a46533d5484c"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000f42400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000644617277696e0000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  }
+}

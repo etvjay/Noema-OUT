@@ -1,0 +1,25 @@
+{
+  "state": "PASS",
+  "chainId": 196,
+  "blockNumber": "77369716",
+  "processorAddress": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+  "circuitId": 1,
+  "input": "0x01",
+  "output": "0x01",
+  "identity": {
+    "chainId": 196,
+    "processorAddress": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+    "circuitId": "1",
+    "containerAddress": "0xe2e5ffd861c8a0b50ce21a7bcbdd6bb5aac250ab"
+  },
+  "timestamp": 1796138750250,
+  "rpcUrlUsed": "https://rpc.xlayer.tech",
+  "attemptedEndpoints": [
+    {
+      "rpcUrl": "https://rpc.xlayer.tech",
+      "outcome": "REACHABLE",
+      "detail": "eth_chainId -> 0xc4"
+    }
+  ],
+  "verdictVerified": false
+}

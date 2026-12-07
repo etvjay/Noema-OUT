@@ -1,0 +1,43 @@
+{
+  "probeTimestamp": "2026-12-01T16:01:02.142Z",
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "chainId": 196,
+  "blockNumber": 77371825,
+  "processor": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+  "discoveredFeeWei": "1300000000000000",
+  "calldata": "0x7bd3ac1d000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000e0000000200000300000004000004000000000000000000000000000000000000",
+  "results": {
+    "zeroValueCall": {
+      "label": "value=0 (Phase 2 baseline repeat)",
+      "ok": false,
+      "error": {
+        "shortMessage": "RPC Request failed.",
+        "details": "execution reverted: tapeout fee"
+      }
+    },
+    "feeValueCall": {
+      "label": "value=TAPEOUT_FEE (0.0013 native units, discovered)",
+      "ok": false,
+      "error": {
+        "shortMessage": "RPC Request failed.",
+        "details": "execution reverted"
+      }
+    },
+    "belowFeeCall": {
+      "label": "value=TAPEOUT_FEE-1 wei",
+      "ok": false,
+      "error": {
+        "shortMessage": "RPC Request failed.",
+        "details": "execution reverted: tapeout fee"
+      }
+    },
+    "aboveFeeCall": {
+      "label": "value=TAPEOUT_FEE+1 wei",
+      "ok": false,
+      "error": {
+        "shortMessage": "RPC Request failed.",
+        "details": "execution reverted: tapeout fee"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+
+> phase5-economic-object-demo@0.0.0 replay
+> tsx cli/replay.ts --tamper=forged --pinned
+
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+Capsule: ../phase3/phase3-capsule.json, sha256 a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3
+File matches recorded pin: yes
+Mode: TAMPER forged, applied in memory only. The NAV freshness flag is changed, then the whole capsule is rebuilt and re-sealed. The file on disk is not changed.
+Pins compared: objectRoot 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd; capsuleRoot 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9
+
+PASS  envelope:schema  schemaVersion evidence-capsule/v3-noema-proposed, status PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD
+PASS  envelope:provenance-waived  state WAIVED, verified false, scope factory provenance only
+PASS  envelope:integrity-labels  capsuleDomain phase3:evidence-capsule-v3:v1, hashingVersion noema-hashing-v1, sealedScope every top-level field except integrity
+PASS  subject:object-root  re-derived 0x5a80c1a0f432a82b006708a2a6e02be7e5b571b9e332cee58211883c18ae33de, capsule 0x5a80c1a0f432a82b006708a2a6e02be7e5b571b9e332cee58211883c18ae33de
+PASS  subject:evidence-root  re-derived 0xd067eec157eab4042bdddb955b17b8e598b58b6cd60a29ac455437084d0d207e, capsule 0xd067eec157eab4042bdddb955b17b8e598b58b6cd60a29ac455437084d0d207e
+PASS  subject:identity  objectId obj:phase1-custody-bond-2026 v1
+PASS  receipt:verification-roots  receipt objectRoot and evidenceRoot compared with the re-derived roots
+PASS  evidence:section  evidence section re-derived from subject evidence and claims, compared as canonical JSON
+PASS  policy:decision-receipt  re-derived BLOCK with 7 reason codes, compared as canonical JSON
+PASS  policy:decision-label  re-derived BLOCK, capsule BLOCK
+PASS  policy:mandate-inputs  re-derived 0x01, capsule 0x01
+PASS  program:netlist-hex  capsule 0x0000000200000300000004000004, expected 0x0000000200000300000004000004
+PASS  program:gate-count  decoded 2 NAND records, capsule gateCount 2, nIn 2, nOut 1
+PASS  program:truth-table  re-evaluated 0x00->0x00 0x01->0x00 0x02->0x00 0x03->0x01
+PASS  execution:local-input  capsule 0x01, re-derived 0x01
+PASS  execution:local-output  re-evaluated 0x00, capsule 0x00
+PASS  execution:local-decoded  re-derived decodedAs BLOCK, capsule BLOCK, matchesPolicyDecision true
+PASS  execution:equivalence  re-derived equivalence true, capsule true
+PASS  execution:live-label  label LIVE_READ_RECORDED, matchesPhase3AndCircuit false
+PASS  execution:simulated-label  label SIMULATED, published false
+PASS  receipt:decision-receipt  capsule decision receipt compared with the re-derived receipt
+PASS  receipt:decision-hash  re-derived 0x1ee9dc2f2cfb5e0f3665253569997516bd75ac8c43cf204dd4cd68039cee05f3, capsule 0x1ee9dc2f2cfb5e0f3665253569997516bd75ac8c43cf204dd4cd68039cee05f3
+PASS  receipt:verification-hash  capsule 0xbbaeb1c2f20dacdc3fa4e84ddb92485756d404d70d7c0bbb30f9c6e4c73e52a5
+PASS  integrity:capsule-root  re-derived 0x532ae7bd3289bbe0118a7a8d0d9ea7532ca4730e2ad6de330de78838f7889291, capsule 0x532ae7bd3289bbe0118a7a8d0d9ea7532ca4730e2ad6de330de78838f7889291
+FAIL  pin:object-root  pinned 0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd, re-derived 0x5a80c1a0f432a82b006708a2a6e02be7e5b571b9e332cee58211883c18ae33de
+FAIL  pin:capsule-root  pinned 0xb31d484d9d84e54fd94804a20b4fd4f983d66ca748b1195f25a37fee572b63d9, re-derived 0x532ae7bd3289bbe0118a7a8d0d9ea7532ca4730e2ad6de330de78838f7889291
+
+Not re-checked by replay:
+  - execution.liveRead: a recorded LIVE_READ observation. Replay checks its labels only, not the chain.
+  - execution.simulated: a recorded SIMULATED observation. Replay checks its labels only.
+  - receipt.verificationReceipt.overallStatus and checks: recorded verifier output. Replay does not re-run the verifier.
+  - subject.object and policy.mandate: raw inputs. Only a pinned objectRoot or capsuleRoot (ReplayOptions) detects a replaced input.
+  - provenance: the WAIVED label is checked, but factory provenance itself is not verified.
+
+OVERALL FAIL (24/26 checks passed)

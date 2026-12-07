@@ -1,0 +1,4 @@
+trees before-2 vs after-3: IDENTICAL
+root before-2 vs after-3: IDENTICAL
+trees after-2 vs after-3: IDENTICAL
+root after-2 vs after-3: IDENTICAL

@@ -1,0 +1,251 @@
+
+> phase5-economic-object-demo@0.0.0 demo
+> tsx cli/demo.ts
+
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+SYNTHETIC DEMO CASE. obj:phase1-custody-bond-2026 is a synthetic Phase 1 object, not a real bond.
+Chain status: circuit 107 is simulated only and not published. Live circuit 1 computes XOR, not AND.
+
+1. THE ECONOMIC OBJECT
+
+The product is the Economic Object: identity, representation, rights and obligations, evidence, and time.
+Object obj:phase1-custody-bond-2026, version 1. This is the recorded Phase 1 object. No case changes it; a case that needs a change creates a new version.
+
+Identity: what the object is
+  classification:       BOND, secondary CUSTODIED_COLLATERAL, confidence 0.95
+  classification claim: claim:phase1-custody-verified
+  identifiers:          none recorded
+
+Representation: how the object describes the asset
+  Claims are the object's statements about the asset:
+    claim:phase1-custody-verified
+        collateral.custodied = true
+        state VERIFIED, shown as VERIFIED, evidence ev:phase1-custody-filing
+    claim:phase1-nav-stale
+        nav.published = 1250.75
+        state OBSERVED, shown as STALE_NOT_VERIFIED, evidence ev:phase1-nav-legacy
+    claim:phase1-rating-inferred
+        risk.assessment = "A"
+        state INFERRED, shown as INFERRED_NOT_VERIFIED, evidence ev:phase1-ai-analysis
+  representations:      none recorded
+  relationships:        none recorded
+
+Rights and obligations: what attaches to holding it
+  parties:              none recorded
+  rights:               none recorded
+  obligations:          none recorded
+  restrictions:         none recorded
+  The object does not say what a holder may do or must do. That is a gap in the record, not a fact about the asset.
+
+Evidence and time: what is known, when it was observed and fetched, and how old it is (as of 2026-12-01T10:00:00.000Z)
+    ev:phase1-custody-filing
+        FILING from PRIMARY_SOURCE, source src:phase1-custody-registry
+        observed 2026-11-30T10:00:00.000Z, fetched 2026-11-30T11:00:00.000Z, age 1 day
+        declared freshness FRESH, inside the 7-day window: yes, used by claim:phase1-custody-verified
+    ev:phase1-nav-legacy
+        API_RESPONSE from REFERENCE_DATA, source src:phase1-nav-service
+        observed 2026-10-02T10:00:00.000Z, fetched 2026-10-02T11:00:00.000Z, age 60 days
+        declared freshness STALE, inside the 7-day window: no, used by claim:phase1-nav-stale
+    ev:phase1-ai-analysis
+        DOCUMENT from AI_INFERENCE, source src:phase1-ai-model
+        observed 2026-11-30T22:00:00.000Z, fetched 2026-11-30T23:00:00.000Z, age 0.5 days
+        declared freshness FRESH, inside the 7-day window: yes, used by claim:phase1-rating-inferred
+
+Exceptions: open issues the object keeps visible
+    exc:phase1-nav-stale
+        EVIDENCE_STALE, WARNING, OPEN, affects claim:phase1-nav-stale
+
+Lineage: how claims connect to sources
+  provenance edges:     0
+  source snapshots:     0 supplied to the check
+  lineage check:        NOT VALID (PROVENANCE_EDGE_MISSING, SOURCE_SNAPSHOT_MISSING)
+
+Status: what the object says about itself
+  recorded:             PARTIALLY_RESOLVED
+  derived:              STALE (vendored reducer: reads claim states and exception types, not evidence flags)
+  agree:                NO. Both are shown. Neither is hidden.
+
+Roots: how to check the object
+  objectRoot:           0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd
+  evidenceRoot:         0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a
+  two methods agree:    yes (vendored computeRoots and independent replay code)
+  Phase 1 pins:         yes (phase5/src/pins.ts)
+
+Verifier: noema-verifier-v1 as of 2026-12-01T10:00:00.000Z, 7-day window. Overall: FAIL.
+    PASS        EVIDENCE_AVAILABLE      check:claim:phase1-custody-verified:evidence:ev:phase1-custody-filing
+    FAIL        FRESHNESS               check:claim:phase1-nav-stale:freshness:ev:phase1-nav-legacy
+        Evidence is explicitly stale
+    UNRESOLVED  INFERENCE_BOUNDARY      check:claim:phase1-rating-inferred:inference-boundary
+        AI inference cannot establish verified state
+    UNRESOLVED  AUTHORITY_BOUNDARY      check:claim:phase1-rating-inferred:authority-boundary:ev:phase1-ai-analysis
+        AI inference evidence cannot satisfy verification authority requirements
+    PASS        EVIDENCE_AVAILABLE      check:claim:phase1-rating-inferred:evidence:ev:phase1-ai-analysis
+
+What the object proves at version 1:
+  - which claims, evidence, and exceptions it records, with observed and fetched times for each evidence item
+  - that the same content gives the same objectRoot and evidenceRoot under two separate implementations
+  - how the vendored verifier scores each claim and evidence item at the as-of time
+What the object does not prove:
+  - that the custody filing is true (one filing is recorded for it)
+  - that the NAV value is current or correct (its evidence is 60 days old)
+  - that the bond exists or is held on any chain (no representation is recorded)
+  - legal rights, obligations, issuer truth, or offchain evidence correctness (none are recorded or checked)
+
+2. ADVERSARIAL CASES: WHAT HAPPENS TO THE OBJECT
+
+Adversarial case A: stale NAV evidence
+Input: The NAV evidence (ev:phase1-nav-legacy) was observed 60 days before the as-of time. The window is 7 days.
+Steps:
+  1. v1 is the recorded Phase 1 object. The NAV claim is OBSERVED, and its evidence is flagged STALE and is 60 days old.
+  2. v1 stays visible. The NAV claim shows as STALE_NOT_VERIFIED. Nothing is dropped.
+  3. v1 recorded status is PARTIALLY_RESOLVED. The vendored reducer derives STALE. The mismatch is shown.
+  4. v2 is a refresh step. The NAV claim moves to STALE, and the warning stays open.
+  5. v2 derived status is STALE.
+  6. Probe: the warning is removed from v2. Derived status is still STALE, because the NAV claim is STALE.
+  7. Probe: recorded v1 is rewritten without the warning. The store refuses: Immutability violation: Cannot overwrite version 1 of obj:phase1-custody-bond-2026 with differing root 0xffa6fe4e6ffb38462e05ae5f7af96655a7ba2e8e2e9d0264b4b46f00400a8ee7
+The object after the case:
+  visible:              yes. Every claim, evidence item, and exception is listed.
+  derived status:       STALE
+  Claims:
+    claim:phase1-custody-verified: state VERIFIED, shown as VERIFIED
+    claim:phase1-nav-stale: state STALE, shown as STALE_NOT_VERIFIED
+    claim:phase1-rating-inferred: state INFERRED, shown as INFERRED_NOT_VERIFIED
+  Verifier results that are not PASS:
+    FAIL FRESHNESS check:claim:phase1-nav-stale:freshness:ev:phase1-nav-legacy: Evidence is explicitly stale
+    UNRESOLVED INFERENCE_BOUNDARY check:claim:phase1-rating-inferred:inference-boundary: AI inference cannot establish verified state
+    UNRESOLVED AUTHORITY_BOUNDARY check:claim:phase1-rating-inferred:authority-boundary:ev:phase1-ai-analysis: AI inference evidence cannot satisfy verification authority requirements
+Proves:
+  - The NAV value (1250.75) and its evidence stay in the object, with the time each was observed and fetched.
+  - The object says the NAV evidence is 60 days old, outside the 7-day window. In v2 the NAV claim is marked STALE.
+  - A later version cannot silently replace an earlier one. The store refuses the rewrite.
+Does not prove:
+  - That the NAV value is wrong. STALE means old, not false.
+  - The current NAV. No newer NAV evidence is recorded.
+  - Anything about custody. This case does not change the custody claim.
+Findings:
+  - Finding: if the warning alone is removed from v1, the NAV claim stays OBSERVED and the derived status becomes PARTIALLY_RESOLVED. The NAV evidence is still STALE, and the verifier still FAILs. The reducer reads claims and exceptions, not evidence flags.
+CONSUMER: portfolio mandate (eligibility rule for a custodied bond): decision BLOCK. Reason codes: MANDATE_ACTIVE, VERIFICATION_FAILED, OBJECT_STATUS_STALE, NOT_PROHIBITED, ASSET_CLASS_ALLOWED, REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED, EVIDENCE_AGE_EXCEEDED_API_RESPONSE.
+Checks:
+  PASS  A.1 v1 stays visible, with the NAV claim shown as STALE_NOT_VERIFIED  visible true, NAV display STALE_NOT_VERIFIED
+  PASS  A.2 v1 recorded and derived status differ, and the difference is reported  recorded PARTIALLY_RESOLVED, derived STALE
+  PASS  A.3 the verifier FAILs the NAV freshness check on v1  1 NAV FRESHNESS FAIL
+  PASS  A.4 refreshed v2 marks the NAV claim STALE and derives STALE  claim state STALE, derived STALE
+  PASS  A.5 v2 stays visible, with every claim, evidence item, and exception listed  claims 3, evidence 3, exceptions 1
+  PASS  A.6 removing the warning from v2 does not clear STALE  derived STALE with the warning removed
+  PASS  A.7 the store refuses a rewrite of recorded v1  Immutability violation: Cannot overwrite version 1 of obj:phase1-custody-bond-2026 with differing root 0xffa6fe4e6ffb38462e05ae5f7af96655a7ba2e8e2e9d0264b4b46f00400a8ee7
+Result: 7/7 checks PASS
+
+Adversarial case B: conflicting evidence
+Input: A SYNTHETIC custodian statement (ATTESTATION, AUTHORIZED_ATTESTOR, fresh) says collateral.custodied is false.
+Steps:
+  1. The custody filing says custody is verified. The synthetic statement says it is not. Both are recorded as evidence, with their times.
+  2. The case records the conflict. The custody claim moves to CONFLICTING, the statement becomes a second claim, and a BLOCKING EVIDENCE_CONFLICT exception opens.
+  3. The object reduces to CONFLICTING. Both claims, both evidence items, and the exception are listed. The object picks no winner.
+  4. The verifier reports 2 EVIDENCE_CONFLICT FAIL checks, one for each custody claim.
+The object after the case:
+  visible:              yes. Every claim, evidence item, and exception is listed.
+  derived status:       CONFLICTING
+  Claims:
+    claim:phase1-custody-verified: state CONFLICTING, shown as CONFLICTING_NOT_VERIFIED
+    claim:phase1-nav-stale: state OBSERVED, shown as STALE_NOT_VERIFIED
+    claim:phase1-rating-inferred: state INFERRED, shown as INFERRED_NOT_VERIFIED
+    claim:phase5-custody-denied: state CONFLICTING, shown as CONFLICTING_NOT_VERIFIED
+  Verifier results that are not PASS:
+    FAIL EVIDENCE_CONFLICT check:claim:phase1-custody-verified:claim-conflict: Claim is in conflicting state
+    FAIL FRESHNESS check:claim:phase1-nav-stale:freshness:ev:phase1-nav-legacy: Evidence is explicitly stale
+    UNRESOLVED INFERENCE_BOUNDARY check:claim:phase1-rating-inferred:inference-boundary: AI inference cannot establish verified state
+    UNRESOLVED AUTHORITY_BOUNDARY check:claim:phase1-rating-inferred:authority-boundary:ev:phase1-ai-analysis: AI inference evidence cannot satisfy verification authority requirements
+    FAIL EVIDENCE_CONFLICT check:claim:phase5-custody-denied:claim-conflict: Claim is in conflicting state
+Proves:
+  - Both records exist, with the time each one was observed and fetched.
+  - The object shows the conflict. It lists both sides and the open exception.
+Does not prove:
+  - Which statement is true. The object does not decide.
+  - That the statement came from the custodian. No signature is checked.
+  - Anything about the real bond. This case is synthetic.
+Findings:
+  - Finding: the vendored code does not detect conflicts. This case records the conflict by hand, so a real system needs its own detection step.
+  - Finding: the AUTHORIZED_ATTESTOR label is not checked. The statement has no signature, so the authority is a label, not a verified fact.
+CONSUMER: portfolio mandate (eligibility rule for a custodied bond): decision BLOCK. Reason codes: MANDATE_ACTIVE, VERIFICATION_FAILED, OBJECT_STATUS_CONFLICTING, NOT_PROHIBITED, ASSET_CLASS_ALLOWED, CLAIM_STATE_MISMATCH_COLLATERAL.CUSTODIED, EVIDENCE_AGE_EXCEEDED_API_RESPONSE.
+Checks:
+  PASS  B.1 object status is CONFLICTING  derived CONFLICTING
+  PASS  B.2 both custody claims are listed as CONFLICTING  custody CONFLICTING, denial CONFLICTING
+  PASS  B.3 neither custody claim is displayed as VERIFIED  custody display CONFLICTING_NOT_VERIFIED, denial display CONFLICTING_NOT_VERIFIED
+  PASS  B.4 the verifier FAILs EVIDENCE_CONFLICT on both custody claims  2 EVIDENCE_CONFLICT FAIL checks
+  PASS  B.5 the BLOCKING EVIDENCE_CONFLICT exception is listed as OPEN  exception exc:phase5-custody-conflict
+  PASS  B.6 nothing recorded in v1 is dropped  every v1 claim, evidence item, and exception is present
+Result: 6/6 checks PASS
+
+Adversarial case C: tampered capsule
+Input: The Phase 3 capsule phase3/phase3-capsule.json, edited in memory. The file on disk is not changed.
+Steps:
+  1. Loaded phase3/phase3-capsule.json and hashed its bytes. The hash is compared with the recorded value.
+  2. Replay re-derives the roots, the evidence section, the CONSUMER mandate decision, and the local eval from the subject, then checks the capsule root.
+  3. Naive edit. The NAV evidence freshness flag is changed from STALE to FRESH. Nothing is re-sealed.
+  4. A display built from the edited object shows the NAV claim as OBSERVED_NOT_VERIFIED instead of STALE_NOT_VERIFIED.
+  5. CONSUMER: the portfolio mandate reads the NAV age, not the flag. Decision: BLOCK before the edit, BLOCK after.
+  6. Consistent forgery. The NAV freshness flag is changed, then the whole capsule is rebuilt and re-sealed.
+  capsule sha256:       a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3 (matches recorded pin: yes)
+Replay runs (a FAIL names the checks that disagree):
+  PASS  genuine capsule, internal checks: 24/24 checks PASS
+  PASS  genuine capsule, with pins: 26/26 checks PASS
+  FAIL  naive edit, internal checks: 19/24 checks PASS; FAILED: subject:object-root, subject:evidence-root, receipt:verification-roots, evidence:section, integrity:capsule-root
+  FAIL  naive edit, with pins: 19/26 checks PASS; FAILED: subject:object-root, subject:evidence-root, receipt:verification-roots, evidence:section, integrity:capsule-root, pin:object-root, pin:capsule-root
+  PASS  consistent forgery, internal checks: 24/24 checks PASS
+  FAIL  consistent forgery, with pins: 24/26 checks PASS; FAILED: pin:object-root, pin:capsule-root
+Not re-checked by replay:
+  - execution.liveRead: a recorded LIVE_READ observation. Replay checks its labels only, not the chain.
+  - execution.simulated: a recorded SIMULATED observation. Replay checks its labels only.
+  - receipt.verificationReceipt.overallStatus and checks: recorded verifier output. Replay does not re-run the verifier.
+  - subject.object and policy.mandate: raw inputs. Only a pinned objectRoot or capsuleRoot (ReplayOptions) detects a replaced input.
+  - provenance: the WAIVED label is checked, but factory provenance itself is not verified.
+Findings:
+  - Finding: the display follows the flag (OBSERVED_NOT_VERIFIED after the edit). The verifier and the mandate follow the age, so the verifier still reports 1 NAV FRESHNESS FAIL.
+Proves:
+  - Replay re-derives the roots, the evidence section, and the CONSUMER mandate decision from the sealed fields. It names each check that disagrees.
+  - With the Phase 1/3 pins, a consistent forgery also FAILs. Internal checks alone cannot catch it.
+Does not prove:
+  - That the pins are published or held by anyone else. They are recorded in phase5/src/pins.ts only.
+  - That the chain reads in the capsule are current. Replay checks their labels, not the chain.
+  - That factory provenance is verified. It is WAIVED, not PASS.
+  - That a re-sealed forgery is caught without the pins. Internal checks PASS for it.
+Checks:
+  PASS  C.1 the Phase 3 capsule file matches its recorded sha256  a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3
+  PASS  C.2 the genuine capsule replays PASS on internal checks  24/24 checks PASS
+  PASS  C.3 the genuine capsule replays PASS with the pins  26/26 checks PASS
+  PASS  C.4 the naive edit FAILs on the object root and the capsule root  failed: subject:object-root, subject:evidence-root, receipt:verification-roots, evidence:section, integrity:capsule-root
+  PASS  C.5 the naive edit also FAILs with the pins  19/26 checks PASS
+  PASS  C.6 the verifier still FAILs NAV on age after the flag edit  1 NAV FRESHNESS FAIL
+  PASS  C.7 a consistent forgery PASSes internal checks  24/24 checks PASS
+  PASS  C.8 the consistent forgery FAILs with the pins  failed: pin:object-root, pin:capsule-root
+Result: 8/8 checks PASS
+
+3. CONSUMERS OF THE OBJECT (readers, not the product)
+
+CONSUMER: a possible reader of the Economic Object. A mandate is one consumer, not the product.
+CONSUMER: portfolio mandate (eligibility rule for a custodied bond)
+CONSUMER decision on the recorded object: BLOCK. Reason codes: MANDATE_ACTIVE, VERIFICATION_FAILED, OBJECT_PARTIALLY_RESOLVED, NOT_PROHIBITED, ASSET_CLASS_ALLOWED, REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED, EVIDENCE_AGE_EXCEEDED_API_RESPONSE.
+CONSUMER decision on each object state the cases produce:
+CONSUMER  after case A: BLOCK
+CONSUMER  after case B: BLOCK
+CONSUMER  after case C, naive edit not re-sealed: BLOCK (before the edit: BLOCK)
+CONSUMER: a reader does not change the object. Other readers are possible, such as an auditor checking what was known when, or a developer composing identifiers. Phase 5 builds only the mandate reader.
+
+4. SELF-CHECKS
+
+Files on disk, compared with the pins in phase5/src/pins.ts:
+  phase1/phase1-capsule-final.json    sha256 561989fc924bfcdb83e0fd722b939dfa1c9d5398cb114322b8743e11891b77f3  pin matches: yes
+  phase3/phase3-capsule.json          sha256 a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3  pin matches: yes
+
+  PASS  G.1  objectRoot and evidenceRoot: vendored code and independent replay code agree
+  PASS  G.2  the version 1 object reproduces the Phase 1 pins
+  PASS  G.3  capsule files match their recorded sha256 (2/2)
+  PASS  G.4  the Phase 3 capsule replays PASS, with and without pins
+  PASS  G.5  adversarial case checks PASS (21/21)
+  PASS  G.6  the Phase 1 object is unchanged after every case runs
+  PASS  G.7  the mandate reading is labelled CONSUMER
+  PASS  G.8  every line that states a decision outcome carries the CONSUMER tag
+  PASS  G.9  the object comes first, and its section names no mandate, decision, or outcome
+
+OVERALL PASS (9/9 self-checks PASS)
+EXIT=0

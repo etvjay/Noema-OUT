@@ -1,0 +1,19 @@
+Noema on TapeOut: demo path
+Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+
+1/2 Economic Object demo (phase 5, offline)
+    exit 0. OVERALL PASS (9/9 self-checks PASS)
+
+2/2 Live read-only X Layer check (phase 6; needs network; no signing, no spending)
+    observed 2026-12-02T14:28:07.510Z, blocks 77452654 to 77452659 (chain time 2026-12-02T14:28:15.000Z), reads at latest
+    endpoints: rpc.xlayer.tech 12 ok, 0 failed; xlayerrpc.okx.com not used
+    [PASS] chain-id: observed 196; recorded 196
+    [PASS] factory-code: observed 130 bytes of code; recorded code present
+    [PASS] factory-implementation: observed 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a; recorded 0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a
+    [PASS] processor-code: observed 295 bytes of code; recorded code present
+    [PASS] circuit-1-arity: observed nIn=2 nOut=1 nState=0 gateCount=4; recorded nIn=2 nOut=1 nState=0 gateCount=4
+    [PASS] circuit-1-truth-table: observed 0x00>0x00 0x01>0x01 0x02>0x01 0x03>0x00; recorded 0x00>0x00 0x01>0x01 0x02>0x01 0x03>0x00 (XOR)
+    overall: PASS
+    receipt: receipts/xlayer-readonly-latest.json
+
+Demo path: PASS (exit 0)

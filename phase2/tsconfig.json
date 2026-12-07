@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "useUnknownInCatchVariables": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@noema/economic-kernel": ["../tapeout/vendor/noema/packages/economic-kernel/src/index.ts"],
+      "@noema/noema-core": ["../tapeout/vendor/noema/packages/noema-core/src/index.ts"],
+      "@noema/canonicalization": ["../tapeout/vendor/noema/packages/canonicalization/src/index.ts"],
+      "@noema/verification": ["../tapeout/vendor/noema/packages/verification/src/index.ts"],
+      "@noema/schemas": ["../tapeout/vendor/noema/packages/schemas/src/index.ts"],
+      "@tapeout/evidence-capsules": ["../tapeout/packages/evidence-capsules/src/index.ts"],
+      "@tapeout/adapter": ["../tapeout/adapters/tapeout/src/index.ts"],
+      "viem": ["./node_modules/viem"],
+      "viem/*": ["./node_modules/viem/*"],
+      "zod": ["./node_modules/zod"],
+      "zod/*": ["./node_modules/zod/*"],
+      "canonicalize": ["./node_modules/canonicalize"]
+    }
+  },
+  "include": ["*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

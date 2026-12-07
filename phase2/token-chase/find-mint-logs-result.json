@@ -1,0 +1,42 @@
+{
+  "probeTimestamp": "2026-12-01T16:08:18.250Z",
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "latestBlock": 77372262,
+  "processor": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+  "attempts": [
+    {
+      "window": "full range (0 to latest)",
+      "ok": false,
+      "error": {
+        "shortMessage": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+      }
+    },
+    {
+      "window": "last 1,000,000 blocks",
+      "ok": false,
+      "error": {
+        "shortMessage": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+      }
+    },
+    {
+      "window": "last 100,000 blocks",
+      "ok": false,
+      "error": {
+        "shortMessage": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+      }
+    },
+    {
+      "window": "last 10,000 blocks",
+      "ok": false,
+      "error": {
+        "shortMessage": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+      }
+    }
+  ],
+  "anyLogsLast10k": {
+    "ok": false,
+    "error": {
+      "shortMessage": "Invalid parameters were provided to the RPC method.\nDouble check you have provided the correct parameters."
+    }
+  }
+}

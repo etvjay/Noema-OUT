@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-01T17:07:52.758Z",
+  "block": "77375837",
+  "bemBalanceSlotCheck": {
+    "slot": 5,
+    "overrideReturned": "123456789"
+  },
+  "allowanceSlotSweep": {
+    "0": "0",
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0",
+    "5": "0",
+    "6": "987654321",
+    "7": "0",
+    "8": "0",
+    "9": "0",
+    "10": "0",
+    "11": "0",
+    "12": "0"
+  },
+  "bemAllowanceSlot": "6",
+  "createCpu_baseline": {
+    "ok": false,
+    "shortMessage": "RPC Request failed.",
+    "data": "0xfb8f41b20000000000000000000000001f09daefa827f02cbb40967cc91b25976376076100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000989680"
+  },
+  "createCpu_withBemOverrides": {
+    "ok": true,
+    "result": "0x00000000000000000000000041390aa9dff721a668f32f45af7e3db94427c60f000000000000000000000000f85ac9b76e5053ec092935fa3eada6eb09b46578"
+  },
+  "createCpu_gasEstimate": 750255,
+  "darwinMint_baseline": {
+    "ok": false,
+    "shortMessage": "RPC Request failed.",
+    "data": "0xfb8f41b200000000000000000000000070154796718422206e153ddc1913a2e597384b59000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f4240"
+  },
+  "darwinMint_withBemOverrides": {
+    "ok": true,
+    "result": "0x"
+  },
+  "darwinMint_gasEstimate": 111846
+}

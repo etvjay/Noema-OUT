@@ -1,0 +1,19 @@
+start 2026-12-02T14:08:21Z
+node v24.22.1 npm 10.9.4
+phase1 tsc EXIT=0
+phase1 vitest EXIT=0
+phase2 tsc EXIT=0
+phase2 vitest EXIT=0
+phase3 tsc EXIT=0
+phase3 vitest EXIT=0
+phase4 tsc EXIT=0
+phase4 vitest EXIT=1
+phase5 tsc EXIT=0
+phase5 vitest EXIT=0
+phase5 demo EXIT=0
+phase6 tsc EXIT=0
+phase6 vitest offline EXIT=0
+phase6 vitest live EXIT=0
+phase6 demo offline EXIT=0
+phase6 demo with live check EXIT=0
+end 2026-12-02T14:09:52Z

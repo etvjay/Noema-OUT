@@ -1,0 +1,10 @@
+Phase 6 cited-path check, run from the workspace root. MANIFEST.sha256 is written last, so it is the only name that can be missing.
+checked 319 cited paths in 6 documents
+MISSING 6:
+FROZEN.md: phase6/MANIFEST.sha256
+PHASE6.md: MANIFEST.sha256 (no file of this name at the workspace root or under phase6/)
+PHASE6.md: MANIFEST.sha256 (no file of this name at the workspace root or under phase6/)
+PHASE6-EXIT.md: MANIFEST.sha256 (no file of this name at the workspace root or under phase6/)
+PHASE6-EXIT.md: phase6/MANIFEST.sha256
+PHASE6-EXIT.md: phase6/MANIFEST.sha256
+exit 1

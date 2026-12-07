@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 <repo>/phase2
+
+ ✓ phase2.test.ts (12 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  15:08:39
+   Duration  1.26s (transform 321ms, setup 0ms, collect 572ms, tests 16ms, environment 0ms, prepare 187ms)
+

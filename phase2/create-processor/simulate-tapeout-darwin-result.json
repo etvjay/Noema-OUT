@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-01T17:09:06.623Z",
+  "block": "77375912",
+  "creatorId0Balance": "9800",
+  "slotDiscovery": {
+    "ozV5": {
+      "slot": "0x8b4cec666271e300877710bc9150c5ef9081d6b1012d69217d7072dd6043939a",
+      "stored": "9800",
+      "matches": true
+    },
+    "legacy": {}
+  },
+  "tapeout_baseline": {
+    "ok": false,
+    "shortMessage": "RPC Request failed.",
+    "data": "0x03dee4c5000000000000000000000000d8e03769d8620af7a11f485c48fc076fc15cbf46000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "balanceLayout": "ozV5-erc7201",
+  "tapeout_withTransistorBalance": {
+    "ok": true,
+    "result": "0x000000000000000000000000000000000000000000000000000000000000000b"
+  },
+  "tapeout_gasEstimate": 235461,
+  "implCodeBytes": 9487,
+  "implMatchedSelectors": [
+    {
+      "sig": "mint(uint256,uint256)",
+      "selector": "0x1b2ef1ca"
+    },
+    {
+      "sig": "withdraw()",
+      "selector": "0x3ccfd60b"
+    },
+    {
+      "sig": "owed(address)",
+      "selector": "0xdf18e047"
+    },
+    {
+      "sig": "burnFrom(address,uint256,uint256)",
+      "selector": "0x124d91e5"
+    },
+    {
+      "sig": "creator()",
+      "selector": "0x02d05d3f"
+    },
+    {
+      "sig": "protocolFee()",
+      "selector": "0xb0e21e8a"
+    },
+    {
+      "sig": "mintPrice()",
+      "selector": "0x6817c76c"
+    },
+    {
+      "sig": "supplyCap()",
+      "selector": "0x8f770ad0"
+    },
+    {
+      "sig": "minted()",
+      "selector": "0x4f02c420"
+    },
+    {
+      "sig": "circuits()",
+      "selector": "0x5f48772d"
+    },
+    {
+      "sig": "protocolWallet()",
+      "selector": "0x06d6e63f"
+    }
+  ]
+}

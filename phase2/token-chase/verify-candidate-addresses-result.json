@@ -1,0 +1,82 @@
+{
+  "probeTimestamp": "2026-12-01T16:07:22.835Z",
+  "rpcUrl": "https://rpc.xlayer.tech",
+  "chainId": 196,
+  "blockNumber": 77372207,
+  "candidates": {
+    "0xebecedea36e598b64e17f8d519eb77441c539f76": {
+      "address": "0xebecedea36e598b64e17f8d519eb77441c539f76",
+      "hasCode": false,
+      "codeLength": 0,
+      "reads": {
+        "name()": {
+          "signature": "name()",
+          "selector": "0x06fdde03",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "symbol()": {
+          "signature": "symbol()",
+          "selector": "0x95d89b41",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "decimals()": {
+          "signature": "decimals()",
+          "selector": "0x313ce567",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "totalSupply()": {
+          "signature": "totalSupply()",
+          "selector": "0x18160ddd",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "balanceOf(address)": {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        }
+      }
+    },
+    "0x14d4d513d4914c97d5d492551157d19052531151": {
+      "address": "0x14d4d513d4914c97d5d492551157d19052531151",
+      "hasCode": false,
+      "codeLength": 0,
+      "reads": {
+        "name()": {
+          "signature": "name()",
+          "selector": "0x06fdde03",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "symbol()": {
+          "signature": "symbol()",
+          "selector": "0x95d89b41",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "decimals()": {
+          "signature": "decimals()",
+          "selector": "0x313ce567",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "totalSupply()": {
+          "signature": "totalSupply()",
+          "selector": "0x18160ddd",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        },
+        "balanceOf(address)": {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "outcome": "RETURNED",
+          "rawResult": "0x"
+        }
+      }
+    }
+  }
+}

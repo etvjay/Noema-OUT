@@ -1,0 +1,32 @@
+{
+  "spec": {
+    "nIn": 2,
+    "nOut": 1,
+    "elements": [
+      {
+        "op": "NAND",
+        "a": 2,
+        "b": 3
+      },
+      {
+        "op": "NAND",
+        "a": 4,
+        "b": 4
+      }
+    ]
+  },
+  "netlistHex": "0x0000000200000300000004000004",
+  "circuitInfo": {
+    "nIn": 2,
+    "nOut": 1,
+    "nState": 0,
+    "gateCount": 2
+  },
+  "wellFormed": {
+    "wellFormed": true,
+    "reasons": [],
+    "totalSignals": 6,
+    "nState": 0,
+    "gateCount": 2
+  }
+}

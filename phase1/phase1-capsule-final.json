@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "evidence-capsule/v2",
+  "object": {
+    "id": "obj:phase1-custody-bond-2026",
+    "version": 1,
+    "objectRoot": "0xac50d76fd88bb5a90628601814d3bc5bc997244658040bc4bede1f8be482d1fd",
+    "evidenceRoot": "0x53bfc2a6c1d393d00cd1d66b2e9b6e0c92e1a7a634ae43c9df08d5b8abbe9d2a"
+  },
+  "mandate": {
+    "id": "mandate:phase1-custody-eligible",
+    "version": 1,
+    "decision": "BLOCK",
+    "reasonCodes": [
+      "MANDATE_ACTIVE",
+      "VERIFICATION_FAILED",
+      "OBJECT_PARTIALLY_RESOLVED",
+      "NOT_PROHIBITED",
+      "ASSET_CLASS_ALLOWED",
+      "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED",
+      "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+    ],
+    "policyChecks": [
+      {
+        "ruleId": "rule:mandate:validity",
+        "result": "PASS",
+        "reasonCode": "MANDATE_ACTIVE"
+      },
+      {
+        "ruleId": "rule:verification:status",
+        "result": "FAIL",
+        "reasonCode": "VERIFICATION_FAILED"
+      },
+      {
+        "ruleId": "rule:object:state",
+        "result": "UNRESOLVED",
+        "reasonCode": "OBJECT_PARTIALLY_RESOLVED"
+      },
+      {
+        "ruleId": "rule:asset-class:prohibited",
+        "result": "PASS",
+        "reasonCode": "NOT_PROHIBITED"
+      },
+      {
+        "ruleId": "rule:asset-class:allowed",
+        "result": "PASS",
+        "reasonCode": "ASSET_CLASS_ALLOWED"
+      },
+      {
+        "ruleId": "rule:required-claim:collateral.custodied",
+        "result": "PASS",
+        "reasonCode": "REQUIRED_CLAIM_COLLATERAL.CUSTODIED_SATISFIED"
+      },
+      {
+        "ruleId": "rule:required-evidence:API_RESPONSE",
+        "result": "FAIL",
+        "reasonCode": "EVIDENCE_AGE_EXCEEDED_API_RESPONSE"
+      }
+    ]
+  },
+  "circuit": {
+    "policyRef": "policy:phase1-mandate-circuit",
+    "inputSchemaRef": "schema:phase1-mandate-inputs",
+    "input": "0x01",
+    "output": "0x00",
+    "verdict": {
+      "equivalentOutput": 1
+    },
+    "replayVerified": true
+  },
+  "tapeout": {
+    "chainId": 196,
+    "processorAddress": "0x839bdd6fa7a66416a609a735e11de5411b98574e",
+    "circuitId": "1",
+    "containerAddress": "0xe2e5ffd861c8a0b50ce21a7bcbdd6bb5aac250ab",
+    "readState": "LIVE_READ"
+  },
+  "provenance": {
+    "subject": "X Layer TapeOut factory implementation",
+    "implementation": "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+    "state": "WAIVED",
+    "verified": false,
+    "scope": "factory provenance only"
+  },
+  "createdAt": 1796119200000,
+  "capsuleRoot": "0x34e63f94f231724c12980926548d8c87a8069acf426e4a161ca1a08ffb5d0f1a"
+}
