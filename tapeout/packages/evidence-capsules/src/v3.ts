@@ -26,17 +26,21 @@ const jsonValueSchema: z.ZodType<unknown> = z.lazy(() =>
   ])
 );
 
+// Shape vs semantics: the schema below checks shape only. Any value a verification check enforces
+// (schemaVersion, status, fixture flag, provenance state, integrity domain) is deliberately a plain
+// string/boolean in the schema, never a literal — so the check's FAIL side is reachable and tested.
+// A literal here would make the corresponding check vacuous. Fields no check reads keep their literals.
 const v3EvidenceItemSchema = z
   .object({
     id: z.string().min(1),
     type: z.string().min(1),
     source: z.string().min(1),
-    contentHash: hex32Schema,
+    contentHash: z.string().min(1),
     locator: z.string().min(1).optional(),
     observedAt: z.number().int().nonnegative(),
     fetchedAt: z.number().int().nonnegative(),
     authority: z.string().min(1),
-    freshness: z.string().min(1)
+    freshness: z.string().min(1).optional()
   })
   .strict();
 
@@ -54,7 +58,7 @@ const v3EvidenceClaimSchema = z
 const v3EvidenceRepresentationSchema = z
   .object({
     id: z.string().min(1),
-    network: z.string().min(1),
+    network: z.string().min(1).optional(),
     status: z.string().min(1),
     evidence: z.array(z.string().min(1)),
     read: z.string().min(1)
@@ -65,8 +69,8 @@ const v3ProvenanceSchema = z
   .object({
     subject: z.literal("X Layer TapeOut factory implementation"),
     implementation: z.string().regex(/^0x[0-9a-f]{40}$/, "expected a 20-byte lowercase hex address"),
-    state: z.literal("WAIVED"),
-    verified: z.literal(false),
+    state: z.string().min(1),
+    verified: z.boolean(),
     scope: z.literal("factory provenance only"),
     note: z.string().min(1)
   })
@@ -74,9 +78,9 @@ const v3ProvenanceSchema = z
 
 const v3FixtureSchema = z
   .object({
-    fixture: z.literal(false),
+    fixture: z.boolean(),
     text: z.string().min(1),
-    supersedes: hex32Schema,
+    supersedes: z.string().min(1),
     replacesWhen: z.null()
   })
   .strict();
@@ -157,17 +161,17 @@ const v3EvidenceSchema = z
 
 const v3IntegritySchema = z
   .object({
-    hashingVersion: z.literal(NOEMA_V3_HASHING_VERSION),
-    capsuleDomain: z.literal(NOEMA_V3_CAPSULE_DOMAIN),
-    sealedScope: z.literal("every top-level field except integrity"),
+    hashingVersion: z.string().min(1),
+    capsuleDomain: z.string().min(1),
+    sealedScope: z.string().min(1),
     capsuleRoot: hex32Schema
   })
   .strict();
 
 export const noemaV3CapsuleSchema = z
   .object({
-    schemaVersion: z.literal(NOEMA_V3_SCHEMA_VERSION),
-    status: z.literal(NOEMA_V3_STATUS),
+    schemaVersion: z.string().min(1),
+    status: z.string().min(1),
     label: z.string().min(1),
     provenance: v3ProvenanceSchema,
     fixture: v3FixtureSchema,
@@ -276,17 +280,8 @@ function sameJson(a: unknown, b: unknown): boolean {
 }
 
 function envelopeChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
-  const sections = [
-    "subject",
-    "snapshot",
-    "predecessor",
-    "evidence",
-    "fourDimensionalView",
-    "fixture",
-    "provenance",
-    "integrity"
-  ];
-  const capsuleRecord = capsule as unknown as Record<string, unknown>;
+  // No "sections present" check here: the zod parse above already enforces every section's presence,
+  // so such a check could never fail. The checks below are the semantic gates the schema leaves open.
   checks.push({
     id: "envelope.schemaVersion",
     result: capsule.schemaVersion === NOEMA_V3_SCHEMA_VERSION ? "PASS" : "FAIL",
@@ -296,13 +291,6 @@ function envelopeChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
     id: "envelope.status",
     result: capsule.status === NOEMA_V3_STATUS ? "PASS" : "FAIL",
     detail: `status=${capsule.status}`
-  });
-  checks.push({
-    id: "envelope.sections",
-    result: sections.every((section) => typeof capsuleRecord[section] === "object" && capsuleRecord[section] !== null)
-      ? "PASS"
-      : "FAIL",
-    detail: `missing=${sections.filter((section) => typeof capsuleRecord[section] !== "object" || capsuleRecord[section] === null).join(",") || "none"}`
   });
   checks.push({
     id: "fixture.labelled",
@@ -374,10 +362,12 @@ function evidenceViewChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): vo
       : "FAIL",
     detail: "every claim must reference at least one evidence item present in the object"
   });
+  // The sealed evidence section's hashes: the subject object's hashes are already hex-enforced by the
+  // vendored object schema, so this check reads the sealed section, where the schema leaves hashes open.
   checks.push({
     id: "evidence.hashesWellFormed",
-    result: object.evidence.every((item) => /^0x[0-9a-fA-F]{64}$/.test(item.contentHash)) ? "PASS" : "FAIL",
-    detail: "every evidence contentHash must be 0x + 64 hex chars"
+    result: capsule.evidence.items.every((item) => /^0x[0-9a-fA-F]{64}$/.test(item.contentHash)) ? "PASS" : "FAIL",
+    detail: "every evidence contentHash in the sealed evidence section must be 0x + 64 hex chars"
   });
 }
 
