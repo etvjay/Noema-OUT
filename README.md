@@ -6,9 +6,9 @@ A token is a representation, not the asset. One Economic Object describes one ec
 
 ## Live
 
-- Workbench: [http://64.177.224.185/](http://64.177.224.185/) and [https://noema.64-177-224-185.sslip.io/](https://noema.64-177-224-185.sslip.io/) — the five sealed objects, the collateral listing-gate showcase, and the verdict circuits.
-- Agent API: `/agent` on the same host — `POST /agent/ask` answers with citations, proofs, and the driving numbers; `POST /agent/decide` returns a deterministic decision model verdict. Live on Nebius DeepSeek, rate limited to 60 requests per minute per IP.
-- MCP and REST: `/mcp` — tools `resolve`, `evidence`, `verify`, `object`, digest `0xbff74c60…`. `verify` replays a capsule offline and, with `evaluate:true`, evaluates the live circuit on X Layer.
+- Workbench: [http://64.177.224.185/](http://64.177.224.185/) and [https://noema.64-177-224-185.sslip.io/](https://noema.64-177-224-185.sslip.io/), the five sealed objects, the collateral listing-gate showcase, and the verdict circuits.
+- Agent API: `/agent` on the same host, `POST /agent/ask` answers with citations, proofs, and the driving numbers; `POST /agent/decide` returns a deterministic decision model verdict. Live on Nebius DeepSeek, rate limited to 60 requests per minute per IP.
+- MCP and REST: `/mcp`, tools `resolve`, `evidence`, `verify`, `object`, digest `0xbff74c60…`. `verify` replays a capsule offline and, with `evaluate:true`, evaluates the live circuit on X Layer.
 - Docs: `/docs/` on the same host.
 
 The deployment is a Vultr VPS, not a container, and the agent and MCP cannot live on DeWEB because they are not static. The demo video is not recorded yet. The workbench source is not in this repository; it lives in the private workspace and is deployed from there.
