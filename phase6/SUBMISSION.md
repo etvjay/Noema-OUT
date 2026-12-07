@@ -97,15 +97,18 @@ The event requires that the project use TapeOut circuits, contracts, or onchain 
 | Evaluation processor | `0x839bdd6fa7a66416a609a735e11de5411b98574e` | code present; circuit 1 read by `eth_call` | Code present |
 | Circuit 1 on that processor | circuit ID 1 | arity and truth table read | Matches the recorded values: XOR |
 | Noema mandate circuit | circuit ID 107 | simulated only, not on chain | Not published |
-| Noema publishing wallet | `0xD8E03769d8620af7a11f485C48FC076Fc15cbf46` | recipient for publication (not yet used) | No transactions sent; dry runs only |
+| Noema processor (own, created 7 Dec 2026) | `0x7d846A3eBEc0139047247aD7ed32e24E4885b74a` | created by `createCPU("Noema","NOEMA",…)`, factory cpuCount 497 | LIVE |
+| Noema Transistors (own, per-processor) | `0xBE8fa0Be40d50f8Bfb805A127B379999AD5b0eC7` | `mint(0, 2)` by the publishing wallet | 2 minted, 2 held at publish time |
+| Noema circuit 1 (AND, 2 NAND gates) | circuit ID 1 on the Noema processor | `tapeout` tx `0x1aa85134c3cfced6fce87784c74c9d04fa758ccf45239de016e982e4d1cb976c`, block 77871310 | LIVE, eval verified: 0x00→0x00, 0x01→0x00, 0x02→0x00, 0x03→0x01 (AND, not XOR) |
+| Noema publishing wallet | `0xD8E03769d8620af7a11f485C48FC076Fc15cbf46` | funded by Jason with 0.13797730 BEM on 7 Dec 2026; paid 0.11 BEM for the publish (0.1 deploy + 0.01 mint), 0.02820642 BEM remains | Publish sent; dry runs only before that |
 
 **What the on-chain part proves.** The endpoint returned the recorded values at the blocks it reports. That is a read-only check of what the public endpoint says today.
 
-**What it does not prove.** That the contracts are correct or safe. That the factory is verified: factory provenance stays WAIVED, not PASS. That the Economic Object depends on the chain: it does not. Circuit 1 computes XOR, not AND, so it is not the circuit the mandate needs. Circuit 107 is simulated only and is not on chain.
+**What it does not prove.** That the contracts are correct or safe. That the factory is verified: factory provenance stays WAIVED, not PASS. That the Economic Object depends on the chain: it does not. The evaluation processor's circuit 1 computes XOR, not AND — that is a different processor's circuit, not ours. Our circuit 1, on our own Noema processor, computes AND live (truth table above). The circuit is a 2-input AND proving the verdict mechanism: it does NOT evaluate the NVDAX object itself. An evaluator that runs object claims through a circuit is the next step, not this submission.
 
-**Publication is blocked.** Putting circuit 107 on chain needs 0.11 BEM or 2 of Transistors id 0 in the publishing wallet. Neither is done, and nothing has been spent.
+**Publication is done.** Circuit 1 is published on the Noema processor (tx `0x1aa85134…`, block 77871310, 7 Dec 2026), paid with 0.11 BEM Jason sent that day. The first `tapeout` attempt reverted on a signature error in our own script (`tapeout(bytes,uint256,uint256)`; TAP-02 §6 is `tapeout(bytes,uint32,uint32)`); it was fixed and retried, and the retry succeeded. Receipt: `phase2/publish/publish-b1-receipt.json`.
 
-**TapeOut ecosystem tools.** DeWEB, FabX, TapeCode, and TapeSend are not used. TapeKit is not used: a TapeKit configuration pin did not match the live state, so no TapeKit call is made.
+**TapeOut ecosystem tools.** DeWEB, FabX, TapeCode, and TapeSend are not used. TapeKit is not used: a TapeKit configuration pin did not match the live state, so no TapeKit call is made. No container has been run.
 
 ## 7. Access link and repository
 
@@ -133,7 +136,7 @@ New work in this build. Files for each phase are dated 1 to 2 December 2026 (Pha
 
 - **Phase 0.** The pinned record and entry criteria (`phase0/PHASE0.md`).
 - **Phase 1.** The sample object, its evidence, and a capsule with recomputed roots. The live circuit was read, and it computes XOR.
-- **Phase 2.** A local AND circuit (two NAND gates). A dry run of publication on the processor. Two publication routes, both blocked. A search over all 16 legitimate input and output encodings. None makes the XOR circuit match the mandate table on all four rows; the best matches three.
+- **Phase 2.** A local AND circuit (two NAND gates). A dry run of publication on the processor. Two publication routes, both blocked at the time. A search over all 16 legitimate input and output encodings. None makes the XOR circuit match the mandate table on all four rows; the best matches three. Unblocked 7 Dec 2026 when Jason sent 0.13797730 BEM: the B1 route ran live — own Noema processor `0x7d846A3e…`, own Transistors `0xBE8fa0Be…`, circuit 1 published (tx `0x1aa85134…`, block 77871310), live eval AND. See §6.
 - **Phase 3.** Evidence Capsule v3 and a replay tool. Tamper tests: naive edit, consistent forgery, and eval-output edit.
 - **Phase 4.** A deployment manifest of 199 files, factory checks, a commitment record, and a receipt verifier. Rebuilt in Phase 7: `manifest:verify` 331 checks PASS, 0 FAIL.
 - **Phase 5.** The Economic Object demo: the object view, three adversarial cases, the replay command, the consumer reading, 58 tests (51 in Phase 5, plus 7 freshness tests in Phase 7), and a judge walkthrough.
@@ -152,9 +155,10 @@ New work in this build. Files for each phase are dated 1 to 2 December 2026 (Pha
 - **Open exceptions (Phase 8, v6 — 7 open of 13 recorded):** ISIN conflict (`CH1436219195` SOURCED vs superseded `CH1300682775` kept CONFLICTING, not deleted); Solana `uiAmount` conflict (now explained as the Token-2022 ScaledUiAmount multiplier — the explanation is recorded in the gap check, the claim stays CONFLICTING in v6 until it is folded into a new seal); PoR circulating-supply mismatch (~948,000 gap vs the verified 12-chain total; attestation signature UNVERIFIED); custody/Account Control/Security agreements not publicly retrievable (issuer ask drafted, unsent); PoR definition of lent shares unstated; no live lookalike demonstrated (criterion 1b); single-operator reads remain for Tron, Ink, HyperEVM.
 - **Verified, live:** six of six read-only checks on X Layer, in the latest run (receipt `phase6/receipts/xlayer-readonly-latest.json`).
 - **Tests:** phase 7 19 of 19; phase 5 58 of 58 (51 in Phase 5, plus 7 freshness tests in Phase 7); phase 6 49 of 49 offline, plus 1 live; phase 3 43 of 43; phase 1 37 of 37; phase 2 12 of 12. Phase 4 58 of 58, fixed in Phase 7 (the manifest was rebuilt; `manifest:verify` 331 checks PASS, 0 FAIL).
-- **Simulated:** circuit 107, through a state-overridden `eth_call` at block 77374023. Not published.
-- **Blocked:** publication (0.11 BEM, or 2 of Transistors id 0). Pins are recorded in-repo only (`phase5/src/pins.ts`); they are not yet published outside the repository (Phase 4 item 46). Factory provenance is WAIVED, not PASS.
-- **Known failure:** the live circuit 1 computes XOR, not AND (Phase 1 criterion 8 is FAIL).
+- **Live circuit (7 Dec 2026):** own Noema processor `0x7d846A3eBEc0139047247aD7ed32e24E4885b74a`, circuit 1 (AND, 2 NAND gates), tapeout tx `0x1aa85134c3cfced6fce87784c74c9d04fa758ccf45239de016e982e4d1cb976c` block 77871310, live eval 0x00→0x00, 0x01→0x00, 0x02→0x00, 0x03→0x01. Receipt `phase2/publish/publish-b1-receipt.json`. The circuit proves the verdict mechanism; it does NOT evaluate the NVDAX object itself.
+- **Simulated:** circuit 107, through a state-overridden `eth_call` at block 77374023. Not published (superseded by live circuit 1 on the Noema processor).
+- **Not yet done:** pins are recorded in-repo only (`phase5/src/pins.ts`); they are not yet published outside the repository (Phase 4 item 46). Nothing on DeWEB. No container run. Factory provenance is WAIVED, not PASS.
+- **Known failure (evaluation processor, not ours):** the live circuit 1 on the evaluation processor `0x839bdd6f…` computes XOR, not AND (Phase 1 criterion 8 is FAIL). Our circuit 1 on our own processor computes AND, verified live.
 - **Not claimed:** that the bond exists or is custodied; that the NAV is correct; legal rights or obligations; issuer truth; that the attestor is authorized (a label only); that any user pays; that any of this is production data.
 - **E0 — not implemented, explicitly marked (PRODUCT_TRUTH requires this):** watch (golden-path step, no code); notify (golden-path step, no code); identifier composition (the sample records no identifiers; the Phase 7 equivalence objects use synthetic CUSTOM identifiers as demo fixtures only); rights and obligations (the sample records none; the Phase 7 equivalence objects carry synthetic rights as demo fixtures only); revocation handling (Phase 7 case E shows a revoked claim on a copy; no live revocation source, registry, or re-proof path exists); cross-system equivalence (Phase 7 case A is the same asset recorded twice, not equivalence across systems); conflict detection (the reducer does not detect conflicts; case B records the conflict by hand). See FROZEN.md section 2A for the E0 list.
 
