@@ -20,12 +20,12 @@
     "types": ["node"],
     "baseUrl": ".",
     "paths": {
-      "@noema/economic-kernel": ["../tapeout/vendor/noema/packages/economic-kernel/src/index.ts"],
-      "@noema/noema-core": ["../tapeout/vendor/noema/packages/noema-core/src/index.ts"],
-      "@noema/canonicalization": ["../tapeout/vendor/noema/packages/canonicalization/src/index.ts"],
-      "@noema/verification": ["../tapeout/vendor/noema/packages/verification/src/index.ts"],
-      "@noema/schemas": ["../tapeout/vendor/noema/packages/schemas/src/index.ts"],
-      "@tapeout/evidence-capsules": ["../tapeout/packages/evidence-capsules/src/index.ts"]
+      "@noema/economic-kernel": ["../../tapeout/vendor/noema/packages/economic-kernel/src/index.ts"],
+      "@noema/noema-core": ["../../tapeout/vendor/noema/packages/noema-core/src/index.ts"],
+      "@noema/canonicalization": ["../../tapeout/vendor/noema/packages/canonicalization/src/index.ts"],
+      "@noema/verification": ["../../tapeout/vendor/noema/packages/verification/src/index.ts"],
+      "@noema/schemas": ["../../tapeout/vendor/noema/packages/schemas/src/index.ts"],
+      "@tapeout/evidence-capsules": ["../../tapeout/packages/evidence-capsules/src/index.ts"]
     }
   },
   "include": ["vitest.config.ts", "src/**/*.ts", "replay/**/*.ts", "cli/**/*.ts", "tests/**/*.ts"],
