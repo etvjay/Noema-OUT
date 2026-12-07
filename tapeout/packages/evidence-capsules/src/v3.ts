@@ -554,9 +554,164 @@ function integrityChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[], option
   return recomputed;
 }
 
-// Verifies a v3-noema-proposed capsule against its embedded subject object, offline.
-// Recomputes objectRoot, evidenceRoot, and capsuleRoot; re-derives the evidence view and the 4D counts.
-// It does not re-read the chain or the documents: see NOEMA_V3_NOT_RECHECKED.
+export interface BuildNoemaV3CapsuleOptions {
+  /** Capsule root of the capsule this one supersedes. Omit or null for the first capsule of an object. */
+  predecessorCapsuleRoot?: string | null;
+  predecessorNote?: string;
+  /** Full label. Defaults to the REAL-object label naming this object. Must contain "REAL" for the verifier's fixture.labelled check. */
+  label?: string;
+  /** Fixture text. Defaults to `REAL. Sealed from <id> v<version>.` */
+  fixtureText?: string;
+  /** Fixture capsule root this capsule supersedes. Defaults to the predecessor root (null for a first capsule). */
+  fixtureSupersedes?: string | null;
+}
+
+/** Predecessor roots the v3 verifier accepts as a chain link (see predecessorCheck). */
+export const KNOWN_PREDECESSOR_ROOTS: readonly string[] = [
+  SUPERSEDED_V2_CAPSULE_ROOT,
+  SUPERSEDED_V3_CAPSULE_ROOT,
+  SUPERSEDED_V4_CAPSULE_ROOT,
+  SUPERSEDED_V5_CAPSULE_ROOT,
+  SUPERSEDED_USDY_V1_CAPSULE_ROOT
+];
+
+export function isKnownPredecessorRoot(root: string | null): boolean {
+  return root !== null && KNOWN_PREDECESSOR_ROOTS.includes(root);
+}
+
+function capsuleLabel(object: EconomicObject, options: BuildNoemaV3CapsuleOptions): string {
+  if (options.label !== undefined) return options.label;
+  const openExceptions = object.exceptions.filter((exception) => exception.status === "OPEN").length;
+  return `Proposed Noema artifact. NOT an official TapeOut standard. The subject is the REAL ${object.id} v${object.version} object (${object.claims.length} claims, ${object.evidence.length} evidence items, ${object.exceptions.length} exceptions, ${openExceptions} open). Conflicts are sealed in, not hidden.`;
+}
+
+function capsuleFixture(
+  object: EconomicObject,
+  options: BuildNoemaV3CapsuleOptions,
+  predecessorRoot: string | null
+): {
+  fixture: boolean;
+  text: string;
+  supersedes: string | null;
+  replacesWhen: null;
+} {
+  return {
+    fixture: false,
+    text: options.fixtureText ?? `REAL. Sealed from ${object.id} v${object.version}.`,
+    supersedes: options.fixtureSupersedes ?? predecessorRoot,
+    replacesWhen: null
+  };
+}
+
+function capsulePredecessor(
+  object: EconomicObject,
+  options: BuildNoemaV3CapsuleOptions,
+  predecessorRoot: string | null
+): {
+  capsuleRoot: string | null;
+  objectId: string;
+  note: string;
+} {
+  return {
+    capsuleRoot: predecessorRoot,
+    objectId: object.id,
+    note:
+      options.predecessorNote ??
+      (predecessorRoot === null
+        ? `First capsule for ${object.id}; no predecessor capsule exists.`
+        : `Supersedes the capsule ${predecessorRoot}.`)
+  };
+}
+
+function fourDimensionalViewOf(object: EconomicObject, asOfMs: number): NoemaV3Capsule["fourDimensionalView"] {
+  return {
+    identity: {
+      identifiers: object.identifiers.length,
+      classification: object.classification.primary,
+      issuer: object.parties.find((party) => party.role === "issuer")?.name ?? "unknown"
+    },
+    representation: {
+      total: object.representations.length,
+      verifiedReads: object.representations.filter((rep) => rep.status === "ACTIVE").length,
+      notRead: object.representations.filter((rep) => rep.status === "UNKNOWN").length
+    },
+    rightsObligations: {
+      rights: object.rights.length,
+      obligations: object.obligations.length,
+      restrictions: object.restrictions.length
+    },
+    evidenceTime: {
+      evidenceItems: object.evidence.length,
+      claims: object.claims.length,
+      openExceptions: object.exceptions.filter((exception) => exception.status === "OPEN").length,
+      asOfIso: new Date(asOfMs).toISOString()
+    }
+  };
+}
+
+/**
+ * Builds a v3-noema-proposed capsule for ANY EconomicObject — the generic
+ * builder the Phase 9 capsule builder (phase9/src/capsule.ts) is a
+ * NVDAX-hardcoded instance of. Same derivation (evidenceView, 4D counts,
+ * roots, sealCapsuleBody), so a capsule built here replays identically.
+ * A first capsule (no predecessor) verifies PASS; a re-seal whose
+ * predecessor root is not yet in KNOWN_PREDECESSOR_ROOTS builds fine but
+ * the verifier's predecessor.chain check FAILs until that root is added
+ * to the known list — the caller must surface that, not hide it.
+ */
+export function buildNoemaV3Capsule(object: EconomicObject, options: BuildNoemaV3CapsuleOptions = {}): NoemaV3Capsule {
+  const predecessorRoot = options.predecessorCapsuleRoot ?? null;
+  const asOfMs = object.updatedAt;
+  const body = {
+    schemaVersion: NOEMA_V3_SCHEMA_VERSION,
+    status: NOEMA_V3_STATUS,
+    label: capsuleLabel(object, options),
+    provenance: {
+      subject: "X Layer TapeOut factory implementation",
+      implementation: "0x336e9f0f4c3fee7c8c803377e4dea00293f4ae2a",
+      state: "WAIVED",
+      verified: false,
+      scope: "factory provenance only",
+      note: "WAIVED is not PASS. This capsule does not verify the factory."
+    },
+    fixture: capsuleFixture(object, options, predecessorRoot),
+    subject: {
+      objectId: object.id,
+      objectVersion: object.version,
+      classificationPrimary: object.classification.primary,
+      objectStatus: object.status,
+      objectRoot: objectRoot(object),
+      evidenceRoot: evidenceMerkleRoot(object.evidence),
+      rootMethod:
+        "RFC 8785 JCS + Keccak-256 (noema-hashing-v1). objectRoot domain noema:economic-object:v1. evidenceRoot is a sorted Merkle root, domain noema:evidence-merkle:v1.",
+      object
+    },
+    snapshot: {
+      snapshotId: `snap:${object.id}@v${object.version}`,
+      version: object.version,
+      immutable: true,
+      asOfMs,
+      asOfIso: new Date(asOfMs).toISOString()
+    },
+    predecessor: capsulePredecessor(object, options, predecessorRoot),
+    evidence: evidenceView(object, asOfMs),
+    fourDimensionalView: fourDimensionalViewOf(object, asOfMs)
+  };
+  const capsule = {
+    ...body,
+    integrity: {
+      hashingVersion: NOEMA_V3_HASHING_VERSION,
+      capsuleDomain: NOEMA_V3_CAPSULE_DOMAIN,
+      sealedScope: "every top-level field except integrity",
+      capsuleRoot: sealCapsuleBody(body)
+    }
+  };
+  const parsed = noemaV3CapsuleSchema.safeParse(capsule);
+  if (!parsed.success) {
+    throw new Error(`built capsule failed its own schema: ${formatZodIssues(parsed.error)}`);
+  }
+  return { ...parsed.data, subject: { ...parsed.data.subject, object } };
+}
 export function verifyNoemaV3Capsule(raw: unknown, options: NoemaV3VerifyOptions = {}): NoemaV3Verification {
   const parsed = noemaV3CapsuleSchema.safeParse(raw);
   if (!parsed.success) {
