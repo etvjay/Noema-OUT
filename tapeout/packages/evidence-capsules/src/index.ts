@@ -15,6 +15,7 @@ export {
   NOEMA_V3_NOT_RECHECKED,
   NOEMA_V3_SCHEMA_VERSION,
   NOEMA_V3_STATUS,
+  SUPERSEDED_V2_CAPSULE_ROOT,
   noemaV3CapsuleSchema,
   verifyNoemaV3Capsule,
   type NoemaV3Capsule,

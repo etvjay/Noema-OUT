@@ -4,7 +4,7 @@ import { z } from "zod";
 import { evaluationRecordIssues, type EvaluationRecord } from "./evaluation-record.js";
 import { EVIDENCE_CAPSULE_SCHEMA_VERSION, FACTORY_PROVENANCE_LABEL } from "./types.js";
 
-const jsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
+export const jsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
   z.union([
     z.string(),
     z.number(),

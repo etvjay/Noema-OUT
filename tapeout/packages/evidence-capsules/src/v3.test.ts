@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { NOEMA_V3_CAPSULE_DOMAIN, NOEMA_V3_HASHING_VERSION, verifyNoemaV3Capsule } from "./v3.js";
 
-const REAL_CAPSULE_ROOT = "0x8bd61a4db9634c6a2a9ed35cd7733b5eab0be198f26233538b3bcfe788a73e95";
-const REAL_OBJECT_ROOT = "0xa8f4d4226ca90be48d638ceb83b778850da5616e3babbdf9ecac84629a681c4f";
-const REAL_EVIDENCE_ROOT = "0x5c45567cff7ea5bca6b72d30e228956bbc4c9c039338062885ee564c32fa9dd9";
+const REAL_CAPSULE_ROOT = "0x9dea74a2d220e99b5a14315880ff894dbdc66e7b9d75bf987721b58453d11d7f";
+const REAL_OBJECT_ROOT = "0x2c6140dd7cce38c054f229a88b526b63b2926fb52a40e5c7b65a3548ad25c738";
+const REAL_EVIDENCE_ROOT = "0xfdab31e9470826a5a54abecfbb3ba10537ed8c77e723717d1c33009554b56ef3";
 
 function realCapsule(): unknown {
   const path = fileURLToPath(new URL("../../../apps/web/src/data/nvdax-capsule.json", import.meta.url));
@@ -41,8 +41,8 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.recomputedEvidenceRoot).toBe(REAL_EVIDENCE_ROOT);
     expect(result.issues).toEqual([]);
     expect(result.capsule?.subject.objectId).toBe("obj:nvdax-2026");
-    expect(result.capsule?.subject.objectVersion).toBe(2);
-    expect(result.checks.length).toBeGreaterThan(20);
+    expect(result.capsule?.subject.objectVersion).toBe(3);
+    expect(result.checks.length).toBe(23);
     expect(result.checks.every((check) => check.result === "PASS")).toBe(true);
   });
 
@@ -53,7 +53,7 @@ describe("verifyNoemaV3Capsule", () => {
     expect(byId.get("fourD.representation")?.result).toBe("PASS");
     expect(byId.get("fourD.rightsObligations")?.result).toBe("PASS");
     expect(byId.get("fourD.exceptionsOpen")?.result).toBe("PASS");
-    expect(byId.get("predecessor.firstCapsule")?.result).toBe("PASS");
+    expect(byId.get("predecessor.chain")?.result).toBe("PASS");
     expect(byId.get("provenance.waived")?.result).toBe("PASS");
     expect(byId.get("fixture.labelled")?.result).toBe("PASS");
   });
@@ -138,172 +138,54 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.recomputedObjectRoot).toBe(REAL_OBJECT_ROOT);
   });
 
-  it.each([
-    [
-      "schemaVersion",
-      (capsule: Record<string, unknown>) => {
-        capsule["schemaVersion"] = "evidence-capsule/v2";
-      },
-      "envelope.schemaVersion"
-    ],
-    [
-      "status",
-      (capsule: Record<string, unknown>) => {
-        capsule["status"] = "DRAFT";
-      },
-      "envelope.status"
-    ],
-    [
-      "fixture flag",
-      (capsule: Record<string, unknown>) => {
-        (capsule["fixture"] as Record<string, unknown>)["fixture"] = true;
-      },
-      "fixture.labelled"
-    ],
-    [
-      "label without REAL",
-      (capsule: Record<string, unknown>) => {
-        capsule["label"] = "Demo capsule";
-      },
-      "fixture.labelled"
-    ],
-    [
-      "superseded root",
-      (capsule: Record<string, unknown>) => {
-        (capsule["fixture"] as Record<string, unknown>)["supersedes"] = "not-a-root";
-      },
-      "fixture.supersedes"
-    ],
-    [
-      "provenance state",
-      (capsule: Record<string, unknown>) => {
-        (capsule["provenance"] as Record<string, unknown>)["state"] = "PASS";
-      },
-      "provenance.waived"
-    ],
-    [
-      "provenance verified flag",
-      (capsule: Record<string, unknown>) => {
-        (capsule["provenance"] as Record<string, unknown>)["verified"] = true;
-      },
-      "provenance.waived"
-    ]
-  ])("fails the %s check when its value was changed", (label, mutate, checkId) => {
-    const capsule = mutatedCapsule();
-    mutate(capsule);
-    const result = verifyNoemaV3Capsule(capsule);
-    expect(result.overall).toBe("FAIL");
-    expect(checkById(result, checkId)).toBe("FAIL");
-  });
+  // One changed value per case, set by path: the check named in the last column must fail.
+  const ZERO_ROOT = `0x${"00".repeat(32)}`;
+  function setPath(record: Record<string, unknown>, path: string[], value: unknown): void {
+    let current: Record<string, unknown> = record;
+    for (const key of path.slice(0, -1)) current = current[key] as Record<string, unknown>;
+    const last = path[path.length - 1];
+    if (last !== undefined) current[last] = value;
+  }
 
   it.each([
-    [
-      "objectRoot",
-      (capsule: Record<string, unknown>) => {
-        (capsule["subject"] as Record<string, unknown>)["objectRoot"] = `0x${"00".repeat(32)}`;
-      },
-      "roots.objectRoot"
-    ],
-    [
-      "evidenceRoot",
-      (capsule: Record<string, unknown>) => {
-        (capsule["subject"] as Record<string, unknown>)["evidenceRoot"] = `0x${"00".repeat(32)}`;
-      },
-      "roots.evidenceRoot"
-    ],
-    [
-      "objectId",
-      (capsule: Record<string, unknown>) => {
-        (capsule["subject"] as Record<string, unknown>)["objectId"] = "obj:other";
-      },
-      "subject.objectId"
-    ],
-    [
-      "objectVersion",
-      (capsule: Record<string, unknown>) => {
-        (capsule["subject"] as Record<string, unknown>)["objectVersion"] = 1;
-      },
-      "subject.objectVersion"
-    ],
-    [
-      "hashingVersion",
-      (capsule: Record<string, unknown>) => {
-        (capsule["integrity"] as Record<string, unknown>)["hashingVersion"] = "noema-hashing-v2";
-      },
-      "integrity.hashingVersion"
-    ],
-    [
-      "capsuleDomain",
-      (capsule: Record<string, unknown>) => {
-        (capsule["integrity"] as Record<string, unknown>)["capsuleDomain"] = "other-domain";
-      },
-      "integrity.domain"
-    ],
-    [
-      "sealedScope",
-      (capsule: Record<string, unknown>) => {
-        (capsule["integrity"] as Record<string, unknown>)["sealedScope"] = "everything";
-      },
-      "integrity.sealedScope"
-    ]
-  ])("fails the %s check when its value was changed", (label, mutate, checkId) => {
+    ["schemaVersion", ["schemaVersion"], "evidence-capsule/v2", "envelope.schemaVersion"],
+    ["status", ["status"], "DRAFT", "envelope.status"],
+    ["fixture flag", ["fixture", "fixture"], true, "fixture.labelled"],
+    ["label without REAL", ["label"], "Demo capsule", "fixture.labelled"],
+    ["superseded root", ["fixture", "supersedes"], "not-a-root", "fixture.supersedes"],
+    ["provenance state", ["provenance", "state"], "PASS", "provenance.waived"],
+    ["provenance verified flag", ["provenance", "verified"], true, "provenance.waived"],
+    ["objectRoot", ["subject", "objectRoot"], ZERO_ROOT, "roots.objectRoot"],
+    ["evidenceRoot", ["subject", "evidenceRoot"], ZERO_ROOT, "roots.evidenceRoot"],
+    ["objectId", ["subject", "objectId"], "obj:other", "subject.objectId"],
+    ["objectVersion", ["subject", "objectVersion"], 1, "subject.objectVersion"],
+    ["hashingVersion", ["integrity", "hashingVersion"], "noema-hashing-v2", "integrity.hashingVersion"],
+    ["capsuleDomain", ["integrity", "capsuleDomain"], "other-domain", "integrity.domain"],
+    ["sealedScope", ["integrity", "sealedScope"], "everything", "integrity.sealedScope"],
+    ["identity count", ["fourDimensionalView", "identity", "identifiers"], 99, "fourD.identity"],
+    ["verified reads", ["fourDimensionalView", "representation", "verifiedReads"], 0, "fourD.representation"],
+    ["rights count", ["fourDimensionalView", "rightsObligations", "rights"], 0, "fourD.rightsObligations"],
+    ["open exceptions", ["fourDimensionalView", "evidenceTime", "openExceptions"], 0, "fourD.exceptionsOpen"],
+    ["predecessor root", ["predecessor", "capsuleRoot"], ZERO_ROOT, "predecessor.chain"]
+  ])("fails the %s check when its value was changed", (label, path, value, checkId) => {
     const capsule = mutatedCapsule();
-    mutate(capsule);
+    setPath(capsule, path as string[], value);
     const result = verifyNoemaV3Capsule(capsule);
     expect(result.overall).toBe("FAIL");
-    expect(checkById(result, checkId)).toBe("FAIL");
+    expect(checkById(result, checkId as string)).toBe("FAIL");
   });
 
-  it.each([
-    [
-      "identity count",
-      (capsule: Record<string, unknown>) => {
-        ((capsule["fourDimensionalView"] as Record<string, unknown>)["identity"] as Record<string, unknown>)[
-          "identifiers"
-        ] = 99;
-      },
-      "fourD.identity"
-    ],
-    [
-      "verified reads",
-      (capsule: Record<string, unknown>) => {
-        ((capsule["fourDimensionalView"] as Record<string, unknown>)["representation"] as Record<string, unknown>)[
-          "verifiedReads"
-        ] = 0;
-      },
-      "fourD.representation"
-    ],
-    [
-      "rights count",
-      (capsule: Record<string, unknown>) => {
-        ((capsule["fourDimensionalView"] as Record<string, unknown>)["rightsObligations"] as Record<string, unknown>)[
-          "rights"
-        ] = 0;
-      },
-      "fourD.rightsObligations"
-    ],
-    [
-      "open exceptions",
-      (capsule: Record<string, unknown>) => {
-        ((capsule["fourDimensionalView"] as Record<string, unknown>)["evidenceTime"] as Record<string, unknown>)[
-          "openExceptions"
-        ] = 0;
-      },
-      "fourD.exceptionsOpen"
-    ],
-    [
-      "predecessor root",
-      (capsule: Record<string, unknown>) => {
-        (capsule["predecessor"] as Record<string, unknown>)["capsuleRoot"] = `0x${"00".repeat(32)}`;
-      },
-      "predecessor.firstCapsule"
-    ]
-  ])("fails the %s check when its value was changed", (label, mutate, checkId) => {
+  it("accepts an honestly-null predecessor as a first capsule", () => {
     const capsule = mutatedCapsule();
-    mutate(capsule);
+    capsule["predecessor"] = {
+      capsuleRoot: null,
+      objectId: null,
+      note: "No predecessor — first capsule for this object."
+    };
     const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    // The seal itself no longer matches — the predecessor is part of the sealed body.
     expect(result.overall).toBe("FAIL");
-    expect(checkById(result, checkId)).toBe("FAIL");
   });
 
   it("fails the evidence view when only the sealed evidence section changes", () => {
@@ -316,14 +198,19 @@ describe("verifyNoemaV3Capsule", () => {
     expect(checkById(result, "evidence.view")).toBe("FAIL");
   });
 
-  it("fails a claim left with no evidence reference", () => {
-    const capsule = mutatedCapsule();
+  function firstClaims(
+    capsule: Record<string, unknown>
+  ): [Record<string, unknown> | undefined, Record<string, unknown> | undefined] {
     const objectClaims = objectOf(capsule)["claims"] as Record<string, unknown>[];
     const evidenceClaims = evidenceOf(capsule)["claims"] as Record<string, unknown>[];
-    const firstObjectClaim = objectClaims[0];
-    const firstEvidenceClaim = evidenceClaims[0];
-    if (firstObjectClaim !== undefined) firstObjectClaim["evidenceRefs"] = [];
-    if (firstEvidenceClaim !== undefined) firstEvidenceClaim["evidenceRefs"] = [];
+    return [objectClaims[0], evidenceClaims[0]];
+  }
+
+  it("fails a claim left with no evidence reference", () => {
+    const capsule = mutatedCapsule();
+    const [objectClaim, evidenceClaim] = firstClaims(capsule);
+    if (objectClaim !== undefined) objectClaim["evidenceRefs"] = [];
+    if (evidenceClaim !== undefined) evidenceClaim["evidenceRefs"] = [];
     const result = verifyNoemaV3Capsule(capsule);
     expect(result.overall).toBe("FAIL");
     expect(checkById(result, "evidence.everyClaimHasEvidence")).toBe("FAIL");
@@ -339,45 +226,34 @@ describe("verifyNoemaV3Capsule", () => {
     expect(checkById(result, "evidence.hashesWellFormed")).toBe("FAIL");
   });
 
-  it("derives INFERRED_NOT_VERIFIED for an inferred claim", () => {
+  it.each([
+    ["INFERRED_NOT_VERIFIED", "INFERRED"],
+    ["VERIFIED", "VERIFIED"]
+  ])("derives the %s displayStatus for a %s claim", (displayStatus, state) => {
     const capsule = mutatedCapsule();
-    const objectClaims = objectOf(capsule)["claims"] as Record<string, unknown>[];
-    const evidenceClaims = evidenceOf(capsule)["claims"] as Record<string, unknown>[];
-    const firstObjectClaim = objectClaims[0];
-    const firstEvidenceClaim = evidenceClaims[0];
-    if (firstObjectClaim !== undefined) firstObjectClaim["state"] = "INFERRED";
-    if (firstEvidenceClaim !== undefined) {
-      firstEvidenceClaim["state"] = "INFERRED";
-      firstEvidenceClaim["displayStatus"] = "INFERRED_NOT_VERIFIED";
+    const [objectClaim, evidenceClaim] = firstClaims(capsule);
+    if (objectClaim !== undefined) objectClaim["state"] = state;
+    if (evidenceClaim !== undefined) {
+      evidenceClaim["state"] = state;
+      evidenceClaim["displayStatus"] = displayStatus;
     }
     const result = verifyNoemaV3Capsule(capsule);
     expect(checkById(result, "evidence.view")).toBe("PASS");
     expect(result.overall).toBe("FAIL");
   });
 
-  it("derives VERIFIED for a verified claim", () => {
-    const capsule = mutatedCapsule();
-    const objectClaims = objectOf(capsule)["claims"] as Record<string, unknown>[];
-    const evidenceClaims = evidenceOf(capsule)["claims"] as Record<string, unknown>[];
-    const firstObjectClaim = objectClaims[0];
-    const firstEvidenceClaim = evidenceClaims[0];
-    if (firstObjectClaim !== undefined) firstObjectClaim["state"] = "VERIFIED";
-    if (firstEvidenceClaim !== undefined) {
-      firstEvidenceClaim["state"] = "VERIFIED";
-      firstEvidenceClaim["displayStatus"] = "VERIFIED";
-    }
-    const result = verifyNoemaV3Capsule(capsule);
-    expect(checkById(result, "evidence.view")).toBe("PASS");
-    expect(result.overall).toBe("FAIL");
-  });
+  function firstEvidenceItems(
+    capsule: Record<string, unknown>
+  ): [Record<string, unknown> | undefined, Record<string, unknown> | undefined] {
+    const objectEvidence = objectOf(capsule)["evidence"] as Record<string, unknown>[];
+    const evidenceItems = evidenceOf(capsule)["items"] as Record<string, unknown>[];
+    return [objectEvidence[0], evidenceItems[0]];
+  }
 
   it("derives STALE_NOT_VERIFIED for a claim on stale evidence", () => {
     const capsule = mutatedCapsule();
-    const objectEvidence = objectOf(capsule)["evidence"] as Record<string, unknown>[];
-    const evidenceItems = evidenceOf(capsule)["items"] as Record<string, unknown>[];
+    const [firstObjectItem, firstEvidenceItem] = firstEvidenceItems(capsule);
     const evidenceClaims = evidenceOf(capsule)["claims"] as Record<string, unknown>[];
-    const firstObjectItem = objectEvidence[0];
-    const firstEvidenceItem = evidenceItems[0];
     if (firstObjectItem !== undefined) firstObjectItem["freshness"] = "STALE";
     if (firstEvidenceItem !== undefined) firstEvidenceItem["freshness"] = "STALE";
     const staleId = firstObjectItem?.["id"] as string | undefined;
@@ -392,12 +268,9 @@ describe("verifyNoemaV3Capsule", () => {
 
   it("derives UNKNOWN freshness and unknown network when the object omits them", () => {
     const capsule = mutatedCapsule();
-    const objectEvidence = objectOf(capsule)["evidence"] as Record<string, unknown>[];
-    const evidenceItems = evidenceOf(capsule)["items"] as Record<string, unknown>[];
+    const [firstObjectItem, firstEvidenceItem] = firstEvidenceItems(capsule);
     const objectRepresentations = objectOf(capsule)["representations"] as Record<string, unknown>[];
     const evidenceRepresentations = evidenceOf(capsule)["representations"] as Record<string, unknown>[];
-    const firstObjectItem = objectEvidence[0];
-    const firstEvidenceItem = evidenceItems[0];
     const firstObjectRepresentation = objectRepresentations[0];
     const firstEvidenceRepresentation = evidenceRepresentations[0];
     if (firstObjectItem !== undefined) delete firstObjectItem["freshness"];
