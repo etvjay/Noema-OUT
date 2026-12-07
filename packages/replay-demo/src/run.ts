@@ -19,7 +19,7 @@ function fileRecord(role: string, path: string, absolutePath: string, pinned: st
 /** The capsule files the demo reads from disk, each with its recorded pin. Nothing is written. */
 export function fileRecords(): FileRecord[] {
   return [
-    fileRecord("Phase 1 capsule", "phase1/phase1-capsule-final.json", PHASE1_CAPSULE_PATH, PINS.phase1CapsuleSha256),
+    fileRecord("Phase 1 capsule", "packages/object-model/phase1-capsule-final.json", PHASE1_CAPSULE_PATH, PINS.phase1CapsuleSha256),
     fileRecord("Phase 3 capsule", "packages/capsule-replay/capsule.json", PHASE3_CAPSULE_PATH, PINS.phase3CapsuleSha256)
   ];
 }

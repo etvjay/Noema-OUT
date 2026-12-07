@@ -2,15 +2,15 @@
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const PHASE4_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const REPO_ROOT = resolve(PHASE4_ROOT, "..");
+export const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+export const REPO_ROOT = resolve(PACKAGE_ROOT, "../..");
 
-/** Absolute path of a file under phase4/. */
-export function phase4Path(...parts: string[]): string {
-  return resolve(PHASE4_ROOT, ...parts);
+/** Absolute path of a file under this package. */
+export function packagePath(...parts: string[]): string {
+  return resolve(PACKAGE_ROOT, ...parts);
 }
 
-/** Absolute path of a file under the repository root (the folder that holds phase0 to phase4). */
+/** Absolute path of a file under the repository root (the folder that holds packages/, tapeout/, docs/, and verification/). */
 export function repoPath(...parts: string[]): string {
   return resolve(REPO_ROOT, ...parts);
 }

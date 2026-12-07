@@ -15,7 +15,7 @@ export const COMMITMENT_DOMAIN = "phase4:capsule-commitment:v1";
 export const VERIFY_COMMAND =
   "npm run receipt:verify -- --expect-object-root=<objectRoot> --expect-capsule-root=<capsuleRoot> --expect-commitment=<commitmentDigest>";
 export const RECORDED_PIN_STATEMENT =
-  "Recorded in-repo only (phase5/src/pins.ts), not yet published outside the repository (Phase 4 item 46). Internal checks cannot detect a consistent rewrite of the capsule, its roots, and this receipt together. A second party detects it only by comparing the commitment values with values pinned outside this repository.";
+  "Recorded in-repo only (packages/replay-demo/src/pins.ts), not yet published outside the repository (Phase 4 item 46). Internal checks cannot detect a consistent rewrite of the capsule, its roots, and this receipt together. A second party detects it only by comparing the commitment values with values pinned outside this repository.";
 
 export interface CapsuleCommitment {
   objectRoot: Hex;

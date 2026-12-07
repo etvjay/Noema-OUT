@@ -53,7 +53,7 @@ export const TX = {
 /** TAP-10 pinned-block rule: Q-th highest operator head minus offset (section 5.3), agreement by operators (5.2), lag cap (2.1). */
 export const PIN_RULE = { operatorQuorum: 2, offset: 2, maxLag: 300 } as const;
 
-/** Publication blockers, from phase2/BLOCKERS.md. */
+/** Publication blockers, from packages/onchain-publish/BLOCKERS.md. */
 export const BLOCKER = {
   bemBaseUnits: "11000000",
   bemDecimals: 8,
@@ -61,33 +61,33 @@ export const BLOCKER = {
   transistorsAmount: "2"
 } as const;
 
-/** Inputs read by Phase 4, relative to the repository root. */
+/** Inputs read by the gate manifest, relative to the repository root. */
 export const INPUT = {
-  rpcRecheck: "phase4/evidence/rpc-recheck-output.json",
-  proofLatest: "phase4/evidence/proof-latest-output.json",
-  sourcifyRecheck: "phase4/evidence/sourcify-recheck-output.json",
+  rpcRecheck: "packages/gate-manifest/evidence/rpc-recheck-output.json",
+  proofLatest: "packages/gate-manifest/evidence/proof-latest-output.json",
+  sourcifyRecheck: "packages/gate-manifest/evidence/sourcify-recheck-output.json",
   tap21: "okx-tapeout-docs/tap-TAP-21.md",
   waiverRecord: "tapeout/qa/tapeout-integrity.json",
-  phase0Doc: "phase0/PHASE0.md",
-  phase1Exit: "phase1/PHASE1-EXIT.md",
-  phase1Capsule: "phase1/phase1-capsule-final.json",
-  phase1CircuitNote: "phase1/xlayer-onchain-circuit-note.json",
-  phase2Blockers: "phase2/BLOCKERS.md",
-  phase2FeeConfirm: "phase2/fee-resolution/xlayer-fee-confirm-result.json",
-  phase2Sweep: "phase2/publish/mint-cost-sweep-result.json",
-  phase2BemProbe: "phase2/create-processor/probe-bem-result.json",
-  phase3Capsule: "phase3/phase3-capsule.json",
-  phase3Exit: "phase3/PHASE3-EXIT.md",
+  phase0Doc: "docs/foundation.md",
+  phase1Exit: "packages/object-model/PHASE1-EXIT.md",
+  phase1Capsule: "packages/object-model/phase1-capsule-final.json",
+  phase1CircuitNote: "packages/object-model/xlayer-onchain-circuit-note.json",
+  phase2Blockers: "packages/onchain-publish/BLOCKERS.md",
+  phase2FeeConfirm: "packages/onchain-publish/fee-resolution/xlayer-fee-confirm-result.json",
+  phase2Sweep: "packages/onchain-publish/publish/mint-cost-sweep-result.json",
+  phase2BemProbe: "packages/onchain-publish/create-processor/probe-bem-result.json",
+  phase3Capsule: "packages/capsule-replay/capsule.json",
+  phase3Exit: "packages/capsule-replay/PHASE3-EXIT.md",
   hashingSpec: "noema-private/HASHING_SPEC.md",
   vendoredCanonicalization: "tapeout/vendor/noema/packages/canonicalization/src/index.ts",
   handoff: "noema-private/docs/reference/noema_developer_handoff_v1.md"
 } as const;
 
-/** Outputs written by Phase 4 CLIs, relative to the repository root. */
+/** Outputs written by the gate-manifest CLIs, relative to the repository root. */
 export const OUTPUT = {
-  gate: "phase4/receipts/factory-provenance-gate.json",
-  proofAvailability: "phase4/receipts/proof-availability.json",
-  capsuleReceipt: "phase4/receipts/phase3-capsule-receipt.json",
-  hashingAnalysis: "phase4/analysis/hashing-diff.json",
-  manifest: "phase4/DEPLOYMENT-MANIFEST.json"
+  gate: "packages/gate-manifest/receipts/factory-provenance-gate.json",
+  proofAvailability: "packages/gate-manifest/receipts/proof-availability.json",
+  capsuleReceipt: "packages/gate-manifest/receipts/phase3-capsule-receipt.json",
+  hashingAnalysis: "packages/gate-manifest/analysis/hashing-diff.json",
+  manifest: "packages/gate-manifest/DEPLOYMENT-MANIFEST.json"
 } as const;

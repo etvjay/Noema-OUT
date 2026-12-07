@@ -332,9 +332,9 @@ export function tamperCase(): ReplayCase {
   return {
     id: "C",
     title: "Adversarial case C: tampered capsule",
-    input: "The Phase 3 capsule phase3/phase3-capsule.json, edited in memory. The file on disk is not changed.",
+    input: "The capsule packages/capsule-replay/capsule.json, edited in memory. The file on disk is not changed.",
     steps: [
-      "Loaded phase3/phase3-capsule.json and hashed its bytes. The hash is compared with the recorded value.",
+      "Loaded packages/capsule-replay/capsule.json and hashed its bytes. The hash is compared with the recorded value.",
       "Replay re-derives the roots, the evidence section, the CONSUMER mandate decision, and the local eval from the subject, then checks the capsule root.",
       `Naive edit. ${TAMPER_DESCRIPTIONS["nav-freshness"]}`,
       `A display built from the edited object still shows the NAV claim as ${displayAfter}. The display reads evidence age now (Phase 7), so a one-word flag edit changes nothing in it; the evidence is still 60 days old.`,
@@ -362,7 +362,7 @@ export function tamperCase(): ReplayCase {
       "With the Phase 1/3 pins, a consistent forgery also FAILs. Internal checks alone cannot catch it."
     ],
     doesNotProve: [
-      "That the pins are published or held by anyone else. They are recorded in phase5/src/pins.ts only.",
+      "That the pins are published or held by anyone else. They are recorded in packages/replay-demo/src/pins.ts only.",
       "That the chain reads in the capsule are current. Replay checks their labels, not the chain.",
       "That factory provenance is verified. It is WAIVED, not PASS.",
       "That a re-sealed forgery is caught without the pins. Internal checks PASS for it."

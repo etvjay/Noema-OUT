@@ -176,7 +176,7 @@ function rootLines(report: ObjectReport): string[] {
     field("objectRoot", roots.objectRoot),
     field("evidenceRoot", roots.evidenceRoot),
     field("two methods agree", roots.independentAgree ? "yes (vendored computeRoots and independent replay code)" : "NO"),
-    field("Phase 1 pins", roots.matchesPins ? "yes (phase5/src/pins.ts)" : "NO")
+    field("Phase 1 pins", roots.matchesPins ? "yes (packages/replay-demo/src/pins.ts)" : "NO")
   ];
 }
 
@@ -336,7 +336,7 @@ export function renderChecks(result: DemoResult): string[] {
   return [
     HEADING_CHECKS,
     "",
-    "Files on disk, compared with the pins in phase5/src/pins.ts:",
+    "Files on disk, compared with the pins in packages/replay-demo/src/pins.ts:",
     ...fileLines(result),
     "",
     ...result.globalChecks.map(checkLine),
