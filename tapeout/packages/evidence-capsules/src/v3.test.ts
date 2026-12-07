@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { NOEMA_V3_CAPSULE_DOMAIN, NOEMA_V3_HASHING_VERSION, verifyNoemaV3Capsule } from "./v3.js";
 
-const REAL_CAPSULE_ROOT = "0x9dea74a2d220e99b5a14315880ff894dbdc66e7b9d75bf987721b58453d11d7f";
-const REAL_OBJECT_ROOT = "0x2c6140dd7cce38c054f229a88b526b63b2926fb52a40e5c7b65a3548ad25c738";
-const REAL_EVIDENCE_ROOT = "0xfdab31e9470826a5a54abecfbb3ba10537ed8c77e723717d1c33009554b56ef3";
+const REAL_CAPSULE_ROOT = "0x7ad5870a0b3dfd164b75c8aa955e48682c3e36831c04f75a6ccd67aaa988b49f";
+const REAL_OBJECT_ROOT = "0xfb384aa65057ac170ff43b04d6933c4c1f3a6353e65145b19a37dec3224690a5";
+const REAL_EVIDENCE_ROOT = "0x13cdce5978efd5c88b2ac42398c691918558db980d54ab4ba2f7f1488fc1411a";
 
 function realCapsule(): unknown {
   const path = fileURLToPath(new URL("../../../apps/web/src/data/nvdax-capsule.json", import.meta.url));
@@ -41,7 +41,7 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.recomputedEvidenceRoot).toBe(REAL_EVIDENCE_ROOT);
     expect(result.issues).toEqual([]);
     expect(result.capsule?.subject.objectId).toBe("obj:nvdax-2026");
-    expect(result.capsule?.subject.objectVersion).toBe(3);
+    expect(result.capsule?.subject.objectVersion).toBe(4);
     expect(result.checks.length).toBe(23);
     expect(result.checks.every((check) => check.result === "PASS")).toBe(true);
   });
@@ -181,6 +181,19 @@ describe("verifyNoemaV3Capsule", () => {
       capsuleRoot: null,
       objectId: null,
       note: "No predecessor — first capsule for this object."
+    };
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    // The seal itself no longer matches — the predecessor is part of the sealed body.
+    expect(result.overall).toBe("FAIL");
+  });
+
+  it("accepts the v2 capsule root as a predecessor (earlier link in the chain)", () => {
+    const capsule = mutatedCapsule();
+    capsule["predecessor"] = {
+      capsuleRoot: "0x8bd61a4db9634c6a2a9ed35cd7733b5eab0be198f26233538b3bcfe788a73e95",
+      objectId: "obj:nvdax-2026",
+      note: "Supersedes the v2 capsule (first capsule for this object)."
     };
     const result = verifyNoemaV3Capsule(capsule);
     expect(checkById(result, "predecessor.chain")).toBe("PASS");
