@@ -88,7 +88,9 @@ const v3FixtureSchema = z
   .object({
     fixture: z.boolean(),
     text: z.string().min(1),
-    supersedes: z.string().min(1),
+    // Nullable since 2026-12-07 (Phase 8b): the first capsule for an object
+    // honestly records null — no fixture capsule exists to supersede.
+    supersedes: z.string().min(1).nullable(),
     replacesWhen: z.null()
   })
   .strict();
@@ -323,6 +325,20 @@ function sameJson(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+/**
+ * fixture.supersedes rule (amended 2026-12-07, Phase 8b): a real capsule names
+ * the superseded fixture capsule root — or, exactly when it is the first capsule
+ * for its object (predecessor honestly null), it honestly records null because
+ * no fixture capsule exists to supersede. A null supersedes with a non-null
+ * predecessor still fails.
+ */
+function supersedesIsHonest(capsule: NoemaV3Capsule): boolean {
+  if (capsule.fixture.supersedes !== null) {
+    return /^0x[0-9a-fA-F]{64}$/.test(capsule.fixture.supersedes);
+  }
+  return capsule.predecessor.capsuleRoot === null && capsule.predecessor.objectId === null;
+}
+
 function envelopeChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
   // No "sections present" check here: the zod parse above already enforces every section's presence,
   // so such a check could never fail. The checks below are the semantic gates the schema leaves open.
@@ -343,8 +359,9 @@ function envelopeChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
   });
   checks.push({
     id: "fixture.supersedes",
-    result: /^0x[0-9a-fA-F]{64}$/.test(capsule.fixture.supersedes) ? "PASS" : "FAIL",
-    detail: "real capsule must name the superseded fixture capsule root"
+    result: supersedesIsHonest(capsule) ? "PASS" : "FAIL",
+    detail:
+      "real capsule must name the superseded fixture capsule root, or honestly record null supersedes as the first capsule for its object"
   });
   checks.push({
     id: "provenance.waived",

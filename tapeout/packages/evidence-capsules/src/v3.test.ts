@@ -196,6 +196,29 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.overall).toBe("FAIL");
   });
 
+  it("accepts null supersedes exactly when the predecessor is null (first capsule for a new object)", () => {
+    const capsule = mutatedCapsule();
+    capsule["predecessor"] = {
+      capsuleRoot: null,
+      objectId: null,
+      note: "No predecessor — first capsule for this object."
+    };
+    (capsule["fixture"] as Record<string, unknown>)["supersedes"] = null;
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "fixture.supersedes")).toBe("PASS");
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    // The seal itself no longer matches — the predecessor and fixture are part of the sealed body.
+    expect(result.overall).toBe("FAIL");
+  });
+
+  it("rejects null supersedes when the predecessor is not null", () => {
+    const capsule = mutatedCapsule();
+    (capsule["fixture"] as Record<string, unknown>)["supersedes"] = null;
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "fixture.supersedes")).toBe("FAIL");
+    expect(result.overall).toBe("FAIL");
+  });
+
   it("accepts the v2 capsule root as a predecessor (earlier link in the chain)", () => {
     const capsule = mutatedCapsule();
     capsule["predecessor"] = {
