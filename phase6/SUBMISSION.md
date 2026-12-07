@@ -44,6 +44,23 @@ A mandate (ALLOW, BLOCK, or CONDITIONAL) is one reader of the object. This build
 
 **What this section does not prove:** that the bond exists or is custodied; legal rights or obligations; issuer truth; that any identifier is real (the sample records none).
 
+## 1A. Phase 8: the real object — NVDAX (`obj:nvdax-2026`, v6)
+
+Phases 0–7 proved the machinery on a synthetic bond. Phase 8 (7 December 2026) applied the same machinery to a real asset: NVDAX, the Backed NVIDIA xStock, ISIN `CH1436219195`, issuer Backed Assets (JE) Limited. This is the object the demo video shows.
+
+| Part | Real content (v6, sealed 2026-12-07 ~08:46 UTC) |
+| --- | --- |
+| Identity | TOKENIZED_EQUITY / TRACKER_CERTIFICATE. 7 identifiers, including ISIN `CH1436219195` (SOURCED from the issuer API) and contract `0xc845b2894dbddd03858fd2d643b4ef725fe0849d`. One superseded ISIN (`CH1300682775`) is kept as a CONFLICTING identifier, not deleted. |
+| Representation | 12 chains, all 12 verified live by direct onchain reads: X Layer, Ethereum, Arbitrum, Optimism, BNB, Ink, HyperEVM, Monad, Mantle, Solana, Tron, TON. Verified total 1,849,409.65 NVDAX (sums reads at different blocks, not a single as-of). Each chain's contract name ("NVIDIA xStock"), symbol ("NVDAx"), decimals and code were read, not copied from an aggregator. |
+| Rights and obligations | 3 rights, 1 obligation, 1 restriction, all from first-party issuer terms with verbatim quotes and hashed documents: redemption (Investor Put Option, cash by T+5, Base Prospectus §3.15.3), 1:1 backing (segregated per-product sub-accounts; custodians Alpaca Securities LLC, InCore Bank, Maerki Baumann & Co. AG; independent Security Agent able to take control and liquidate on issuer default), dividend reinvestment (no cash dividend, no voting rights, no title), eligibility (110+ countries; US, Canada, UK, Australia excluded), issuer call (whole product). Issuance is demonstrated, not just described: the first onchain mint is evidenced on Ethereum, tx `0x50ce227da99be5572b6367b9ba1edca2f286217707caa39fc2d3c06e9be717b8`, block 23217122, 10,000 NVDAX. Final Terms (ESMA, 8 May 2026, 162 pp.) add the USD 5,000 minimum, USD 500,000,000 total volume, fee caps (Investor Fees up to 0.5%, min USD 100; Management Fee up to 0.25% p.a.), and securities lending Allowed. |
+| Evidence and time | 38 claims, 27 evidence rows, every claim tied to at least one evidence row. Staleness is computed at view time (FRESH ≤24h, STALE ≤7 days, EXPIRED after). A live re-read at seal time re-read X Layer and Ethereum and matched the recorded raw supplies exactly. |
+| Status | PARTIALLY_RESOLVED. Verifier FAIL 47 of 49 PASS; the 2 FAILs are exactly the two recorded CONFLICTING claims, failing closed as designed. |
+| Roots (v6) | objectRoot `0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6`, evidenceRoot `0x47163fe06af1640a76ed0e7bfb2a4eb0fc2c866a9961c6b56d6d718e2533b13d`, capsuleRoot `0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212` (Evidence Capsule v3, predecessor v5 `0x4898ebca…`). |
+
+**What the PoR figure is, honestly.** The proof-of-reserves figure is issuer-reported, not chain-verified: attestor The Network Firm, published via Chainlink PoR. The API response carries no signature, so the attestation signature is UNVERIFIED and the object records it that way (open exception `exc:attestation-unverified`; no `Attestation` object is fabricated). The PoR figure itself conflicts with the chain reads: PoR reports 901,554 shares held and 901,384.57 in circulation, against a verified per-chain total of 1,849,409.65 NVDAX — a gap of ~948,000, recorded as open exception `exc:por-circulating-mismatch`. X Layer plus Solana alone (980,011.07) already exceed the PoR circulating figure. No explanation is asserted; a draft ask to the issuer and the attestor is written (`phase8/ISSUER-ASK.md`) and awaits sending.
+
+**What this section does not prove:** that the PoR figure is correct; that the attestor is authorized; that any chain's supply is current at the moment a reader checks it (each read is pinned to its block); that the object is complete (7 open exceptions remain, §11).
+
 ## 2. The problem
 
 Asset records often hide stale or conflicting evidence, or drop it when a newer record arrives. A reader can then act on an outdated view without knowing it. Noema keeps the evidence, its times, and the open issues visible.
@@ -122,6 +139,7 @@ New work in this build. Files for each phase are dated 1 to 2 December 2026 (Pha
 - **Phase 5.** The Economic Object demo: the object view, three adversarial cases, the replay command, the consumer reading, 58 tests (51 in Phase 5, plus 7 freshness tests in Phase 7), and a judge walkthrough.
 - **Phase 6.** A live read-only X Layer check with its own offline tests and live suite, the demo path that runs it, and this submission package.
 - **Phase 7.** Freshness source fixed to evidence age; equivalence cases D (A/B/C) and revoked case E; E0 markings; pins wording corrected; Phase 4 manifest fixed. 19 tests.
+- **Phase 8.** The same machinery applied to a real asset: NVDAX (`obj:nvdax-2026`, v6), 12 chains verified live by direct onchain reads, issuer documents (Base Prospectus, Final Terms via ESMA) hashed and cited, 3 rights + 1:1 backing obligation + eligibility restriction from first-party terms, first onchain mint evidenced (Ethereum tx `0x50ce227d…`, block 23217122), capsule v3 re-sealed (capsuleRoot `0x6fd8d855…`). 38 claims, 27 evidence, 7 open exceptions. See §1A. Phase 8 closes the Phase 6 gap "object is thin" — the thin sample object is no longer the only record.
 
 ## 10. Team and contact
 
@@ -130,6 +148,8 @@ New work in this build. Files for each phase are dated 1 to 2 December 2026 (Pha
 ## 11. Honest status
 
 - **Verified, offline:** roots reproduced by two implementations; replay 24 of 24 internal and 26 of 26 with pins; the naive edit and the eval-output edit both fail replay; a re-sealed forgery passes internal checks and fails against the pins.
+- **Verified, live (Phase 8, NVDAX v6):** 12 of 12 chains read live (X Layer, Ethereum, Arbitrum, Optimism, BNB, Ink, HyperEVM, Monad, Mantle, Solana, Tron, TON); first mint evidenced on Ethereum (tx `0x50ce227d…`, block 23217122); live re-read at seal time matched X Layer and Ethereum raw supplies exactly. Verifier FAIL 47 of 49 PASS, the 2 FAILs exactly the two CONFLICTING claims. Tests: phase 8 39 of 39; phase 9 41 of 41, replay 22 of 22 unpinned, 24 of 24 pinned; phase 10 31 of 31, usage replay PASS 23 of 23.
+- **Open exceptions (Phase 8, v6 — 7 open of 13 recorded):** ISIN conflict (`CH1436219195` SOURCED vs superseded `CH1300682775` kept CONFLICTING, not deleted); Solana `uiAmount` conflict (now explained as the Token-2022 ScaledUiAmount multiplier — the explanation is recorded in the gap check, the claim stays CONFLICTING in v6 until it is folded into a new seal); PoR circulating-supply mismatch (~948,000 gap vs the verified 12-chain total; attestation signature UNVERIFIED); custody/Account Control/Security agreements not publicly retrievable (issuer ask drafted, unsent); PoR definition of lent shares unstated; no live lookalike demonstrated (criterion 1b); single-operator reads remain for Tron, Ink, HyperEVM.
 - **Verified, live:** six of six read-only checks on X Layer, in the latest run (receipt `phase6/receipts/xlayer-readonly-latest.json`).
 - **Tests:** phase 7 19 of 19; phase 5 58 of 58 (51 in Phase 5, plus 7 freshness tests in Phase 7); phase 6 49 of 49 offline, plus 1 live; phase 3 43 of 43; phase 1 37 of 37; phase 2 12 of 12. Phase 4 58 of 58, fixed in Phase 7 (the manifest was rebuilt; `manifest:verify` 331 checks PASS, 0 FAIL).
 - **Simulated:** circuit 107, through a state-overridden `eth_call` at block 77374023. Not published.

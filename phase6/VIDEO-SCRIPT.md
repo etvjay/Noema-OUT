@@ -23,8 +23,8 @@ Noema is the Economic Object: a checkable record of an asset with four parts (id
 | --- | --- | --- | --- |
 | 0:00 to 0:15 | 1. Title | Title card: "Noema on TapeOut", subtitle "The Economic Object" | Scene 1 |
 | 0:15 to 0:35 | 2. Problem | Title card with the problem line | Scene 2 |
-| 0:35 to 1:10 | 3. The object | `npm run demo -- --object` in `phase5/`. Scroll through identity, representation, rights, evidence and time, and status. | Scene 3 |
-| 1:10 to 1:35 | 4. Checkable | `npm run replay -- --pinned`, then `npm run replay -- --tamper=forged --pinned` in `phase5/` | Scene 4 |
+| 0:35 to 1:10 | 3. The object | Workbench in a browser: `/objects/obj:nvdax-2026` 4D panel, then `/capsules/0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212` capsule page, verified on open. | Scene 3 |
+| 1:10 to 1:35 | 4. Checkable | `tsx cli/replay-capsule.ts` in `phase9/`, then the tamper case in `phase9/` | Scene 4 |
 | 1:35 to 2:00 | 5. Cases | `npm run demo` in `phase5/`. Stop at section 2: Case A 7 of 7, Case B 6 of 6, Case C 8 of 8. | Scene 5 |
 | 2:00 to 2:25 | 6. TapeOut on X Layer | `npm run demo` in `phase6/`. Scroll past section 1 to the live section: six checks, overall, demo path. | Scene 6 |
 | 2:25 to 2:45 | 7. Users and revenue | Slide: target users, revenue model, first channel, "not tested" | Scene 7 |
@@ -36,9 +36,11 @@ Noema is the Economic Object: a checkable record of an asset with four parts (id
 
 **Scene 2 (0:15 to 0:35).** Asset records often hide stale or conflicting evidence, or drop it when a newer record arrives. A reader can then act on an outdated view without knowing it. Noema keeps the evidence, its times, and the open issues in view.
 
-**Scene 3 (0:35 to 1:10).** This is the sample object for one bond. The data is synthetic. Its identity: a bond, held as secondary custodied collateral. Its representation: three claims. Custody is verified. The NAV is observed, but stale. The risk rating is an inference, not verified. Rights and obligations: none recorded. The record shows that as a gap. Evidence and time: the NAV is 60 days old, outside our 7-day window. The recorded status and the derived status both appear. They disagree, and the object shows both.
+**Scene 3 (0:35 to 1:10).** This is a real asset: NVDAX, the Backed NVIDIA xStock, verified live across 12 chains. Its identity: a tokenized equity, a tracker certificate, ISIN CH1436219195. One superseded ISIN stays on the record as conflicting, not deleted. Its representation: twelve chains, each read live — X Layer, Ethereum, and ten more — 1,849,409 NVDAX in total, each read pinned to its block. Rights and obligations: redemption by T+5, one-to-one backing under three custodians, dividends reinvested, no voting rights. Evidence and time: 38 claims, 27 evidence rows, and seven open exceptions. The proof-of-reserves figure conflicts with the chain reads by about 948,000, and the object shows that instead of hiding it. The capsule page verifies on open: 22 of 22 checks, roots matching the seal.
 
-**Scene 4 (1:10 to 1:35).** Anyone can check the roots. Replay passes 26 of 26 checks against the recorded pins. A forgery, re-sealed with new roots, passes all 24 internal checks. With the pins, it passes 24 of 26 and fails the two pin checks, for the object root and the capsule root. The pins still sit in this repository, so they are not yet external.
+**Scene 3 — SUPERSEDED (do not record).** The narration below showed the synthetic sample bond (`obj:phase1-custody-bond-2026`). It is kept here only so the change is visible. ~~This is the sample object for one bond. The data is synthetic. Its identity: a bond, held as secondary custodied collateral. Its representation: three claims. Custody is verified. The NAV is observed, but stale. The risk rating is an inference, not verified. Rights and obligations: none recorded. The record shows that as a gap. Evidence and time: the NAV is 60 days old, outside our 7-day window. The recorded status and the derived status both appear. They disagree, and the object shows both.~~
+
+**Scene 4 (1:10 to 1:35).** Anyone can check the roots. Replay passes 22 of 22 checks unpinned and 24 of 24 against the recorded pins for the v6 capsule. A forgery, re-sealed with new roots, passes all internal checks and fails against the pins. The pins still sit in this repository, so they are not yet external.
 
 **Scene 5 (1:35 to 2:00).** Three adversarial cases run on copies of the object. Case A: stale evidence stays visible, and a recorded version cannot be rewritten. Case B: conflicting evidence shows both sides, and the object picks no winner. Case C: a tampered capsule fails replay. Each case also says what it does not prove.
 
