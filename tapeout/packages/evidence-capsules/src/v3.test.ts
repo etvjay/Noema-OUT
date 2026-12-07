@@ -2,7 +2,13 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { NOEMA_V3_CAPSULE_DOMAIN, NOEMA_V3_HASHING_VERSION, verifyNoemaV3Capsule } from "./v3.js";
+import {
+  NOEMA_V3_CAPSULE_DOMAIN,
+  NOEMA_V3_HASHING_VERSION,
+  SUPERSEDED_V2_CAPSULE_ROOT,
+  SUPERSEDED_V3_CAPSULE_ROOT,
+  verifyNoemaV3Capsule
+} from "./v3.js";
 
 const REAL_CAPSULE_ROOT = "0x7ad5870a0b3dfd164b75c8aa955e48682c3e36831c04f75a6ccd67aaa988b49f";
 const REAL_OBJECT_ROOT = "0xfb384aa65057ac170ff43b04d6933c4c1f3a6353e65145b19a37dec3224690a5";
@@ -191,9 +197,22 @@ describe("verifyNoemaV3Capsule", () => {
   it("accepts the v2 capsule root as a predecessor (earlier link in the chain)", () => {
     const capsule = mutatedCapsule();
     capsule["predecessor"] = {
-      capsuleRoot: "0x8bd61a4db9634c6a2a9ed35cd7733b5eab0be198f26233538b3bcfe788a73e95",
+      capsuleRoot: SUPERSEDED_V2_CAPSULE_ROOT,
       objectId: "obj:nvdax-2026",
       note: "Supersedes the v2 capsule (first capsule for this object)."
+    };
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    // The seal itself no longer matches — the predecessor is part of the sealed body.
+    expect(result.overall).toBe("FAIL");
+  });
+
+  it("accepts the v3 capsule root as a predecessor (the real capsule's link)", () => {
+    const capsule = mutatedCapsule();
+    capsule["predecessor"] = {
+      capsuleRoot: SUPERSEDED_V3_CAPSULE_ROOT,
+      objectId: "obj:nvdax-2026",
+      note: "Supersedes the v3 capsule."
     };
     const result = verifyNoemaV3Capsule(capsule);
     expect(checkById(result, "predecessor.chain")).toBe("PASS");
