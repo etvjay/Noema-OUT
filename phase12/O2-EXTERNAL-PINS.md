@@ -8,6 +8,13 @@ and a consistent rewrite of capsule + roots + receipt passes internal checks.
 
 ## Exact text to publish — obj:nvdax-2026 v6 (CURRENT)
 
+Re-verified 2026-12-07 ~16:30 WAT against the sealed `phase9/phase9-capsule.json`: objectRoot,
+evidenceRoot, capsuleRoot, as-of and file sha256 below all match the sealed v6 capsule. No v5 root
+remains in the text to publish — the only v5 mentions in this file are the predecessor-chain
+history line below and the superseded-section note, both correct as history. Publication still
+waits on the public repo (see the blocked attempt below); do not publish without main-agent
+approval.
+
 Publish THIS text when the repo exists. It supersedes every earlier pin text in this
 file (the Phase 3 synthetic-bond text and the v2 text below are wrong for the current
 object — do NOT publish them). Roots verified from the sealed files on 2026-12-07
