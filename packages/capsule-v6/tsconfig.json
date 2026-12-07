@@ -1,0 +1,29 @@
+// Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "useUnknownInCatchVariables": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@noema/economic-kernel": ["../../tapeout/vendor/noema/packages/economic-kernel/src/index.ts"],
+      "@noema/canonicalization": ["../../tapeout/vendor/noema/packages/canonicalization/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "replay/**/*.ts", "cli/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

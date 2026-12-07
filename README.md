@@ -13,9 +13,11 @@ packages/
   object-model/      object, mandate, capsule record, circuit evaluation
   onchain-publish/   processor, verdict circuits, fee resolution
   capsule-replay/    Evidence Capsule v3, replay engine, canonicalisation
+  capsule-v6/        replay for the sealed NVDAX v6 capsule (the O2 pins)
   gate-manifest/     factory-gate manifest, capsule receipts
   replay-demo/       pins, replay CLI, economic-object demo
 tapeout/             TapeOut adapter, evidence-capsules, vendored Noema
+objects/             sealed NVDAX v6 object (the O2 pinned object)
 docs/                submission, decisions, video plan, audit, frozen items, O2 pins
 verification/
   demo/              the submission demo (runs replay-demo as its own process)
@@ -47,7 +49,7 @@ Predecessor chain (for reference, not pins): v6 capsuleRoot `0x6fd8d855…` supe
 Verify after cloning, from the repo root, against the sealed capsule in `verification/`:
 
 ```text
-npx tsx packages/capsule-replay/cli/replay-capsule.ts verification/phase9-capsule.json 0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6 0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212
+npx tsx packages/capsule-v6/cli/replay-capsule.ts verification/phase9-capsule.json 0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6 0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212
 ```
 
 Expected: exit 0, `overall=PASS checks=24`. Change one hex digit of the object-root pin and re-run: expected exit 1, `FAIL pins.objectRoot`.

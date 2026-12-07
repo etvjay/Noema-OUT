@@ -1,0 +1,2788 @@
+{
+  "id": "obj:nvdax-2026",
+  "version": 6,
+  "classification": {
+    "primary": "TOKENIZED_EQUITY",
+    "secondary": [
+      "TOKENIZED_STOCK",
+      "TRACKER_CERTIFICATE"
+    ],
+    "confidence": 0.85,
+    "claimRef": "claim:identity"
+  },
+  "identifiers": [
+    {
+      "scheme": "ISIN",
+      "value": "CH1436219195",
+      "source": "ev:issuer-api",
+      "status": "SOURCED"
+    },
+    {
+      "scheme": "ISIN",
+      "value": "CH1300682775",
+      "source": "ev:isin-conflict",
+      "status": "CONFLICTING"
+    },
+    {
+      "scheme": "ISIN",
+      "value": "US67066G1040",
+      "namespace": "underlying",
+      "source": "ev:issuer-api",
+      "status": "SOURCED"
+    },
+    {
+      "scheme": "CONTRACT",
+      "value": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "namespace": "eip155",
+      "source": "ev:issuer-api",
+      "status": "SOURCED"
+    },
+    {
+      "scheme": "CAIP19",
+      "value": "eip155:1/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "source": "ev:ethereum-reads",
+      "status": "SOURCED"
+    },
+    {
+      "scheme": "CAIP19",
+      "value": "eip155:196/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "source": "ev:xlayer-reads",
+      "status": "SOURCED"
+    },
+    {
+      "scheme": "ISSUER",
+      "value": "Backed Assets (JE) Limited",
+      "source": "ev:issuer-api",
+      "status": "SOURCED"
+    }
+  ],
+  "representations": [
+    {
+      "id": "rep:nvdax:xlayer",
+      "environment": "EVM",
+      "network": "X Layer",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:196/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:xlayer-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-xlayers-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:xlayer-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:ethereum",
+      "environment": "EVM",
+      "network": "Ethereum",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:1/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:ethereum-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-ethereum-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:ethereum-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:arbitrum",
+      "environment": "EVM",
+      "network": "Arbitrum",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:42161/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:arbitrum-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-arbitrum-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:arbitrum-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:bnb",
+      "environment": "EVM",
+      "network": "BNB Chain",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:56/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:bnb-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-bnb-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:bnb-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:optimism",
+      "environment": "EVM",
+      "network": "Optimism",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:10/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:optimism-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-optimism-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:optimism-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:ink",
+      "environment": "EVM",
+      "network": "Ink",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:57073/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:ink-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-ink-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:ink-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:solana",
+      "environment": "SOLANA",
+      "network": "Solana",
+      "contract": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "tokenStandard": "SPL Token-2022",
+      "identifiers": [
+        {
+          "scheme": "CONTRACT",
+          "value": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "namespace": "solana",
+          "source": "ev:solana-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-solana-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:solana-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:ton",
+      "environment": "OTHER",
+      "network": "TON",
+      "contract": "EQCva-Of7acQdU_piADdlcbzsFtA-xJwZoctz8ZOXBdBoaB8",
+      "tokenStandard": "Jetton",
+      "identifiers": [
+        {
+          "scheme": "CONTRACT",
+          "value": "EQCva-Of7acQdU_piADdlcbzsFtA-xJwZoctz8ZOXBdBoaB8",
+          "namespace": "ton",
+          "source": "ev:ton-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-ton-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:ton-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:mantle",
+      "environment": "EVM",
+      "network": "Mantle",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:5000/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:mantle-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-mantle-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:mantle-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:hyperevm",
+      "environment": "EVM",
+      "network": "HyperEVM",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:999/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:hyperevm-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-hyperevm-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:hyperevm-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:monad",
+      "environment": "EVM",
+      "network": "Monad",
+      "contract": "0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+      "tokenStandard": "ERC-20",
+      "identifiers": [
+        {
+          "scheme": "CAIP19",
+          "value": "eip155:143/erc20:0xc845b2894dbddd03858fd2d643b4ef725fe0849d",
+          "source": "ev:monad-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-monad-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:monad-reads"
+      ]
+    },
+    {
+      "id": "rep:nvdax:tron",
+      "environment": "OTHER",
+      "network": "Tron",
+      "contract": "TNMR6r9Z4cL7eWNrNQ4e4sm2XPhhifexZU",
+      "tokenStandard": "TRC-20",
+      "identifiers": [
+        {
+          "scheme": "CONTRACT",
+          "value": "TNMR6r9Z4cL7eWNrNQ4e4sm2XPhhifexZU",
+          "namespace": "tron",
+          "source": "ev:tron-reads",
+          "status": "SOURCED"
+        }
+      ],
+      "relationshipToObject": "rel:rep-tron-represents",
+      "status": "ACTIVE",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:tron-reads"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel:rep-xlayers-represents",
+      "subject": "rep:nvdax:xlayer",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:xlayer-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-ethereum-represents",
+      "subject": "rep:nvdax:ethereum",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:ethereum-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-arbitrum-represents",
+      "subject": "rep:nvdax:arbitrum",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:arbitrum-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-bnb-represents",
+      "subject": "rep:nvdax:bnb",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:bnb-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-optimism-represents",
+      "subject": "rep:nvdax:optimism",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:optimism-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-ink-represents",
+      "subject": "rep:nvdax:ink",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:ink-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-solana-represents",
+      "subject": "rep:nvdax:solana",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:solana-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-ton-represents",
+      "subject": "rep:nvdax:ton",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:ton-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-mantle-represents",
+      "subject": "rep:nvdax:mantle",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:mantle-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-hyperevm-represents",
+      "subject": "rep:nvdax:hyperevm",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-monad-represents",
+      "subject": "rep:nvdax:monad",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:monad-reads"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:rep-tron-represents",
+      "subject": "rep:nvdax:tron",
+      "predicate": "REPRESENTS",
+      "object": "obj:nvdax-2026",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:xlayer-ethereum-equivalent",
+      "subject": "rep:nvdax:xlayer",
+      "predicate": "ECONOMICALLY_EQUIVALENT_TO",
+      "object": "rep:nvdax:ethereum",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:xlayer-reads",
+        "ev:ethereum-reads"
+      ],
+      "attestations": [],
+      "confidence": 1,
+      "observedAt": 1796617304399
+    },
+    {
+      "id": "rel:xlayer-solana-equivalent",
+      "subject": "rep:nvdax:xlayer",
+      "predicate": "ECONOMICALLY_EQUIVALENT_TO",
+      "object": "rep:nvdax:solana",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:xlayer-reads",
+        "ev:solana-reads"
+      ],
+      "attestations": [],
+      "confidence": 1,
+      "observedAt": 1796617453764
+    },
+    {
+      "id": "rel:issuer-issued-by",
+      "subject": "obj:nvdax-2026",
+      "predicate": "ISSUED_BY",
+      "object": "party:backed-assets-je",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:isin-supersedes",
+      "subject": "ISIN:CH1436219195",
+      "predicate": "SUPERSEDES",
+      "object": "ISIN:CH1300682775",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api",
+        "ev:isin-conflict"
+      ],
+      "attestations": []
+    },
+    {
+      "id": "rel:underlying-derivative-of",
+      "subject": "obj:nvdax-2026",
+      "predicate": "DERIVATIVE_OF",
+      "object": "ISIN:US67066G1040",
+      "state": "SOURCED",
+      "evidence": [
+        "ev:issuer-api"
+      ],
+      "attestations": []
+    }
+  ],
+  "parties": [
+    {
+      "id": "party:backed-assets-je",
+      "role": "issuer",
+      "name": "Backed Assets (JE) Limited",
+      "identifiers": [
+        {
+          "scheme": "ISSUER",
+          "value": "Backed Assets (JE) Limited",
+          "source": "ev:issuer-api",
+          "status": "SOURCED"
+        }
+      ],
+      "claimRefs": [
+        "claim:issuer",
+        "claim:identity",
+        "claim:obligation-backing"
+      ]
+    }
+  ],
+  "rights": [
+    {
+      "id": "right:redemption-investor-put",
+      "type": "REDEMPTION",
+      "terms": {
+        "description": "Any investor may exercise the Investor Put Option by submitting a Redemption Order to the Tokenizer and require the issuer to redeem NVDAx. Settlement is in cash, by T+5. KYC/AML is required first; the issuer may reject a redemption at its sole discretion.",
+        "settlement": "cash, T+5",
+        "kycAmlRequired": true,
+        "issuerMayRejectAtSoleDiscretion": true,
+        "inKindDelivery": "not asserted — the prospectus settles in cash and says nothing about delivering the real share",
+        "source": "Base Prospectus §3.15.3 (pp. 78-79) + definitions (Investor Put Option, Redemption Order, Investor Redemption Dates)",
+        "quote": "Until the fifth Business Day following the receipt of the Investor's Products (i.e. T+5) … the Issuer (i) instructs the Tokenizer to de-activate the received Products … (ii) Liquidates the Collateral in the Collateral Account in the same amount as the redeemed Products; (iii) Calculates the Redemption Amount … (iv) Instructs the Paying Account Provider to pay out the Redemption Amount to the Investor."
+      },
+      "claimRefs": [
+        "claim:right-redemption"
+      ]
+    },
+    {
+      "id": "right:dividend-reinvestment",
+      "type": "DIVIDEND_REINVESTMENT",
+      "terms": {
+        "description": "Dividends on the underlying NVDA shares are reinvested into additional shares of the same stock, net of withholding tax, via an onchain multiplier (rebasing). No cash dividend is paid. Stock splits pass through the same multiplier. No action is required from holders. The holder gets economic exposure, not title to the share and no shareholder voting rights.",
+        "cashDividend": false,
+        "votingRights": false,
+        "titleToShare": false,
+        "source": "xStocks Docs — Dividends and Stock Splits + Frequently Asked Questions; Product Legal Overview (no voting rights)",
+        "quote": "When a company pays a dividend, the custodian receives the cash on behalf of all shares held in custody. Rather than distributing cash, the dividend is reinvested into additional shares of the same stock. This reinvestment is reflected through a multiplier increase. Holder balances rise proportionally. Dividends are reinvested net of applicable withholding taxes."
+      },
+      "claimRefs": [
+        "claim:right-dividend"
+      ]
+    },
+    {
+      "id": "right:issuer-call",
+      "type": "ISSUER_CALL",
+      "holder": "party:backed-assets-je",
+      "terms": {
+        "description": "The issuer may terminate a product (in whole, not in part) by exercising the Issuer Call Option; redemption then follows the same T+5 settlement. The 30-business-day notice period reported by secondary sources is NOT asserted — it is not in the fetched first-party text.",
+        "scope": "whole product, not in part",
+        "source": "Base Prospectus §3.15.3(a)(i)",
+        "quote": "Issuer terminates a Product (in whole but not in part) by means of exercising the Issuer Call Option in accordance with the Terms and Conditions."
+      },
+      "claimRefs": [
+        "claim:right-issuer-call"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "obligation:backing-1to1",
+      "type": "BACKING",
+      "obligor": "party:backed-assets-je",
+      "terms": {
+        "description": "Each NVDAx is fully collateralized 1:1 by NVDA shares held with regulated custodians in segregated, per-product sub-accounts, no commingling between products. Custodians (NVDAx Final Terms §1.1, Custodian(s)): Maerki Baumann & Co. AG (Zurich, LEI 529900FMZSRFHZA8OU51), InCore Bank AG (Schlieren, LEI 529900V0KW3BY148IT37), Alpaca Securities LLC (New York).",
+        "ratio": "1:1",
+        "custodians": [
+          "Maerki Baumann & Co. AG (Zurich, LEI 529900FMZSRFHZA8OU51)",
+          "InCore Bank AG (Schlieren, LEI 529900V0KW3BY148IT37)",
+          "Alpaca Securities LLC (FINRA-regulated, SIPC member)"
+        ],
+        "segregation": "dedicated per-product sub-accounts, no commingling",
+        "securityAgent": "Collateral accounts governed by a three-party Account Control Agreement (issuer, custodian/broker, independent Security Agent); the Security Agent may assume control and liquidate on issuer default",
+        "source": "NVDAx Final Terms §1.1 (Custodian(s)) + xStocks Docs — Product Legal Overview; Base Prospectus §3.16; Kraken Support xStocks FAQ (distributor, corroborating)",
+        "quote": "Each xStock is a tracker certificate, fully collateralized 1:1 by the underlying equity held with regulated custodians in segregated accounts with no commingling."
+      },
+      "claimRefs": [
+        "claim:obligation-backing"
+      ]
+    }
+  ],
+  "restrictions": [
+    {
+      "id": "restriction:eligibility",
+      "type": "ELIGIBILITY",
+      "scope": "Available to eligible non-U.S. clients in 110+ countries; not accessible in the US (or to US persons), Canada, UK, or Australia. Primary-market access additionally requires KYC/AML onboarding and wallet whitelisting.",
+      "claimRefs": [
+        "claim:restriction-eligibility"
+      ],
+      "evidenceRefs": [
+        "ev:kraken-faq",
+        "ev:product-legal-overview"
+      ]
+    }
+  ],
+  "economics": {
+    "asOf": 1796633160000,
+    "values": {
+      "supply.xlayer": 451085.75129627,
+      "supply.ethereum": 110303.61008863506,
+      "supply.arbitrum": 108166.08108866589,
+      "supply.bnb": 65913.09200123657,
+      "supply.optimism": 78669.13743833295,
+      "supply.ink": 104929.0103857873,
+      "supply.solana.raw": 528925.31938969,
+      "supply.solana.uiAmount": 530416.93879743,
+      "supply.ton": 108000,
+      "supply.hyperevm": 104929.0103857873,
+      "supply.tron": 10027.891420270786,
+      "supply.monad": 81582.09015578715,
+      "supply.mantle": 96878.65328315551,
+      "supply.verifiedTotal": 1849409.6469336185,
+      "supply.verifiedChains": 12,
+      "supply.totalChains": 12
+    },
+    "claimRefs": [
+      "claim:xlayer-supply",
+      "claim:ethereum-supply",
+      "claim:arbitrum-supply",
+      "claim:bnb-supply",
+      "claim:optimism-supply",
+      "claim:ink-supply",
+      "claim:solana-supply",
+      "claim:ton-supply",
+      "claim:hyperevm-supply",
+      "claim:tron-supply",
+      "claim:monad-supply",
+      "claim:mantle-supply",
+      "claim:live-reread-v6",
+      "claim:xlayer-supply-second-operator"
+    ]
+  },
+  "claims": [
+    {
+      "id": "claim:identity",
+      "subject": "obj:nvdax-2026",
+      "property": "identity.classification",
+      "value": {
+        "primary": "TOKENIZED_EQUITY",
+        "secondary": [
+          "TOKENIZED_STOCK",
+          "TRACKER_CERTIFICATE"
+        ],
+        "name": "NVIDIA xStock",
+        "symbol": "NVDAx"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:issuer-api"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-api"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616447690
+    },
+    {
+      "id": "claim:issuer",
+      "subject": "obj:nvdax-2026",
+      "property": "issuer.name",
+      "value": "Backed Assets (JE) Limited",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:issuer-api"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-api"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616447690
+    },
+    {
+      "id": "claim:isin-current",
+      "subject": "obj:nvdax-2026",
+      "property": "identity.isin",
+      "value": "CH1436219195",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:issuer-api"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-api"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616447690
+    },
+    {
+      "id": "claim:isin-conflict",
+      "subject": "obj:nvdax-2026",
+      "property": "identity.isin.superseded",
+      "value": "CH1300682775",
+      "state": "CONFLICTING",
+      "sourceRefs": [
+        "ev:issuer-api",
+        "ev:isin-conflict"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-api",
+        "ev:isin-conflict"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616447690
+    },
+    {
+      "id": "claim:deployments",
+      "subject": "obj:nvdax-2026",
+      "property": "representations.count",
+      "value": 12,
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:issuer-api"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-api"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616447690
+    },
+    {
+      "id": "claim:issuer-operations",
+      "subject": "obj:nvdax-2026",
+      "property": "issuer.allowedOperations",
+      "value": [
+        "Issuance",
+        "Redemption",
+        "Bridge"
+      ],
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:issuer-api"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-api"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616447690,
+      "observedAt": 1796616447690
+    },
+    {
+      "id": "claim:xlayer-supply",
+      "subject": "rep:nvdax:xlayer",
+      "property": "representation.totalSupply",
+      "value": 451085.75129627,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:xlayer-reads"
+      ],
+      "evidenceRefs": [
+        "ev:xlayer-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616455468,
+      "observedAt": 1796616451000
+    },
+    {
+      "id": "claim:xlayer-code",
+      "subject": "rep:nvdax:xlayer",
+      "property": "representation.codePresent",
+      "value": {
+        "bytes": 2138,
+        "prefix": "0x608060405260043610"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:xlayer-reads"
+      ],
+      "evidenceRefs": [
+        "ev:xlayer-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616455468,
+      "observedAt": 1796616451000
+    },
+    {
+      "id": "claim:ethereum-supply",
+      "subject": "rep:nvdax:ethereum",
+      "property": "representation.totalSupply",
+      "value": 110303.61008863506,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:ethereum-reads"
+      ],
+      "evidenceRefs": [
+        "ev:ethereum-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617304399,
+      "observedAt": 1796617295000
+    },
+    {
+      "id": "claim:ethereum-code",
+      "subject": "rep:nvdax:ethereum",
+      "property": "representation.codePresent",
+      "value": {
+        "bytes": 2138
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:ethereum-reads"
+      ],
+      "evidenceRefs": [
+        "ev:ethereum-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617304399,
+      "observedAt": 1796617295000
+    },
+    {
+      "id": "claim:arbitrum-supply",
+      "subject": "rep:nvdax:arbitrum",
+      "property": "representation.totalSupply",
+      "value": 108166.08108866589,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:arbitrum-reads"
+      ],
+      "evidenceRefs": [
+        "ev:arbitrum-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617449309,
+      "observedAt": 1796617450000
+    },
+    {
+      "id": "claim:bnb-supply",
+      "subject": "rep:nvdax:bnb",
+      "property": "representation.totalSupply",
+      "value": 65913.09200123657,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:bnb-reads"
+      ],
+      "evidenceRefs": [
+        "ev:bnb-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617463913,
+      "observedAt": 1796617465000
+    },
+    {
+      "id": "claim:optimism-supply",
+      "subject": "rep:nvdax:optimism",
+      "property": "representation.totalSupply",
+      "value": 78669.13743833295,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:optimism-reads"
+      ],
+      "evidenceRefs": [
+        "ev:optimism-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617457751,
+      "observedAt": 1796617459000
+    },
+    {
+      "id": "claim:ink-supply",
+      "subject": "rep:nvdax:ink",
+      "property": "representation.totalSupply",
+      "value": 104929.0103857873,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:ink-reads"
+      ],
+      "evidenceRefs": [
+        "ev:ink-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617472436,
+      "observedAt": 1796617499000
+    },
+    {
+      "id": "claim:solana-supply",
+      "subject": "rep:nvdax:solana",
+      "property": "representation.totalSupply",
+      "value": 528925.31938969,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:solana-reads"
+      ],
+      "evidenceRefs": [
+        "ev:solana-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617453764,
+      "observedAt": 1796617467000
+    },
+    {
+      "id": "claim:solana-supply-ui",
+      "subject": "rep:nvdax:solana",
+      "property": "representation.totalSupply.uiAmount",
+      "value": 530416.93879743,
+      "unit": "NVDAX",
+      "state": "CONFLICTING",
+      "sourceRefs": [
+        "ev:solana-reads"
+      ],
+      "evidenceRefs": [
+        "ev:solana-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617453764,
+      "observedAt": 1796617467000
+    },
+    {
+      "id": "claim:ton-supply",
+      "subject": "rep:nvdax:ton",
+      "property": "representation.totalSupply",
+      "value": 108000,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:ton-reads"
+      ],
+      "evidenceRefs": [
+        "ev:ton-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617500214,
+      "observedAt": 1796617507000
+    },
+    {
+      "id": "claim:tron-supply",
+      "subject": "rep:nvdax:tron",
+      "property": "representation.totalSupply",
+      "value": 10027.891420270786,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:tron-reads"
+      ],
+      "evidenceRefs": [
+        "ev:tron-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617529606,
+      "observedAt": 1796617529606
+    },
+    {
+      "id": "claim:hyperevm-supply",
+      "subject": "rep:nvdax:hyperevm",
+      "property": "representation.totalSupply",
+      "value": 104929.0103857873,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:hyperevm-reads"
+      ],
+      "evidenceRefs": [
+        "ev:hyperevm-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617505134,
+      "observedAt": 1796617515000
+    },
+    {
+      "id": "claim:xlayer-supply-second-operator",
+      "subject": "rep:nvdax:xlayer",
+      "property": "representation.totalSupply",
+      "value": 451085.75129627,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:xlayer-second-operator"
+      ],
+      "evidenceRefs": [
+        "ev:xlayer-second-operator"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617528199,
+      "observedAt": 1796617526000
+    },
+    {
+      "id": "claim:monad-supply",
+      "subject": "rep:nvdax:monad",
+      "property": "representation.totalSupply",
+      "value": 81582.09015578715,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:monad-reads"
+      ],
+      "evidenceRefs": [
+        "ev:monad-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796623585000,
+      "observedAt": 1796623585000
+    },
+    {
+      "id": "claim:monad-code",
+      "subject": "rep:nvdax:monad",
+      "property": "representation.codePresent",
+      "value": {
+        "bytes": 2138,
+        "prefix": "0x608060405260043610"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:monad-reads"
+      ],
+      "evidenceRefs": [
+        "ev:monad-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796623585000,
+      "observedAt": 1796623585000
+    },
+    {
+      "id": "claim:mantle-supply",
+      "subject": "rep:nvdax:mantle",
+      "property": "representation.totalSupply",
+      "value": 96878.65328315551,
+      "unit": "NVDAX",
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:mantle-reads"
+      ],
+      "evidenceRefs": [
+        "ev:mantle-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796633120000,
+      "observedAt": 1796633120000
+    },
+    {
+      "id": "claim:mantle-code",
+      "subject": "rep:nvdax:mantle",
+      "property": "representation.codePresent",
+      "value": {
+        "bytes": 2138,
+        "prefix": "0x608060405260043610"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:mantle-reads"
+      ],
+      "evidenceRefs": [
+        "ev:mantle-reads"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796633120000,
+      "observedAt": 1796633120000
+    },
+    {
+      "id": "claim:product-page-blocked",
+      "subject": "obj:nvdax-2026",
+      "property": "issuer.productPage",
+      "value": "BLOCKED geo-restricted",
+      "state": "UNKNOWN",
+      "sourceRefs": [
+        "ev:issuer-product-page"
+      ],
+      "evidenceRefs": [
+        "ev:issuer-product-page"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796616449413,
+      "observedAt": 1796616449413
+    },
+    {
+      "id": "claim:right-redemption",
+      "subject": "obj:nvdax-2026",
+      "property": "rights.redemption",
+      "value": {
+        "type": "REDEMPTION",
+        "settlement": "cash, T+5",
+        "kycAmlRequired": true,
+        "issuerMayRejectAtSoleDiscretion": true
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:prospectus-base",
+        "ev:xstocks-issuance-redemption"
+      ],
+      "evidenceRefs": [
+        "ev:prospectus-base",
+        "ev:xstocks-issuance-redemption"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617498831,
+      "observedAt": 1796617498831
+    },
+    {
+      "id": "claim:obligation-backing",
+      "subject": "obj:nvdax-2026",
+      "property": "obligations.backing",
+      "value": {
+        "type": "BACKING",
+        "ratio": "1:1",
+        "custodians": [
+          "Maerki Baumann & Co. AG",
+          "InCore Bank AG",
+          "Alpaca Securities LLC"
+        ],
+        "segregation": "per-product sub-accounts, no commingling"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:final-terms-nvdax",
+        "ev:product-legal-overview",
+        "ev:prospectus-base",
+        "ev:kraken-faq"
+      ],
+      "evidenceRefs": [
+        "ev:final-terms-nvdax",
+        "ev:product-legal-overview",
+        "ev:prospectus-base",
+        "ev:kraken-faq"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617476266,
+      "observedAt": 1796617476266
+    },
+    {
+      "id": "claim:right-dividend",
+      "subject": "obj:nvdax-2026",
+      "property": "rights.dividend",
+      "value": {
+        "type": "DIVIDEND_REINVESTMENT",
+        "cashDividend": false,
+        "votingRights": false,
+        "titleToShare": false
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:xstocks-dividends",
+        "ev:xstocks-faq"
+      ],
+      "evidenceRefs": [
+        "ev:xstocks-dividends",
+        "ev:xstocks-faq"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617474802,
+      "observedAt": 1796617474802
+    },
+    {
+      "id": "claim:restriction-eligibility",
+      "subject": "obj:nvdax-2026",
+      "property": "restrictions.eligibility",
+      "value": {
+        "available": "eligible non-U.S. clients in 110+ countries",
+        "excluded": [
+          "US",
+          "US persons",
+          "Canada",
+          "UK",
+          "Australia"
+        ]
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:kraken-faq",
+        "ev:product-legal-overview"
+      ],
+      "evidenceRefs": [
+        "ev:kraken-faq",
+        "ev:product-legal-overview"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617465572,
+      "observedAt": 1796617465572
+    },
+    {
+      "id": "claim:right-issuer-call",
+      "subject": "obj:nvdax-2026",
+      "property": "rights.issuerCall",
+      "value": {
+        "type": "ISSUER_CALL",
+        "scope": "whole product, not in part"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:prospectus-base"
+      ],
+      "evidenceRefs": [
+        "ev:prospectus-base"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617498831,
+      "observedAt": 1796617498831
+    },
+    {
+      "id": "claim:issuance-option-2",
+      "subject": "obj:nvdax-2026",
+      "property": "issuance.processOption",
+      "value": {
+        "option": 2,
+        "name": "Delivery upon receipt of payment",
+        "tokenizer": "The Issuer, using technical infrastructure, systems and operational resources made available by the Payward Group",
+        "collateralReceipt": "T+2",
+        "quote": "Issuance process option — Delivery upon receipt of payment"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "evidenceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796619580000,
+      "observedAt": 1796619580000
+    },
+    {
+      "id": "claim:issuance-minimum-subscription",
+      "subject": "obj:nvdax-2026",
+      "property": "issuance.minimumSubscriptionAmount",
+      "value": {
+        "amount": 5000,
+        "currency": "USD",
+        "quote": "The minimum subscription amount is USD 5,000."
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "evidenceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796619580000,
+      "observedAt": 1796619580000
+    },
+    {
+      "id": "claim:issuance-total-volume",
+      "subject": "obj:nvdax-2026",
+      "property": "issuance.totalIssueVolume",
+      "value": {
+        "amount": 500000000,
+        "currency": "USD",
+        "extendableAtIssuerDiscretion": true,
+        "quote": "The total issue volume is up to USD 500,000,000."
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "evidenceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796619580000,
+      "observedAt": 1796619580000
+    },
+    {
+      "id": "claim:issuance-fee-caps",
+      "subject": "obj:nvdax-2026",
+      "property": "issuance.feeCaps",
+      "value": {
+        "managementFee": "up to 0.25% P/A per amount of one outstanding Security, calculated daily at 12:00 UTC",
+        "investorFees": "up to 0.5% of the market price of the Underlying, but at least USD 100",
+        "appliesTo": [
+          "Issue Price",
+          "Redemption Amount"
+        ],
+        "currentlyChargedRate": "NOT ASSERTED — the Final Terms state caps only",
+        "quote": "Management Fee Calculated on a daily basis at 12pm (noon) (Coordinated Universal Time, UTC): up to 0.25% P/A per amount of one outstanding Security"
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "evidenceRefs": [
+        "ev:final-terms-nvdax"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796619580000,
+      "observedAt": 1796619580000
+    },
+    {
+      "id": "claim:issuance-lending-allowed",
+      "subject": "obj:nvdax-2026",
+      "property": "issuance.lendingOfUnderlyings",
+      "value": {
+        "status": "Allowed",
+        "primeBorrower": "Alpaca Securities LLC",
+        "collateral": "cash collateral at the outstanding value of the lent Underlyings, fully collateralized on a daily mark-to-market basis",
+        "quote": "Lending of Underlyings — Allowed."
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:final-terms-nvdax",
+        "ev:prospectus-base"
+      ],
+      "evidenceRefs": [
+        "ev:final-terms-nvdax",
+        "ev:prospectus-base"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796619580000,
+      "observedAt": 1796619580000
+    },
+    {
+      "id": "claim:issuance-first-mint",
+      "subject": "rep:nvdax:ethereum",
+      "property": "issuance.firstMint",
+      "value": {
+        "chain": "Ethereum",
+        "chainId": 1,
+        "transactionHash": "0x50ce227da99be5572b6367b9ba1edca2f286217707caa39fc2d3c06e9be717b8",
+        "block": 23217122,
+        "blockHash": "0x8a84d9f8b6f15c014a3790a6b09191eab7f999f8ade41265d0b4a809608ca4c3",
+        "blockTimestamp": "2025-08-25T09:07:35Z",
+        "from": "0x0000000000000000000000000000000000000000",
+        "to": "0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+        "amount": 10000,
+        "unit": "NVDAX",
+        "amountRaw": "10000000000000000000000",
+        "logIndex": 588,
+        "totalSupplyBefore": 0,
+        "totalSupplyAtBlock": 10000
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:ethereum-first-mint"
+      ],
+      "evidenceRefs": [
+        "ev:ethereum-first-mint"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796622256875,
+      "observedAt": 1796622256875
+    },
+    {
+      "id": "claim:live-reread-v6",
+      "subject": "obj:nvdax-2026",
+      "property": "verification.liveReread",
+      "value": {
+        "check": "live-reread-v6",
+        "result": "MATCHED",
+        "chains": {
+          "xlayer": {
+            "chainId": 196,
+            "block": 77864111,
+            "totalSupplyRaw": "451085751296269995204837",
+            "match": true
+          },
+          "ethereum": {
+            "chainId": 1,
+            "block": 26577229,
+            "totalSupplyRaw": "110303610088635056723149",
+            "match": true
+          }
+        },
+        "scope": "Point-in-time re-read at seal time, two chains only. Not a live feed; replay does not re-read the world."
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:live-reread-v6"
+      ],
+      "evidenceRefs": [
+        "ev:live-reread-v6"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796633145896,
+      "observedAt": 1796633145896
+    },
+    {
+      "id": "claim:attestation-por",
+      "subject": "obj:nvdax-2026",
+      "property": "attestation.proofOfReserves",
+      "value": {
+        "attestor": "The Network Firm",
+        "publisher": "Chainlink Proof of Reserve",
+        "sharesHeld": "902059",
+        "circulatingSupply": "901891.21025356071182",
+        "coverage": 1.000186,
+        "signatureStatus": "UNVERIFIED",
+        "figureTimestamp": "2026-12-07T04:14:37.399Z",
+        "note": "Issuer-reported figure, not verified. API response carries no signature; on-chain PoR feed address not located."
+      },
+      "state": "SOURCED",
+      "sourceRefs": [
+        "ev:por-api-nvdax",
+        "ev:por-announcement"
+      ],
+      "evidenceRefs": [
+        "ev:por-api-nvdax",
+        "ev:por-announcement"
+      ],
+      "attestationRefs": [],
+      "createdAt": 1796617620695,
+      "observedAt": 1796617620695
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev:issuer-api",
+      "type": "API_RESPONSE",
+      "source": "https://api.backed.fi/api/v2/public/assets/NVDAx",
+      "contentHash": "0x073abb8bd8548baa0888fc1b481a7b7a99848a71e9a0f1594e8a3092ba1803aa",
+      "locator": "phase8/evidence/fetch-receipts/issuer-api-nvdax.json",
+      "observedAt": 1796616447690,
+      "fetchedAt": 1796616447690,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 7071,
+        "sha256": "d0f89488a8bb60b0e28d7c431847f3088c7742f542b74d7a2654e7cd816d533d",
+        "spikeKeccakSuperseded": "0xf2fb7449079758378e0a59b7c372834200c4f69db57c81b6d4c56496041b8ca6",
+        "note": "Keccak-256 of the receipt file bytes, computed with viem. The spike's Keccak does not reproduce under viem; see exc:spike-keccak."
+      }
+    },
+    {
+      "id": "ev:issuer-product-page",
+      "type": "DOCUMENT",
+      "source": "https://assets.backed.fi/products/nvidia-xstock",
+      "contentHash": "0x6a91b21fcce39c176c6a2bc659f48bde5665d15c12ec4ec4c1346316e07d349a",
+      "locator": "phase8/evidence/fetch-receipts/issuer-product-page-nvdax.html",
+      "observedAt": 1796616449413,
+      "fetchedAt": 1796616449413,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 10606,
+        "sha256": "1ebdcb30bc9d94d375588887665e9458fd207c6d758d955d56bfa6b630011394",
+        "status": "BLOCKED geo-restricted: body is an Access Restricted page, not product terms",
+        "note": "Evidence of the fetch failure, not of product terms."
+      }
+    },
+    {
+      "id": "ev:xlayer-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://rpc.xlayer.tech",
+      "contentHash": "0xa1b735afee20ad4c079215b6054a8d1f419ba5b0d8ca3a099178fbc423cc254b",
+      "locator": "phase8/evidence/fetch-receipts/xlayer-nvdax-summary.json",
+      "observedAt": 1796616451000,
+      "fetchedAt": 1796616455468,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 196,
+        "block": 77847415,
+        "methods": [
+          "eth_chainId",
+          "eth_getCode",
+          "eth_call"
+        ],
+        "totalSupplyRaw": "451085751296269995204837",
+        "decimals": 18,
+        "codeBytes": 2138,
+        "operator": "single-operator, TAP-16 comparison not done"
+      }
+    },
+    {
+      "id": "ev:ethereum-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://eth-mainnet.g.alchemy.com",
+      "contentHash": "0x0426d19b7ef63e1994d236c4dcb471d8b0ee7956c06dac15ae1b009901d7d296",
+      "locator": "phase8/evidence/fetch-receipts/ethereum-nvdax.json",
+      "observedAt": 1796617295000,
+      "fetchedAt": 1796617304399,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 1,
+        "block": 26575913,
+        "methods": [
+          "eth_blockNumber",
+          "eth_getCode",
+          "eth_call"
+        ],
+        "totalSupplyRaw": "110303610088635056723149",
+        "decimals": 18,
+        "codeBytes": 2138
+      }
+    },
+    {
+      "id": "ev:arbitrum-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://arb-mainnet.g.alchemy.com",
+      "contentHash": "0x12c28656e1eac509f86cbc2aa78ef1b12c7cecccb214769549ff1348500ecf72",
+      "locator": "phase8/evidence/fetch-receipts/evm-arbitrum.json",
+      "observedAt": 1796617450000,
+      "fetchedAt": 1796617449309,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 42161,
+        "block": 530993036,
+        "totalSupplyRaw": "108166081088665885189153",
+        "decimals": 18,
+        "codeBytes": 2138
+      }
+    },
+    {
+      "id": "ev:bnb-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://bnb-mainnet.g.alchemy.com",
+      "contentHash": "0x5524084f032c111ebd0d651e71fdd648cc9736bdae7ed2ee419188cdb5000532",
+      "locator": "phase8/evidence/fetch-receipts/evm-bnb.json",
+      "observedAt": 1796617465000,
+      "fetchedAt": 1796617463913,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 56,
+        "block": 137890345,
+        "totalSupplyRaw": "65913092001236567285409",
+        "decimals": 18,
+        "codeBytes": 2138
+      }
+    },
+    {
+      "id": "ev:optimism-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://opt-mainnet.g.alchemy.com",
+      "contentHash": "0x693dc0ace41459665312823f021826bccc3aee197dd88534ff7e4a23906e53a8",
+      "locator": "phase8/evidence/fetch-receipts/evm-optimism.json",
+      "observedAt": 1796617459000,
+      "fetchedAt": 1796617457751,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 10,
+        "block": 160509341,
+        "totalSupplyRaw": "78669137438332957848748",
+        "decimals": 18,
+        "codeBytes": 2138
+      }
+    },
+    {
+      "id": "ev:ink-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://rpc-gel.inkonchain.com",
+      "contentHash": "0xdc0bf975998b5acd0982df0504eb363821de1f99589733974ac20213425aaa65",
+      "locator": "phase8/evidence/fetch-receipts/evm-ink.json",
+      "observedAt": 1796617499000,
+      "fetchedAt": 1796617472436,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 57073,
+        "block": 63119088,
+        "totalSupplyRaw": "104929010385787306197507",
+        "decimals": 18,
+        "codeBytes": 2138
+      }
+    },
+    {
+      "id": "ev:solana-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://api.mainnet-beta.solana.com",
+      "contentHash": "0x1e3cb861bbaf4f5badff00f50e9bebaef331d98a091200f6735c04e402989b5f",
+      "locator": "phase8/evidence/fetch-receipts/non-evm-solana-nvdax.json",
+      "observedAt": 1796617467000,
+      "fetchedAt": 1796617453764,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "slot": 478450414,
+        "methods": [
+          "getSlot",
+          "getTokenSupply",
+          "getAccountInfo",
+          "getBlockTime"
+        ],
+        "totalSupplyRaw": "52892531938969",
+        "decimals": 8,
+        "uiAmount": 530416.93879743,
+        "tokenProgram": "spl-token-2022",
+        "note": "Raw amount and scaled uiAmount disagree; both recorded, raw amount used. See exc:solana-supply-ambiguous."
+      }
+    },
+    {
+      "id": "ev:ton-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://toncenter.com",
+      "contentHash": "0x52b49995ea9e8247e0487148eb0f82af2c3771564e720996e032319933c769cd",
+      "locator": "phase8/evidence/fetch-receipts/non-evm-ton-nvdax.json",
+      "observedAt": 1796617507000,
+      "fetchedAt": 1796617500214,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "seqno": 110204189,
+        "methods": [
+          "runGetMethod get_jetton_data",
+          "tonapi GET /v2/jettons/{address}"
+        ],
+        "totalSupplyRaw": "10800000000000",
+        "decimals": 8,
+        "decimalsSource": "tonapi metadata, not the contract call",
+        "holdersCountTonapi": 18480,
+        "status": "PARTIAL: one toncenter attempt errored, two calls succeeded"
+      }
+    },
+    {
+      "id": "ev:hyperevm-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://rpc.hyperliquid.xyz/evm",
+      "contentHash": "0x02f4c5dc4edc80e3ed71356d7c708403f7c50e1d0c248443109e2da6ff9f6373",
+      "locator": "phase8/evidence/fetch-receipts/evm-hyperevm.json",
+      "observedAt": 1796617515000,
+      "fetchedAt": 1796617505134,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 999,
+        "block": 53233065,
+        "totalSupplyRaw": "104929010385787306197507",
+        "decimals": 18,
+        "codeBytes": 2138,
+        "note": "totalSupplyRaw is identical to Ink's, to the base unit. Recorded as received; unexplained. See exc:hyperevm-ink-supply-identical."
+      }
+    },
+    {
+      "id": "ev:monad-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://rpc3.monad.xyz",
+      "contentHash": "0x92701e48a2dee63702d6becd371458d722df3208fd5b60dc5f6df10557ae0aac",
+      "locator": "phase8/evidence/fetch-receipts/evm-monad.json",
+      "observedAt": 1796623585000,
+      "fetchedAt": 1796623585000,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 143,
+        "block": 128647173,
+        "blockHash": "0x308937e3104eff01d94e624516a7c69431e92dc36ab6b67e83667306d46022c1",
+        "blockTimestamp": "2026-12-07T06:06:26Z",
+        "methods": [
+          "eth_chainId",
+          "eth_getCode",
+          "eth_call",
+          "eth_getBlockByNumber"
+        ],
+        "totalSupplyRaw": "81582090155787148386637",
+        "decimals": 18,
+        "codeBytes": 2138,
+        "codeSha256": "07152ae5349909a3303847c6a2efa61ffa7837e05669b5be199c6207ed9215fc",
+        "secondOperator": "rpc.monad.xyz agrees at the pinned block on chainId, code, decimals, symbol, totalSupply, name; rpc2.monad.xyz agrees on totalSupply, decimals, symbol, name",
+        "note": "v5: VERIFIED read. The v3 G8 relabel (OTHER / UNKNOWN / REFERENCE_DATA, documenting FAILED attempts) is superseded — the receipt now holds the verified read; the failed-attempts history is preserved in the receipt's attempts[] field."
+      }
+    },
+    {
+      "id": "ev:mantle-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://rpc.mantle.xyz",
+      "contentHash": "0x90b72517d4736ad81750a74099e2ffffa72506bfc5633687d9c6473f14f908a0",
+      "locator": "phase8/evidence/fetch-receipts/evm-mantle.json",
+      "observedAt": 1796633120000,
+      "fetchedAt": 1796633120000,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 5000,
+        "block": 104251404,
+        "blockTimestamp": 1796633120,
+        "methods": [
+          "eth_chainId",
+          "eth_blockNumber",
+          "eth_getBlockByNumber",
+          "eth_getCode",
+          "eth_call"
+        ],
+        "totalSupplyRaw": "96878653283155516978289",
+        "decimals": 18,
+        "codeBytes": 2138,
+        "secondOperator": "mantle-rpc.publicnode.com agrees on totalSupply at the same pinned block",
+        "note": "v6: VERIFIED read. Lane-3 figure re-verified live, not taken on trust: 96,878.65328316 @ 104,244,656 vs 96,878.65328315551 @ 104,251,404 — unchanged to 8dp."
+      }
+    },
+    {
+      "id": "ev:xlayer-second-operator",
+      "type": "ONCHAIN_STATE",
+      "source": "https://xlayerrpc.okx.com",
+      "contentHash": "0x760a58a2bed6ab527b64339fc66f887fc35e4ca940eb4074f310daa273f83931",
+      "locator": "phase8/evidence/fetch-receipts/evm-xlayer-second-operator.json",
+      "observedAt": 1796617526000,
+      "fetchedAt": 1796617528199,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 196,
+        "block": 77848490,
+        "totalSupplyRaw": "451085751296269995204837",
+        "decimals": 18,
+        "note": "Second operator (OKX RPC). Same supply as the first operator at a different block (77847415); supply unchanged between the two blocks."
+      }
+    },
+    {
+      "id": "ev:tron-reads",
+      "type": "ONCHAIN_STATE",
+      "source": "https://api.trongrid.io",
+      "contentHash": "0x25a71b88d05cd497ac2701009e2f6375ca87fb2d2d5151ab54be69fa5ad7195f",
+      "locator": "phase8/evidence/fetch-receipts/non-evm-tron-nvdax.json",
+      "observedAt": 1796617469816,
+      "fetchedAt": 1796617469816,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "status": "VERIFIED after retry: first attempt timed out at 25s (trongrid) / 403 (tronstack); retry at 60s succeeded",
+        "totalSupplyRaw": "10027891420270785537246",
+        "decimals": 18,
+        "note": "constant_result is top-level in the TronGrid response, not under result; the lane corrected its parser by re-reading the preserved raw response. No value invented."
+      }
+    },
+    {
+      "id": "ev:isin-conflict",
+      "type": "DOCUMENT",
+      "source": "PHASES-8-10-SPEC.md §2A",
+      "contentHash": "0x894800aa605b1fb41a99379adab474e8f04d6f8e3625feb41225072a91b96252",
+      "locator": "PHASES-8-10-SPEC.md",
+      "observedAt": 1796615197709,
+      "fetchedAt": 1796615197709,
+      "authority": "REFERENCE_DATA",
+      "freshness": "FRESH",
+      "metadata": {
+        "note": "The superseded ISIN CH1300682775 came from search/aggregators via this spec, not from the issuer. Keccak-256 of the spec file bytes, computed with viem."
+      }
+    },
+    {
+      "id": "ev:prospectus-base",
+      "type": "DOCUMENT",
+      "source": "https://cdn.prod.website-files.com/655f3efc4be468487052e35a/6a748b81c9b1aca19a11c102_Backed_Assets_Base%20Prospectus_20260727.pdf",
+      "contentHash": "0xa38e1c883370f074f9afb1cfe8d267c56166a1669887400a61fdc189c0c7f2f1",
+      "locator": "phase8/evidence/documents/backed-base-prospectus-ORIGINAL.pdf",
+      "observedAt": 1796617498831,
+      "fetchedAt": 1796617498831,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 1662318,
+        "sha256": "c8d2209021111565d097bffee00301e9e34f863cbb5c8e34ed0bd1174b2e85ee",
+        "document": "D1 Base Prospectus, Backed Assets (JE) Ltd, approved by Liechtenstein FMA 8 May 2026, 264 pp.",
+        "note": "Byte-identical to the independent verified copy published by feel.cash (same sha256)."
+      }
+    },
+    {
+      "id": "ev:xstocks-issuance-redemption",
+      "type": "DOCUMENT",
+      "source": "https://docs.xstocks.fi/docs/issuance-and-redemption",
+      "contentHash": "0x9daa9827dc23ad31e4385b11e2302aeb1c233343af860e7dc0f9da551955129c",
+      "locator": "phase8/evidence/documents/xstocks-docs-issuance-and-redemption.html",
+      "observedAt": 1796617473525,
+      "fetchedAt": 1796617473525,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 326662,
+        "sha256": "bae1241a45f515c0d1ef097044780c831ed411f54dfeadc54f8091300de7f8b8",
+        "document": "D4 xStocks Docs — Issuance and Redemption"
+      }
+    },
+    {
+      "id": "ev:xstocks-dividends",
+      "type": "DOCUMENT",
+      "source": "https://docs.xstocks.fi/docs/dividends-and-stock-splits",
+      "contentHash": "0x46e673ccc40d7bf04b7bd3ee11471dca7694cf4191c1f40e59ccc983b9f63d11",
+      "locator": "phase8/evidence/documents/xstocks-docs-dividends-and-stock-splits.html",
+      "observedAt": 1796617474802,
+      "fetchedAt": 1796617474802,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 343933,
+        "sha256": "1285868f27e9626af242a911d2e2d95ce3157d1065808a1c246538e1bd48cb43",
+        "document": "D5 xStocks Docs — Dividends and Stock Splits"
+      }
+    },
+    {
+      "id": "ev:product-legal-overview",
+      "type": "DOCUMENT",
+      "source": "https://docs.xstocks.fi/docs/product-legal-overview",
+      "contentHash": "0x632bd2c28566de6d6b50936ce8e9707453d149b8a74ff3c3ffcd71cec47b1203",
+      "locator": "phase8/evidence/documents/xstocks-docs-product-legal-overview.html",
+      "observedAt": 1796617476266,
+      "fetchedAt": 1796617476266,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 359902,
+        "sha256": "89a6965692ff41a5bfe31af0db7fa89ebcab9d1e7f37030e8d0db4a0724f40df",
+        "document": "D6 xStocks Docs — Product Legal Overview"
+      }
+    },
+    {
+      "id": "ev:xstocks-faq",
+      "type": "DOCUMENT",
+      "source": "https://docs.xstocks.fi/docs/frequently-asked-questions",
+      "contentHash": "0x09e1ef0a709ac1a64688a6e80ac0b672fb561cdb5b13bc83db63aef34c51a2de",
+      "locator": "phase8/evidence/documents/xstocks-docs-frequently-asked-questions.html",
+      "observedAt": 1796617477306,
+      "fetchedAt": 1796617477306,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 327255,
+        "sha256": "c6efb29f098c9c979055063f6941ce3782c72fe4fa665557dcf828a4ffd0c250",
+        "document": "D7 xStocks Docs — Frequently Asked Questions"
+      }
+    },
+    {
+      "id": "ev:kraken-faq",
+      "type": "DOCUMENT",
+      "source": "https://support.kraken.com/articles/xstocks-faq",
+      "contentHash": "0xdcef53707320afa189bff285deac4b1edb8428b8d000a112c5b433db2f1e9a6b",
+      "locator": "phase8/evidence/documents/kraken-xstocks-faq.html",
+      "observedAt": 1796617465572,
+      "fetchedAt": 1796617465572,
+      "authority": "REFERENCE_DATA",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 967565,
+        "sha256": "64d7ea61098d453bbc43a4973872101e452de910209facea9699fe8059a882e5",
+        "document": "D12 Kraken Support — xStocks FAQ (distributor, not the issuer's terms; issuer claims from it are REFERENCE_DATA and cross-checked against D1/D6)"
+      }
+    },
+    {
+      "id": "ev:por-announcement",
+      "type": "DOCUMENT",
+      "source": "https://backed.fi/news-updates/chainlink-proof-of-reserve-is-now-active",
+      "contentHash": "0xf3c6d435001b596c8c724749a9a913380cdfecae21de871e75518e76f01b44b7",
+      "locator": "phase8/evidence/documents/backed-por-announcement.html",
+      "observedAt": 1796617535587,
+      "fetchedAt": 1796617535587,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 61877,
+        "sha256": "acad00c89843ee416e9010bd2e78ff74395a3e8c1ea5c7c91f8ebfbdd6326394",
+        "document": "D9 Backed announcement — Chainlink PoR Is Now Active (The Network Firm attests reserves; Chainlink PoR verifies; figures updated daily or on >10% reserve change)"
+      }
+    },
+    {
+      "id": "ev:por-api-nvdax",
+      "type": "API_RESPONSE",
+      "source": "https://api.xstocks.fi/api/v2/public/proof-of-reserves?page=15",
+      "contentHash": "0x421d3e266b0b3ba73157b4d96d4e55c34c8351a3209c199cbf9ebd0cf8518737",
+      "locator": "phase8/evidence/documents/xstocks-por-nvdax.json",
+      "observedAt": 1796617620695,
+      "fetchedAt": 1796617620695,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 252,
+        "sha256": "80216c2e145c38ca726e7628326dc8ec28a243f9499c6106af24d0b0d2faef9b",
+        "document": "D10 xStocks Proof-of-Reserves API, NVDAx node (page 15 of 16)",
+        "figureTimestamp": "2026-12-07T04:14:37.399Z",
+        "sharesHeld": "902059",
+        "circulatingSupply": "901891.21025356071182",
+        "coverage": 1.000186,
+        "signature": "UNVERIFIED — API response carries no signature; on-chain PoR feed address not located"
+      }
+    },
+    {
+      "id": "ev:final-terms-nvdax",
+      "type": "DOCUMENT",
+      "source": "https://registers.esma.europa.eu/publication/downloadFile?fileId=48760141&checksum=923690de71fdc85af2ad937661061298",
+      "contentHash": "0x14e22e1dac3c80a7e38cea584c5affde9a59bff1034865a86f0ac6ed00bbbfb1",
+      "locator": "phase8/evidence/documents/nvdax-final-terms-esma.pdf",
+      "observedAt": 1796619580000,
+      "fetchedAt": 1796619580000,
+      "authority": "PRIMARY_SOURCE",
+      "freshness": "FRESH",
+      "metadata": {
+        "bytes": 1040804,
+        "sha256": "c929488fdba02102b16fa99cd6457b8b3a779f4726efe53bc08d9dc66301e3e5",
+        "document": "Final Terms for Product Nr. 19 NVIDIA xStock NVDAx (ISIN: CH1436219195), dated 8 May 2026, replacing the Final Terms dated 30 January 2026, 162 pp.",
+        "note": "sha256 prefix c929488fdba0 matches the document hash independently reported by Underticker (29 Sep 2026) for the same Final Terms. Two independent retrievals agree."
+      }
+    },
+    {
+      "id": "ev:ethereum-first-mint",
+      "type": "ONCHAIN_STATE",
+      "source": "https://eth-mainnet.g.alchemy.com",
+      "contentHash": "0x568b23b0b1f71bbda430ba442fc5d951e9fc1d00a14944397eb189e42145c15c",
+      "locator": "phase8/evidence/fetch-receipts/mint-ethereum-first.json",
+      "observedAt": 1796622256875,
+      "fetchedAt": 1796622256875,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "chainId": 1,
+        "block": 23217122,
+        "transactionHash": "0x50ce227da99be5572b6367b9ba1edca2f286217707caa39fc2d3c06e9be717b8",
+        "methods": [
+          "eth_getTransactionByHash",
+          "eth_getTransactionReceipt",
+          "eth_getBlockByNumber",
+          "eth_getLogs",
+          "eth_call",
+          "alchemy_getAssetTransfers"
+        ],
+        "mintTo": "0x5f7a4c11bde4f218f0025ef444c369d838ffa2ad",
+        "amount": 10000,
+        "unit": "NVDAX",
+        "bytes": 32187,
+        "sha256": "097d089d9773910ee45648db9eff6250793b395891f80a2edcb6d447b47d72f5",
+        "note": "First-ever mint: totalSupply 0 at block 23217121, 10,000 NVDAX at block 23217122; indexer returns exactly 2 mints ever for this contract, this the first. X Layer first mint unrecorded (Alchemy EAPIs not enabled on X Layer)."
+      }
+    },
+    {
+      "id": "ev:live-reread-v6",
+      "type": "ONCHAIN_STATE",
+      "source": "https://rpc.xlayer.tech + https://eth-mainnet.g.alchemy.com",
+      "contentHash": "0x44ade4b717d2f64556b8a2838cf32072bde96d3634460a41b8f94a9d22d563e7",
+      "locator": "phase8/evidence/fetch-receipts/live-reread-v6.json",
+      "observedAt": 1796633145896,
+      "fetchedAt": 1796633145896,
+      "authority": "ONCHAIN_STATE",
+      "freshness": "FRESH",
+      "metadata": {
+        "result": "MATCHED",
+        "methods": [
+          "eth_blockNumber",
+          "eth_getBlockByNumber",
+          "eth_call",
+          "eth_getCode"
+        ],
+        "chains": {
+          "xlayer": {
+            "chainId": 196,
+            "block": 77864111,
+            "totalSupplyRaw": "451085751296269995204837",
+            "match": true
+          },
+          "ethereum": {
+            "chainId": 1,
+            "block": 26577229,
+            "totalSupplyRaw": "110303610088635056723149",
+            "match": true
+          }
+        },
+        "note": "Point-in-time re-read at seal time, two chains only. Match judged on raw base-unit integers, not human floats. Does NOT re-read the other 10 chains, does NOT re-fetch documents, does NOT make replay live."
+      }
+    }
+  ],
+  "attestations": [],
+  "exceptions": [
+    {
+      "id": "exc:rights-missing",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_MISSING",
+      "severity": "BLOCKING",
+      "affectedClaims": [
+        "claim:right-redemption",
+        "claim:right-dividend",
+        "claim:right-issuer-call"
+      ],
+      "evidence": [
+        "ev:prospectus-base",
+        "ev:xstocks-dividends"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "RESOLVED"
+    },
+    {
+      "id": "exc:obligations-missing",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_MISSING",
+      "severity": "BLOCKING",
+      "affectedClaims": [
+        "claim:obligation-backing"
+      ],
+      "evidence": [
+        "ev:product-legal-overview",
+        "ev:prospectus-base"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "RESOLVED"
+    },
+    {
+      "id": "exc:attestation-absent",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_MISSING",
+      "severity": "WARNING",
+      "affectedClaims": [],
+      "evidence": [
+        "ev:issuer-api"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "SUPERSEDED"
+    },
+    {
+      "id": "exc:attestation-unverified",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_MISSING",
+      "severity": "WARNING",
+      "affectedClaims": [
+        "claim:attestation-por"
+      ],
+      "evidence": [
+        "ev:por-api-nvdax"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:por-circulating-mismatch",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_CONFLICT",
+      "severity": "WARNING",
+      "affectedClaims": [
+        "claim:attestation-por"
+      ],
+      "evidence": [
+        "ev:por-api-nvdax"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:isin-conflict",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_CONFLICT",
+      "severity": "WARNING",
+      "affectedClaims": [
+        "claim:isin-conflict"
+      ],
+      "evidence": [
+        "ev:issuer-api",
+        "ev:isin-conflict"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:solana-supply-ambiguous",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_CONFLICT",
+      "severity": "WARNING",
+      "affectedClaims": [
+        "claim:solana-supply",
+        "claim:solana-supply-ui"
+      ],
+      "evidence": [
+        "ev:solana-reads"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:chains-unverified",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_MISSING",
+      "severity": "WARNING",
+      "affectedClaims": [],
+      "evidence": [
+        "ev:issuer-api"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "RESOLVED"
+    },
+    {
+      "id": "exc:monad-blocked",
+      "objectId": "obj:nvdax-2026",
+      "type": "SOURCE_FAILURE",
+      "severity": "WARNING",
+      "affectedClaims": [
+        "claim:monad-supply",
+        "claim:monad-code"
+      ],
+      "evidence": [
+        "ev:monad-reads"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "RESOLVED"
+    },
+    {
+      "id": "exc:hyperevm-ink-supply-identical",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_CONFLICT",
+      "severity": "INFO",
+      "affectedClaims": [
+        "claim:hyperevm-supply",
+        "claim:ink-supply"
+      ],
+      "evidence": [
+        "ev:hyperevm-reads",
+        "ev:ink-reads"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:product-page-blocked",
+      "objectId": "obj:nvdax-2026",
+      "type": "SOURCE_FAILURE",
+      "severity": "WARNING",
+      "affectedClaims": [],
+      "evidence": [
+        "ev:issuer-product-page"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:spike-keccak",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_CONFLICT",
+      "severity": "WARNING",
+      "affectedClaims": [],
+      "evidence": [
+        "ev:issuer-api",
+        "ev:xlayer-reads"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "OPEN"
+    },
+    {
+      "id": "exc:single-operator",
+      "objectId": "obj:nvdax-2026",
+      "type": "EVIDENCE_MISSING",
+      "severity": "INFO",
+      "affectedClaims": [
+        "claim:xlayer-supply"
+      ],
+      "evidence": [
+        "ev:xlayer-reads",
+        "ev:xlayer-second-operator"
+      ],
+      "detectedAt": 1796633160000,
+      "status": "RESOLVED"
+    }
+  ],
+  "provenance": {
+    "edges": [
+      {
+        "id": "prov:issuer-api",
+        "from": "ev:issuer-api",
+        "to": "obj:nvdax-2026",
+        "relation": "ISSUER_LISTING"
+      },
+      {
+        "id": "prov:xlayer",
+        "from": "ev:xlayer-reads",
+        "to": "rep:nvdax:xlayer",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:ethereum",
+        "from": "ev:ethereum-reads",
+        "to": "rep:nvdax:ethereum",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:arbitrum",
+        "from": "ev:arbitrum-reads",
+        "to": "rep:nvdax:arbitrum",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:bnb",
+        "from": "ev:bnb-reads",
+        "to": "rep:nvdax:bnb",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:optimism",
+        "from": "ev:optimism-reads",
+        "to": "rep:nvdax:optimism",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:ink",
+        "from": "ev:ink-reads",
+        "to": "rep:nvdax:ink",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:monad",
+        "from": "ev:monad-reads",
+        "to": "rep:nvdax:monad",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:mantle",
+        "from": "ev:mantle-reads",
+        "to": "rep:nvdax:mantle",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:live-reread-v6",
+        "from": "ev:live-reread-v6",
+        "to": "obj:nvdax-2026",
+        "relation": "LIVE_REREAD"
+      },
+      {
+        "id": "prov:solana",
+        "from": "ev:solana-reads",
+        "to": "rep:nvdax:solana",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:ton",
+        "from": "ev:ton-reads",
+        "to": "rep:nvdax:ton",
+        "relation": "ONCHAIN_READ"
+      },
+      {
+        "id": "prov:prospectus-base",
+        "from": "ev:prospectus-base",
+        "to": "obj:nvdax-2026",
+        "relation": "ISSUER_TERMS"
+      },
+      {
+        "id": "prov:por-api",
+        "from": "ev:por-api-nvdax",
+        "to": "obj:nvdax-2026",
+        "relation": "ATTESTATION_FIGURE"
+      }
+    ]
+  },
+  "verification": {
+    "status": "FAIL",
+    "verifierVersion": "noema-verifier-v1",
+    "checks": [
+      {
+        "id": "check:claim:identity:evidence:ev:issuer-api",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:identity",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-api"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuer:evidence:ev:issuer-api",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuer",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-api"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:isin-current:evidence:ev:issuer-api",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:isin-current",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-api"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:isin-conflict:claim-conflict",
+        "type": "EVIDENCE_CONFLICT",
+        "subject": "claim:isin-conflict",
+        "result": "FAIL",
+        "evidence": [
+          "ev:issuer-api",
+          "ev:isin-conflict"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000,
+        "reason": "Claim is in conflicting state"
+      },
+      {
+        "id": "check:claim:isin-conflict:evidence:ev:issuer-api",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:isin-conflict",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-api"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:isin-conflict:evidence:ev:isin-conflict",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:isin-conflict",
+        "result": "PASS",
+        "evidence": [
+          "ev:isin-conflict"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:deployments:evidence:ev:issuer-api",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:deployments",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-api"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuer-operations:evidence:ev:issuer-api",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuer-operations",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-api"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:xlayer-supply:evidence:ev:xlayer-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:xlayer-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:xlayer-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:xlayer-code:evidence:ev:xlayer-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:xlayer-code",
+        "result": "PASS",
+        "evidence": [
+          "ev:xlayer-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:ethereum-supply:evidence:ev:ethereum-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:ethereum-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:ethereum-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:ethereum-code:evidence:ev:ethereum-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:ethereum-code",
+        "result": "PASS",
+        "evidence": [
+          "ev:ethereum-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:arbitrum-supply:evidence:ev:arbitrum-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:arbitrum-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:arbitrum-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:bnb-supply:evidence:ev:bnb-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:bnb-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:bnb-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:optimism-supply:evidence:ev:optimism-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:optimism-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:optimism-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:ink-supply:evidence:ev:ink-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:ink-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:ink-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:solana-supply:evidence:ev:solana-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:solana-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:solana-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:solana-supply-ui:claim-conflict",
+        "type": "EVIDENCE_CONFLICT",
+        "subject": "claim:solana-supply-ui",
+        "result": "FAIL",
+        "evidence": [
+          "ev:solana-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000,
+        "reason": "Claim is in conflicting state"
+      },
+      {
+        "id": "check:claim:solana-supply-ui:evidence:ev:solana-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:solana-supply-ui",
+        "result": "PASS",
+        "evidence": [
+          "ev:solana-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:ton-supply:evidence:ev:ton-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:ton-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:ton-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:tron-supply:evidence:ev:tron-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:tron-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:tron-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:hyperevm-supply:evidence:ev:hyperevm-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:hyperevm-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:hyperevm-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:xlayer-supply-second-operator:evidence:ev:xlayer-second-operator",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:xlayer-supply-second-operator",
+        "result": "PASS",
+        "evidence": [
+          "ev:xlayer-second-operator"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:monad-supply:evidence:ev:monad-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:monad-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:monad-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:monad-code:evidence:ev:monad-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:monad-code",
+        "result": "PASS",
+        "evidence": [
+          "ev:monad-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:mantle-supply:evidence:ev:mantle-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:mantle-supply",
+        "result": "PASS",
+        "evidence": [
+          "ev:mantle-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:mantle-code:evidence:ev:mantle-reads",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:mantle-code",
+        "result": "PASS",
+        "evidence": [
+          "ev:mantle-reads"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:product-page-blocked:evidence:ev:issuer-product-page",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:product-page-blocked",
+        "result": "PASS",
+        "evidence": [
+          "ev:issuer-product-page"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:right-redemption:evidence:ev:prospectus-base",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:right-redemption",
+        "result": "PASS",
+        "evidence": [
+          "ev:prospectus-base"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:right-redemption:evidence:ev:xstocks-issuance-redemption",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:right-redemption",
+        "result": "PASS",
+        "evidence": [
+          "ev:xstocks-issuance-redemption"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:obligation-backing:evidence:ev:final-terms-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:obligation-backing",
+        "result": "PASS",
+        "evidence": [
+          "ev:final-terms-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:obligation-backing:evidence:ev:product-legal-overview",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:obligation-backing",
+        "result": "PASS",
+        "evidence": [
+          "ev:product-legal-overview"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:obligation-backing:evidence:ev:prospectus-base",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:obligation-backing",
+        "result": "PASS",
+        "evidence": [
+          "ev:prospectus-base"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:obligation-backing:evidence:ev:kraken-faq",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:obligation-backing",
+        "result": "PASS",
+        "evidence": [
+          "ev:kraken-faq"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:right-dividend:evidence:ev:xstocks-dividends",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:right-dividend",
+        "result": "PASS",
+        "evidence": [
+          "ev:xstocks-dividends"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:right-dividend:evidence:ev:xstocks-faq",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:right-dividend",
+        "result": "PASS",
+        "evidence": [
+          "ev:xstocks-faq"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:restriction-eligibility:evidence:ev:kraken-faq",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:restriction-eligibility",
+        "result": "PASS",
+        "evidence": [
+          "ev:kraken-faq"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:restriction-eligibility:evidence:ev:product-legal-overview",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:restriction-eligibility",
+        "result": "PASS",
+        "evidence": [
+          "ev:product-legal-overview"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:right-issuer-call:evidence:ev:prospectus-base",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:right-issuer-call",
+        "result": "PASS",
+        "evidence": [
+          "ev:prospectus-base"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-option-2:evidence:ev:final-terms-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-option-2",
+        "result": "PASS",
+        "evidence": [
+          "ev:final-terms-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-minimum-subscription:evidence:ev:final-terms-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-minimum-subscription",
+        "result": "PASS",
+        "evidence": [
+          "ev:final-terms-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-total-volume:evidence:ev:final-terms-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-total-volume",
+        "result": "PASS",
+        "evidence": [
+          "ev:final-terms-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-fee-caps:evidence:ev:final-terms-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-fee-caps",
+        "result": "PASS",
+        "evidence": [
+          "ev:final-terms-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-lending-allowed:evidence:ev:final-terms-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-lending-allowed",
+        "result": "PASS",
+        "evidence": [
+          "ev:final-terms-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-lending-allowed:evidence:ev:prospectus-base",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-lending-allowed",
+        "result": "PASS",
+        "evidence": [
+          "ev:prospectus-base"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:issuance-first-mint:evidence:ev:ethereum-first-mint",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:issuance-first-mint",
+        "result": "PASS",
+        "evidence": [
+          "ev:ethereum-first-mint"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:live-reread-v6:evidence:ev:live-reread-v6",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:live-reread-v6",
+        "result": "PASS",
+        "evidence": [
+          "ev:live-reread-v6"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:attestation-por:evidence:ev:por-api-nvdax",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:attestation-por",
+        "result": "PASS",
+        "evidence": [
+          "ev:por-api-nvdax"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      },
+      {
+        "id": "check:claim:attestation-por:evidence:ev:por-announcement",
+        "type": "EVIDENCE_AVAILABLE",
+        "subject": "claim:attestation-por",
+        "result": "PASS",
+        "evidence": [
+          "ev:por-announcement"
+        ],
+        "ruleVersion": "noema-verifier-v1",
+        "timestamp": 1796633160000
+      }
+    ]
+  },
+  "status": "PARTIALLY_RESOLVED",
+  "createdAt": 1796616447690,
+  "updatedAt": 1796633160000
+}
