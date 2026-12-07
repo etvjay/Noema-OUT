@@ -8,12 +8,13 @@ import {
   SUPERSEDED_V2_CAPSULE_ROOT,
   SUPERSEDED_V3_CAPSULE_ROOT,
   SUPERSEDED_V4_CAPSULE_ROOT,
+  SUPERSEDED_V5_CAPSULE_ROOT,
   verifyNoemaV3Capsule
 } from "./v3.js";
 
-const REAL_CAPSULE_ROOT = "0x4898ebca4289462f915af4ccfbf6e369dbfd08eb7ac9a7f9a5d295f45724dabc";
-const REAL_OBJECT_ROOT = "0x8e69e4d56a96714fe5bd8b7e03f4daaf07b2c6322d3fcc275af2020d5aa2b0a2";
-const REAL_EVIDENCE_ROOT = "0xefb8f1d308104099f493262c14b14aeac9f7b82c78e0e4b09fd75fc12d9ec778";
+const REAL_CAPSULE_ROOT = "0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212";
+const REAL_OBJECT_ROOT = "0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6";
+const REAL_EVIDENCE_ROOT = "0x47163fe06af1640a76ed0e7bfb2a4eb0fc2c866a9961c6b56d6d718e2533b13d";
 
 function realCapsule(): unknown {
   const path = fileURLToPath(new URL("../../../apps/web/src/data/nvdax-capsule.json", import.meta.url));
@@ -48,7 +49,7 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.recomputedEvidenceRoot).toBe(REAL_EVIDENCE_ROOT);
     expect(result.issues).toEqual([]);
     expect(result.capsule?.subject.objectId).toBe("obj:nvdax-2026");
-    expect(result.capsule?.subject.objectVersion).toBe(5);
+    expect(result.capsule?.subject.objectVersion).toBe(6);
     expect(result.checks.length).toBe(23);
     expect(result.checks.every((check) => check.result === "PASS")).toBe(true);
   });
@@ -232,6 +233,52 @@ describe("verifyNoemaV3Capsule", () => {
     expect(checkById(result, "predecessor.chain")).toBe("PASS");
     // The seal itself no longer matches — the predecessor is part of the sealed body.
     expect(result.overall).toBe("FAIL");
+  });
+
+  it("accepts the v5 capsule root as a predecessor (the real capsule's link)", () => {
+    const capsule = mutatedCapsule();
+    capsule["predecessor"] = {
+      capsuleRoot: SUPERSEDED_V5_CAPSULE_ROOT,
+      objectId: "obj:nvdax-2026",
+      note: "Supersedes the v5 capsule."
+    };
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    // The seal itself no longer matches — the predecessor is part of the sealed body.
+    expect(result.overall).toBe("FAIL");
+  });
+
+  it("carries observedAt on every sealed claim (v6: G9 data half)", () => {
+    const capsule = mutatedCapsule();
+    const claims = evidenceOf(capsule)["claims"] as Record<string, unknown>[];
+    expect(claims.length).toBe(38);
+    for (const claim of claims) {
+      expect(typeof claim["observedAt"]).toBe("number");
+      expect(claim["observedAt"] as number).toBeGreaterThan(0);
+    }
+    const liveReread = claims.find((c) => c["id"] === "claim:live-reread-v6");
+    expect(liveReread).toBeDefined();
+    expect((liveReread?.["value"] as Record<string, unknown>)["result"]).toBe("MATCHED");
+    expect(liveReread?.["observedAt"]).toBe(1796633145896);
+  });
+
+  it("carries supply + block on every sealed representation (v6: G6)", () => {
+    const capsule = mutatedCapsule();
+    const representations = evidenceOf(capsule)["representations"] as Record<string, unknown>[];
+    expect(representations.length).toBe(12);
+    const mantle = representations.find((r) => r["id"] === "rep:nvdax:mantle");
+    expect(mantle?.["supply"]).toBe(96878.65328315551);
+    expect(mantle?.["supplyRaw"]).toBe("96878653283155516978289");
+    expect(mantle?.["block"]).toBe(104251404);
+    expect(mantle?.["decimals"]).toBe(18);
+    expect(mantle?.["codeBytes"]).toBe(2138);
+    expect(mantle?.["observedAt"]).toBe(1796633120000);
+    for (const rep of representations) {
+      if (rep["status"] === "ACTIVE") {
+        expect(typeof rep["supply"]).toBe("number");
+        expect(typeof rep["supplyRaw"]).toBe("string");
+      }
+    }
   });
 
   it("fails the evidence view when only the sealed evidence section changes", () => {

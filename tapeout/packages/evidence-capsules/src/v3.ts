@@ -20,6 +20,7 @@ export const NOEMA_V3_STATUS = "PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD";
 export const SUPERSEDED_V2_CAPSULE_ROOT = "0x8bd61a4db9634c6a2a9ed35cd7733b5eab0be198f26233538b3bcfe788a73e95";
 export const SUPERSEDED_V3_CAPSULE_ROOT = "0x9dea74a2d220e99b5a14315880ff894dbdc66e7b9d75bf987721b58453d11d7f";
 export const SUPERSEDED_V4_CAPSULE_ROOT = "0x7ad5870a0b3dfd164b75c8aa955e48682c3e36831c04f75a6ccd67aaa988b49f";
+export const SUPERSEDED_V5_CAPSULE_ROOT = "0x4898ebca4289462f915af4ccfbf6e369dbfd08eb7ac9a7f9a5d295f45724dabc";
 
 const hex32Schema = z.string().regex(/^0x[0-9a-f]{64}$/, "expected 32 bytes of lowercase hex");
 
@@ -48,7 +49,9 @@ const v3EvidenceClaimSchema = z
     value: jsonValueSchema,
     state: z.string().min(1),
     evidenceRefs: z.array(z.string().min(1)),
-    displayStatus: z.string().min(1)
+    displayStatus: z.string().min(1),
+    // G9 data half (v6): every sealed claim carries its observedAt.
+    observedAt: z.number().int().nonnegative()
   })
   .strict();
 
@@ -58,7 +61,15 @@ const v3EvidenceRepresentationSchema = z
     network: z.string().min(1).optional(),
     status: z.string().min(1),
     evidence: z.array(z.string().min(1)),
-    read: z.string().min(1)
+    read: z.string().min(1),
+    // G6 (v6): the representation itself carries its supply + as-of block.
+    // block is the chain-native block/slot/seqno; null where the receipt has none.
+    supply: z.number().nullable(),
+    supplyRaw: z.string().nullable(),
+    block: z.number().int().nullable(),
+    decimals: z.number().int().nullable(),
+    codeBytes: z.number().int().nullable(),
+    observedAt: z.number().int().nonnegative().nullable()
   })
   .strict();
 
@@ -239,6 +250,37 @@ function displayStatus(
   return `${state}_NOT_VERIFIED`;
 }
 
+/** G6: per-representation supply + block, mirroring phase9/src/capsule.ts. */
+function representationRead(
+  object: EconomicObject,
+  representation: EconomicObject["representations"][number]
+): {
+  supply: number | null;
+  supplyRaw: string | null;
+  block: number | null;
+  decimals: number | null;
+  codeBytes: number | null;
+  observedAt: number | null;
+} {
+  const supplyClaim = object.claims.find(
+    (claim) => claim.subject === representation.id && claim.property === "representation.totalSupply"
+  );
+  const row = representation.evidence
+    .map((id) => object.evidence.find((item) => item.id === id))
+    .find((item) => item?.type === "ONCHAIN_STATE");
+  const meta = (row?.metadata ?? {}) as Record<string, unknown>;
+  const num = (value: unknown): number | null => (typeof value === "number" ? value : null);
+  const str = (value: unknown): string | null => (typeof value === "string" ? value : null);
+  return {
+    supply: typeof supplyClaim?.value === "number" ? supplyClaim.value : null,
+    supplyRaw: str(meta["totalSupplyRaw"]),
+    block: num(meta["block"]) ?? num(meta["slot"]) ?? num(meta["seqno"]),
+    decimals: num(meta["decimals"]),
+    codeBytes: num(meta["codeBytes"]),
+    observedAt: row?.observedAt ?? null
+  };
+}
+
 function evidenceView(object: EconomicObject, asOfMs: number): NoemaV3Capsule["evidence"] {
   const byId = new Map(object.evidence.map((item) => [item.id, item] as const));
   return {
@@ -254,20 +296,25 @@ function evidenceView(object: EconomicObject, asOfMs: number): NoemaV3Capsule["e
       authority: item.authority,
       freshness: item.freshness ?? "UNKNOWN"
     })),
+    // G9 data half (v6): every sealed claim carries its observedAt, falling
+    // back to createdAt where the claim has no own observedAt. Mirrors
+    // phase9/src/capsule.ts — the two derivations must stay identical.
     claims: object.claims.map((claim) => ({
       id: claim.id,
       property: claim.property,
       value: claim.value,
       state: claim.state,
       evidenceRefs: [...claim.evidenceRefs],
-      displayStatus: displayStatus(claim.state, claim.evidenceRefs, byId)
+      displayStatus: displayStatus(claim.state, claim.evidenceRefs, byId),
+      observedAt: claim.observedAt ?? claim.createdAt
     })),
     representations: object.representations.map((representation) => ({
       id: representation.id,
       network: representation.network ?? "unknown",
       status: representation.status,
       evidence: [...representation.evidence],
-      read: representation.status === "ACTIVE" ? "VERIFIED_READ" : "UNVERIFIED_READ"
+      read: representation.status === "ACTIVE" ? "VERIFIED_READ" : "UNVERIFIED_READ",
+      ...representationRead(object, representation)
     }))
   };
 }
@@ -373,12 +420,13 @@ function predecessorCheck(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void
   const supersedesKnown =
     capsule.predecessor.capsuleRoot === SUPERSEDED_V2_CAPSULE_ROOT ||
     capsule.predecessor.capsuleRoot === SUPERSEDED_V3_CAPSULE_ROOT ||
-    capsule.predecessor.capsuleRoot === SUPERSEDED_V4_CAPSULE_ROOT;
+    capsule.predecessor.capsuleRoot === SUPERSEDED_V4_CAPSULE_ROOT ||
+    capsule.predecessor.capsuleRoot === SUPERSEDED_V5_CAPSULE_ROOT;
   checks.push({
     id: "predecessor.chain",
     result: firstCapsule || supersedesKnown ? "PASS" : "FAIL",
     detail:
-      "predecessor is honestly null (first capsule) or a superseded capsule root in this chain (v2, v3 or v4) — no other predecessor is accepted"
+      "predecessor is honestly null (first capsule) or a superseded capsule root in this chain (v2, v3, v4 or v5) — no other predecessor is accepted"
   });
 }
 
