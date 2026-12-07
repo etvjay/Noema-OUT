@@ -1,0 +1,506 @@
+// Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).
+// Reader and verifier for evidence-capsule/v3-noema-proposed, the shape Phase 9 seals for obj:nvdax-2026.
+// This is a separate reader path: v3 is not evidence-capsule/v2, so it never passes the v2 schema and the v2
+// schema is never widened to accept it. Verification recomputes the roots with the vendored Noema hashing
+// (RFC 8785 JCS + Keccak-256, noema-hashing-v1), the same rules the Phase 9 replay uses.
+import { evidenceMerkleRoot, hashCanonical, objectRoot } from "@noema/canonicalization";
+import type { EconomicObject } from "@noema/economic-kernel";
+import { z } from "zod";
+import { parseEconomicObjectSnapshot } from "./object-snapshot.js";
+import { formatZodIssues } from "./schema.js";
+
+export const NOEMA_V3_SCHEMA_VERSION = "evidence-capsule/v3-noema-proposed";
+export const NOEMA_V3_CAPSULE_DOMAIN = "phase9:evidence-capsule-v3:v1";
+export const NOEMA_V3_HASHING_VERSION = "noema-hashing-v1";
+export const NOEMA_V3_STATUS = "PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD";
+
+const hex32Schema = z.string().regex(/^0x[0-9a-f]{64}$/, "expected 32 bytes of lowercase hex");
+const jsonValueSchema: z.ZodType<unknown> = z.lazy(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.null(),
+    z.array(jsonValueSchema),
+    z.record(z.string(), jsonValueSchema)
+  ])
+);
+
+const v3EvidenceItemSchema = z
+  .object({
+    id: z.string().min(1),
+    type: z.string().min(1),
+    source: z.string().min(1),
+    contentHash: hex32Schema,
+    locator: z.string().min(1).optional(),
+    observedAt: z.number().int().nonnegative(),
+    fetchedAt: z.number().int().nonnegative(),
+    authority: z.string().min(1),
+    freshness: z.string().min(1)
+  })
+  .strict();
+
+const v3EvidenceClaimSchema = z
+  .object({
+    id: z.string().min(1),
+    property: z.string().min(1),
+    value: jsonValueSchema,
+    state: z.string().min(1),
+    evidenceRefs: z.array(z.string().min(1)),
+    displayStatus: z.string().min(1)
+  })
+  .strict();
+
+const v3EvidenceRepresentationSchema = z
+  .object({
+    id: z.string().min(1),
+    network: z.string().min(1),
+    status: z.string().min(1),
+    evidence: z.array(z.string().min(1)),
+    read: z.string().min(1)
+  })
+  .strict();
+
+const v3ProvenanceSchema = z
+  .object({
+    subject: z.literal("X Layer TapeOut factory implementation"),
+    implementation: z.string().regex(/^0x[0-9a-f]{40}$/, "expected a 20-byte lowercase hex address"),
+    state: z.literal("WAIVED"),
+    verified: z.literal(false),
+    scope: z.literal("factory provenance only"),
+    note: z.string().min(1)
+  })
+  .strict();
+
+const v3FixtureSchema = z
+  .object({
+    fixture: z.literal(false),
+    text: z.string().min(1),
+    supersedes: hex32Schema,
+    replacesWhen: z.null()
+  })
+  .strict();
+
+const v3SubjectSchema = z
+  .object({
+    objectId: z.string().min(1),
+    objectVersion: z.number().int().positive(),
+    classificationPrimary: z.string().min(1),
+    objectStatus: z.string().min(1),
+    objectRoot: hex32Schema,
+    evidenceRoot: hex32Schema,
+    rootMethod: z.string().min(1),
+    object: z.unknown()
+  })
+  .strict();
+
+const v3SnapshotSchema = z
+  .object({
+    snapshotId: z.string().min(1),
+    version: z.number().int().positive(),
+    immutable: z.literal(true),
+    asOfMs: z.number().int().nonnegative(),
+    asOfIso: z.string().min(1)
+  })
+  .strict();
+
+const v3PredecessorSchema = z
+  .object({
+    capsuleRoot: hex32Schema.nullable(),
+    objectId: z.string().min(1).nullable(),
+    note: z.string().min(1)
+  })
+  .strict();
+
+const v3FourDimensionalViewSchema = z
+  .object({
+    identity: z
+      .object({
+        identifiers: z.number().int().nonnegative(),
+        classification: z.string().min(1),
+        issuer: z.string().min(1)
+      })
+      .strict(),
+    representation: z
+      .object({
+        total: z.number().int().nonnegative(),
+        verifiedReads: z.number().int().nonnegative(),
+        notRead: z.number().int().nonnegative()
+      })
+      .strict(),
+    rightsObligations: z
+      .object({
+        rights: z.number().int().nonnegative(),
+        obligations: z.number().int().nonnegative(),
+        restrictions: z.number().int().nonnegative()
+      })
+      .strict(),
+    evidenceTime: z
+      .object({
+        evidenceItems: z.number().int().nonnegative(),
+        claims: z.number().int().nonnegative(),
+        openExceptions: z.number().int().nonnegative(),
+        asOfIso: z.string().min(1)
+      })
+      .strict()
+  })
+  .strict();
+
+const v3EvidenceSchema = z
+  .object({
+    asOfMs: z.number().int().nonnegative(),
+    items: z.array(v3EvidenceItemSchema),
+    claims: z.array(v3EvidenceClaimSchema),
+    representations: z.array(v3EvidenceRepresentationSchema)
+  })
+  .strict();
+
+const v3IntegritySchema = z
+  .object({
+    hashingVersion: z.literal(NOEMA_V3_HASHING_VERSION),
+    capsuleDomain: z.literal(NOEMA_V3_CAPSULE_DOMAIN),
+    sealedScope: z.literal("every top-level field except integrity"),
+    capsuleRoot: hex32Schema
+  })
+  .strict();
+
+export const noemaV3CapsuleSchema = z
+  .object({
+    schemaVersion: z.literal(NOEMA_V3_SCHEMA_VERSION),
+    status: z.literal(NOEMA_V3_STATUS),
+    label: z.string().min(1),
+    provenance: v3ProvenanceSchema,
+    fixture: v3FixtureSchema,
+    subject: v3SubjectSchema,
+    snapshot: v3SnapshotSchema,
+    predecessor: v3PredecessorSchema,
+    evidence: v3EvidenceSchema,
+    fourDimensionalView: v3FourDimensionalViewSchema,
+    integrity: v3IntegritySchema
+  })
+  .strict();
+
+export type NoemaV3Capsule = Omit<z.infer<typeof noemaV3CapsuleSchema>, "subject"> & {
+  subject: Omit<z.infer<typeof v3SubjectSchema>, "object"> & { object: EconomicObject };
+};
+
+export interface NoemaV3Check {
+  id: string;
+  result: "PASS" | "FAIL";
+  detail: string;
+}
+
+export interface NoemaV3Verification {
+  overall: "PASS" | "FAIL";
+  checks: NoemaV3Check[];
+  recomputedObjectRoot: string;
+  recomputedEvidenceRoot: string;
+  recomputedCapsuleRoot: string;
+  issues: string[];
+  capsule: NoemaV3Capsule | null;
+}
+
+export interface NoemaV3VerifyOptions {
+  expectedCapsuleRoot?: string;
+  expectedObjectRoot?: string;
+}
+
+export const NOEMA_V3_NOT_RECHECKED = [
+  "provenance: the WAIVED label is checked, but factory provenance itself is not verified.",
+  "evidence contentHashes: replay checks they are present and well-formed, not that the bytes at the locator still hash to them (that is a live re-fetch).",
+  "onchain reads: replay checks the recorded receipts, not the chain (a live re-read is a separate step)."
+];
+
+function failedVerification(issues: string[]): NoemaV3Verification {
+  return {
+    overall: "FAIL",
+    checks: [{ id: "schema.parse", result: "FAIL", detail: issues.join("; ") }],
+    recomputedObjectRoot: "",
+    recomputedEvidenceRoot: "",
+    recomputedCapsuleRoot: "",
+    issues,
+    capsule: null
+  };
+}
+
+function sealCapsuleBody(body: object): string {
+  return hashCanonical({ domain: NOEMA_V3_CAPSULE_DOMAIN, hashingVersion: NOEMA_V3_HASHING_VERSION, body });
+}
+
+function displayStatus(
+  state: string,
+  refs: readonly string[],
+  byId: ReadonlyMap<string, { freshness?: string }>
+): string {
+  if (state === "INFERRED") return "INFERRED_NOT_VERIFIED";
+  if (refs.some((id) => byId.get(id)?.freshness === "STALE")) return "STALE_NOT_VERIFIED";
+  if (state === "VERIFIED") return "VERIFIED";
+  return `${state}_NOT_VERIFIED`;
+}
+
+function evidenceView(object: EconomicObject, asOfMs: number): NoemaV3Capsule["evidence"] {
+  const byId = new Map(object.evidence.map((item) => [item.id, item] as const));
+  return {
+    asOfMs,
+    items: object.evidence.map((item) => ({
+      id: item.id,
+      type: item.type,
+      source: item.source,
+      contentHash: item.contentHash,
+      locator: item.locator,
+      observedAt: item.observedAt,
+      fetchedAt: item.fetchedAt,
+      authority: item.authority,
+      freshness: item.freshness ?? "UNKNOWN"
+    })),
+    claims: object.claims.map((claim) => ({
+      id: claim.id,
+      property: claim.property,
+      value: claim.value as unknown,
+      state: claim.state,
+      evidenceRefs: [...claim.evidenceRefs],
+      displayStatus: displayStatus(claim.state, claim.evidenceRefs, byId)
+    })),
+    representations: object.representations.map((representation) => ({
+      id: representation.id,
+      network: representation.network ?? "unknown",
+      status: representation.status,
+      evidence: [...representation.evidence],
+      read: representation.status === "ACTIVE" ? "VERIFIED_READ" : "UNVERIFIED_READ"
+    }))
+  };
+}
+
+function sameJson(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function envelopeChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
+  const sections = [
+    "subject",
+    "snapshot",
+    "predecessor",
+    "evidence",
+    "fourDimensionalView",
+    "fixture",
+    "provenance",
+    "integrity"
+  ];
+  const capsuleRecord = capsule as unknown as Record<string, unknown>;
+  checks.push({
+    id: "envelope.schemaVersion",
+    result: capsule.schemaVersion === NOEMA_V3_SCHEMA_VERSION ? "PASS" : "FAIL",
+    detail: `schemaVersion=${capsule.schemaVersion}`
+  });
+  checks.push({
+    id: "envelope.status",
+    result: capsule.status === NOEMA_V3_STATUS ? "PASS" : "FAIL",
+    detail: `status=${capsule.status}`
+  });
+  checks.push({
+    id: "envelope.sections",
+    result: sections.every((section) => typeof capsuleRecord[section] === "object" && capsuleRecord[section] !== null)
+      ? "PASS"
+      : "FAIL",
+    detail: `missing=${sections.filter((section) => typeof capsuleRecord[section] !== "object" || capsuleRecord[section] === null).join(",") || "none"}`
+  });
+  checks.push({
+    id: "fixture.labelled",
+    result: capsule.fixture.fixture === false && capsule.label.includes("REAL") ? "PASS" : "FAIL",
+    detail: "real capsule: fixture.fixture must be false and the label must say REAL"
+  });
+  checks.push({
+    id: "fixture.supersedes",
+    result: /^0x[0-9a-fA-F]{64}$/.test(capsule.fixture.supersedes) ? "PASS" : "FAIL",
+    detail: "real capsule must name the superseded fixture capsule root"
+  });
+  checks.push({
+    id: "provenance.waived",
+    result: capsule.provenance.state === "WAIVED" && capsule.provenance.verified === false ? "PASS" : "FAIL",
+    detail: "factory provenance is WAIVED, not PASS"
+  });
+}
+
+function rootChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): { objectRoot: string; evidenceRoot: string } {
+  const object = capsule.subject.object;
+  let objectRootValue = "";
+  let evidenceRootValue = "";
+  try {
+    objectRootValue = objectRoot(object);
+    evidenceRootValue = evidenceMerkleRoot(object.evidence);
+    checks.push({
+      id: "roots.objectRoot",
+      result: objectRootValue === capsule.subject.objectRoot ? "PASS" : "FAIL",
+      detail: `recomputed=${objectRootValue}`
+    });
+    checks.push({
+      id: "roots.evidenceRoot",
+      result: evidenceRootValue === capsule.subject.evidenceRoot ? "PASS" : "FAIL",
+      detail: `recomputed=${evidenceRootValue}`
+    });
+  } catch (error) {
+    const detail = `recompute threw: ${String(error)}`;
+    checks.push({ id: "roots.objectRoot", result: "FAIL", detail });
+    checks.push({ id: "roots.evidenceRoot", result: "FAIL", detail });
+  }
+  checks.push({
+    id: "subject.objectId",
+    result: capsule.subject.objectId === object.id ? "PASS" : "FAIL",
+    detail: `subject.objectId=${capsule.subject.objectId}`
+  });
+  checks.push({
+    id: "subject.objectVersion",
+    result: capsule.subject.objectVersion === object.version ? "PASS" : "FAIL",
+    detail: `version=${object.version}`
+  });
+  return { objectRoot: objectRootValue, evidenceRoot: evidenceRootValue };
+}
+
+function evidenceViewChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
+  const object = capsule.subject.object;
+  checks.push({
+    id: "evidence.view",
+    result: sameJson(evidenceView(object, capsule.snapshot.asOfMs), capsule.evidence) ? "PASS" : "FAIL",
+    detail: "re-derived evidence section must equal the sealed one field for field"
+  });
+  checks.push({
+    id: "evidence.everyClaimHasEvidence",
+    result: object.claims.every(
+      (claim) =>
+        claim.evidenceRefs.length > 0 &&
+        claim.evidenceRefs.every((id) => object.evidence.some((item) => item.id === id))
+    )
+      ? "PASS"
+      : "FAIL",
+    detail: "every claim must reference at least one evidence item present in the object"
+  });
+  checks.push({
+    id: "evidence.hashesWellFormed",
+    result: object.evidence.every((item) => /^0x[0-9a-fA-F]{64}$/.test(item.contentHash)) ? "PASS" : "FAIL",
+    detail: "every evidence contentHash must be 0x + 64 hex chars"
+  });
+}
+
+function fourDChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
+  const object = capsule.subject.object;
+  const view = capsule.fourDimensionalView;
+  checks.push({
+    id: "fourD.identity",
+    result: view.identity.identifiers === object.identifiers.length ? "PASS" : "FAIL",
+    detail: `identifiers=${object.identifiers.length}`
+  });
+  checks.push({
+    id: "fourD.representation",
+    result:
+      view.representation.total === object.representations.length &&
+      view.representation.verifiedReads === object.representations.filter((r) => r.status === "ACTIVE").length &&
+      view.representation.notRead === object.representations.filter((r) => r.status === "UNKNOWN").length
+        ? "PASS"
+        : "FAIL",
+    detail: `total=${object.representations.length}`
+  });
+  checks.push({
+    id: "fourD.rightsObligations",
+    result:
+      view.rightsObligations.rights === object.rights.length &&
+      view.rightsObligations.obligations === object.obligations.length
+        ? "PASS"
+        : "FAIL",
+    detail: `rights=${object.rights.length} obligations=${object.obligations.length}`
+  });
+  checks.push({
+    id: "fourD.exceptionsOpen",
+    result:
+      view.evidenceTime.openExceptions === object.exceptions.filter((e) => e.status === "OPEN").length
+        ? "PASS"
+        : "FAIL",
+    detail: `open=${object.exceptions.filter((e) => e.status === "OPEN").length}`
+  });
+  checks.push({
+    id: "predecessor.firstCapsule",
+    result: capsule.predecessor.capsuleRoot === null && capsule.predecessor.objectId === null ? "PASS" : "FAIL",
+    detail: "first capsule for this object: predecessor is honestly null"
+  });
+}
+
+function evidenceChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
+  evidenceViewChecks(capsule, checks);
+  fourDChecks(capsule, checks);
+}
+
+function integrityChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[], options: NoemaV3VerifyOptions): string {
+  const { integrity, ...body } = capsule;
+  let recomputed = "";
+  try {
+    recomputed = sealCapsuleBody(body);
+    checks.push({
+      id: "integrity.capsuleRoot",
+      result: recomputed === integrity.capsuleRoot ? "PASS" : "FAIL",
+      detail: `recomputed=${recomputed}`
+    });
+  } catch (error) {
+    checks.push({ id: "integrity.capsuleRoot", result: "FAIL", detail: `recompute threw: ${String(error)}` });
+  }
+  checks.push({
+    id: "integrity.domain",
+    result: integrity.capsuleDomain === NOEMA_V3_CAPSULE_DOMAIN ? "PASS" : "FAIL",
+    detail: `domain=${integrity.capsuleDomain}`
+  });
+  checks.push({
+    id: "integrity.hashingVersion",
+    result: integrity.hashingVersion === NOEMA_V3_HASHING_VERSION ? "PASS" : "FAIL",
+    detail: `hashingVersion=${integrity.hashingVersion}`
+  });
+  checks.push({
+    id: "integrity.sealedScope",
+    result: integrity.sealedScope === "every top-level field except integrity" ? "PASS" : "FAIL",
+    detail: `sealedScope=${integrity.sealedScope}`
+  });
+  if (options.expectedObjectRoot !== undefined) {
+    checks.push({
+      id: "pins.objectRoot",
+      result: capsule.subject.objectRoot === options.expectedObjectRoot ? "PASS" : "FAIL",
+      detail: "pinned objectRoot must match the sealed root"
+    });
+  }
+  if (options.expectedCapsuleRoot !== undefined) {
+    checks.push({
+      id: "pins.capsuleRoot",
+      result: recomputed === options.expectedCapsuleRoot ? "PASS" : "FAIL",
+      detail: "pinned capsuleRoot must match the recomputed root"
+    });
+  }
+  return recomputed;
+}
+
+// Verifies a v3-noema-proposed capsule against its embedded subject object, offline.
+// Recomputes objectRoot, evidenceRoot, and capsuleRoot; re-derives the evidence view and the 4D counts.
+// It does not re-read the chain or the documents: see NOEMA_V3_NOT_RECHECKED.
+export function verifyNoemaV3Capsule(raw: unknown, options: NoemaV3VerifyOptions = {}): NoemaV3Verification {
+  const parsed = noemaV3CapsuleSchema.safeParse(raw);
+  if (!parsed.success) {
+    return failedVerification([formatZodIssues(parsed.error)]);
+  }
+  let object: EconomicObject;
+  try {
+    object = parseEconomicObjectSnapshot(parsed.data.subject.object);
+  } catch (error) {
+    return failedVerification([`subject.object: ${error instanceof Error ? error.message : String(error)}`]);
+  }
+  const capsule: NoemaV3Capsule = { ...parsed.data, subject: { ...parsed.data.subject, object } };
+  const checks: NoemaV3Check[] = [];
+  envelopeChecks(capsule, checks);
+  const roots = rootChecks(capsule, checks);
+  evidenceChecks(capsule, checks);
+  const recomputedCapsuleRoot = integrityChecks(capsule, checks, options);
+  const failed = checks.filter((check) => check.result === "FAIL");
+  return {
+    overall: failed.length === 0 ? "PASS" : "FAIL",
+    checks,
+    recomputedObjectRoot: roots.objectRoot,
+    recomputedEvidenceRoot: roots.evidenceRoot,
+    recomputedCapsuleRoot,
+    issues: failed.map((check) => `${check.id}: ${check.detail}`),
+    capsule
+  };
+}
