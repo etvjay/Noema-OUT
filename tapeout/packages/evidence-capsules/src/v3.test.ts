@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   NOEMA_V3_CAPSULE_DOMAIN,
   NOEMA_V3_HASHING_VERSION,
+  SUPERSEDED_USDY_V1_CAPSULE_ROOT,
   SUPERSEDED_V2_CAPSULE_ROOT,
   SUPERSEDED_V3_CAPSULE_ROOT,
   SUPERSEDED_V4_CAPSULE_ROOT,
@@ -15,9 +16,19 @@ import {
 const REAL_CAPSULE_ROOT = "0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212";
 const REAL_OBJECT_ROOT = "0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6";
 const REAL_EVIDENCE_ROOT = "0x47163fe06af1640a76ed0e7bfb2a4eb0fc2c866a9961c6b56d6d718e2533b13d";
+// Phase 8d USDY v2 (schema re-seal; predecessor is the v1 capsule). The
+// evidence root did not move — the evidence is byte-identical to v1.
+const USDY_V2_CAPSULE_ROOT = "0x20144297bfecf11c5565bad2a12f71c12614295d3399f76c7e6bb9075fcce7f1";
+const USDY_V2_OBJECT_ROOT = "0x2a0be031a3930d07ecf376d6b7e80afea09ffa94fc9ff982c1f7bb1aa42e7f8a";
+const USDY_V2_EVIDENCE_ROOT = "0xf58fe74fd6f9f105922583df14e28b86d6a5d0443116799a5155c4b834eedf38";
 
 function realCapsule(): unknown {
   const path = fileURLToPath(new URL("../../../apps/web/src/data/nvdax-capsule.json", import.meta.url));
+  return JSON.parse(readFileSync(path, "utf8")) as unknown;
+}
+
+function realUsdyCapsule(): unknown {
+  const path = fileURLToPath(new URL("../../../apps/web/src/data/usdy-capsule.json", import.meta.url));
   return JSON.parse(readFileSync(path, "utf8")) as unknown;
 }
 
@@ -52,6 +63,35 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.capsule?.subject.objectVersion).toBe(6);
     expect(result.checks.length).toBe(23);
     expect(result.checks.every((check) => check.result === "PASS")).toBe(true);
+  });
+
+  it("passes the real Phase 8d USDY v2 capsule and accepts its superseded v1 predecessor", () => {
+    const result = verifyNoemaV3Capsule(realUsdyCapsule(), {
+      expectedCapsuleRoot: USDY_V2_CAPSULE_ROOT,
+      expectedObjectRoot: USDY_V2_OBJECT_ROOT
+    });
+    expect(result.overall).toBe("PASS");
+    expect(result.recomputedCapsuleRoot).toBe(USDY_V2_CAPSULE_ROOT);
+    expect(result.recomputedObjectRoot).toBe(USDY_V2_OBJECT_ROOT);
+    expect(result.recomputedEvidenceRoot).toBe(USDY_V2_EVIDENCE_ROOT);
+    expect(result.issues).toEqual([]);
+    expect(result.capsule?.subject.objectId).toBe("obj:usdy-2026");
+    expect(result.capsule?.subject.objectVersion).toBe(2);
+    expect(result.capsule?.predecessor.capsuleRoot).toBe(SUPERSEDED_USDY_V1_CAPSULE_ROOT);
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    expect(result.checks.every((check) => check.result === "PASS")).toBe(true);
+  });
+
+  it("rejects a USDY v2 capsule whose predecessor names an unknown root", () => {
+    const capsule = JSON.parse(JSON.stringify(realUsdyCapsule())) as Record<string, unknown>;
+    capsule["predecessor"] = {
+      capsuleRoot: "0x0000000000000000000000000000000000000000000000000000000000000000",
+      objectId: "obj:usdy-2026",
+      note: "Not a superseded root."
+    };
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "predecessor.chain")).toBe("FAIL");
+    expect(result.overall).toBe("FAIL");
   });
 
   it("reports the sealed roots and the 4D counts from the real capsule", () => {

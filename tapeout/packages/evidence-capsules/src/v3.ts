@@ -16,11 +16,13 @@ export const NOEMA_V3_STATUS = "PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD";
 
 // The v2 capsule this chain supersedes. A predecessor is accepted only when it is honestly null
 // (first capsule) or exactly one of the superseded capsule roots in this chain — the same rule
-// the Phase 9 replay enforces.
+// the Phase 9 replay enforces. The USDY v1 root is the same rule on the USDY chain: the v2
+// schema re-seal (phase8d/PHASE8D.md §v2) supersedes it, nothing else.
 export const SUPERSEDED_V2_CAPSULE_ROOT = "0x8bd61a4db9634c6a2a9ed35cd7733b5eab0be198f26233538b3bcfe788a73e95";
 export const SUPERSEDED_V3_CAPSULE_ROOT = "0x9dea74a2d220e99b5a14315880ff894dbdc66e7b9d75bf987721b58453d11d7f";
 export const SUPERSEDED_V4_CAPSULE_ROOT = "0x7ad5870a0b3dfd164b75c8aa955e48682c3e36831c04f75a6ccd67aaa988b49f";
 export const SUPERSEDED_V5_CAPSULE_ROOT = "0x4898ebca4289462f915af4ccfbf6e369dbfd08eb7ac9a7f9a5d295f45724dabc";
+export const SUPERSEDED_USDY_V1_CAPSULE_ROOT = "0xd23f1f3c8656aeb5ae70db8122ce58d3c168db4559b46f388d1fb4dec4c08a81";
 
 const hex32Schema = z.string().regex(/^0x[0-9a-f]{64}$/, "expected 32 bytes of lowercase hex");
 
@@ -454,12 +456,13 @@ function predecessorCheck(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void
     capsule.predecessor.capsuleRoot === SUPERSEDED_V2_CAPSULE_ROOT ||
     capsule.predecessor.capsuleRoot === SUPERSEDED_V3_CAPSULE_ROOT ||
     capsule.predecessor.capsuleRoot === SUPERSEDED_V4_CAPSULE_ROOT ||
-    capsule.predecessor.capsuleRoot === SUPERSEDED_V5_CAPSULE_ROOT;
+    capsule.predecessor.capsuleRoot === SUPERSEDED_V5_CAPSULE_ROOT ||
+    capsule.predecessor.capsuleRoot === SUPERSEDED_USDY_V1_CAPSULE_ROOT;
   checks.push({
     id: "predecessor.chain",
     result: firstCapsule || supersedesKnown ? "PASS" : "FAIL",
     detail:
-      "predecessor is honestly null (first capsule) or a superseded capsule root in this chain (v2, v3, v4 or v5) — no other predecessor is accepted"
+      "predecessor is honestly null (first capsule) or a superseded capsule root in this chain (v2, v3, v4 or v5, or the USDY v1 capsule superseded by the v2 schema re-seal) — no other predecessor is accepted"
   });
 }
 
