@@ -1,0 +1,25 @@
+{
+  "name": "noema-capsule-replay",
+  "description": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "capsule:build": "tsx cli/build-capsule.ts",
+    "capsule:replay": "tsx cli/replay-capsule.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "viem": "^2.55.13",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "canonicalize": "^2.1.0",
+    "zod": "^4.4.3"
+  }
+}

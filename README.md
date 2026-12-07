@@ -4,7 +4,23 @@ Verifiable economic intelligence. Evidence-Bounded Economic Objects for tokenise
 
 Noema is verifiable economic intelligence. A token is a representation, not the asset. One Economic Object describes one economic thing across four dimensions: identity (what it is), representation (how it is represented), rights and obligations (what attaches to holding it), and evidence plus time (what is known, when, what is stale or revoked). The deliverable is the Economic Object itself, complete and checkable. A mandate, a verdict, or a decision model is one consumer of that information.
 
-This repository is the submission pack for the TapeOut Accelerate event (X Layer, closes 7 December 2026). It holds the phased build (phases 0 to 6), the TapeOut adapter, the vendored Noema packages, and the evidence-capsules package. The live deployment, the agent API, and the workbench are not in this repository; the access link for the event is the deployed workbench.
+This repository is the submission pack for the TapeOut Accelerate event (X Layer, closes 7 December 2026). It holds the object model, the on-chain publish lane, the evidence-capsule and replay engine, the factory-gate manifest, the replay demo, the TapeOut adapter, the vendored Noema packages, and the evidence-capsules package. The live deployment, the agent API, and the workbench are not in this repository; the access link for the event is the deployed workbench.
+
+## Layout
+
+```text
+packages/
+  object-model/      object, mandate, capsule record, circuit evaluation
+  onchain-publish/   processor, verdict circuits, fee resolution
+  capsule-replay/    Evidence Capsule v3, replay engine, canonicalisation
+  gate-manifest/     factory-gate manifest, capsule receipts
+  replay-demo/       pins, replay CLI, economic-object demo
+tapeout/             TapeOut adapter, evidence-capsules, vendored Noema
+docs/                submission, decisions, video plan, audit, frozen items, O2 pins
+verification/
+  demo/              the submission demo (runs replay-demo as its own process)
+  phase9-capsule.json  sealed NVDAX v6 capsule, the O2 pinned capsule
+```
 
 ## Pinned roots (O2 external pins)
 
@@ -28,23 +44,23 @@ hashingVersion: noema-hashing-v1
 
 Predecessor chain (for reference, not pins): v6 capsuleRoot `0x6fd8d855…` supersedes v5 `0x4898ebca…`, v4 `0x7ad5870a…`, v3 `0x9dea74a2…`, v2 `0x8bd61a4d…`.
 
-Verify after cloning, from `phase9/`:
+Verify after cloning, from the repo root, against the sealed capsule in `verification/`:
 
 ```text
-npx tsx cli/replay-capsule.ts phase9-capsule.json 0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6 0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212
+npx tsx packages/capsule-replay/cli/replay-capsule.ts verification/phase9-capsule.json 0xd999e8ca2bb596739626a2f06866eda8cde811233e937994afc859d48daa4ba6 0x6fd8d85590fe3b4d1a9bcabbf5326bca5cac7cd5bdd77fb7b00f9a6701e79212
 ```
 
 Expected: exit 0, `overall=PASS checks=24`. Change one hex digit of the object-root pin and re-run: expected exit 1, `FAIL pins.objectRoot`.
 
 ## Run it
 
-Each package needs its own install. TapeOut code uses pnpm; the phase packages use npm lockfiles. Start at the repo root so pnpm links the workspace packages and the two undeclared imports the demo needs (viem, imported by the vendored noema-core package, and canonicalize, imported by phase3; both are root devDependencies for that reason only).
+Each package needs its own install. TapeOut code uses pnpm; the packages use npm lockfiles. Start at the repo root so pnpm links the workspace packages and the two undeclared imports the demo needs (viem, imported by the vendored noema-core package, and canonicalize, imported by packages/capsule-replay; both are root devDependencies for that reason only).
 
 ```text
 pnpm install
-cd phase6 && npm ci && npm run demo
+cd verification/demo && npm ci && npm run demo
 # expected: exit 0, OVERALL PASS 9 of 9
-cd ../phase5
+cd ../../packages/replay-demo
 npm ci && npm run replay -- --pinned
 # expected: exit 0, OVERALL PASS 26 of 26
 npm run replay -- --tamper=forged --pinned
