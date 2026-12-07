@@ -19,6 +19,7 @@ export const NOEMA_V3_STATUS = "PROPOSED_NOEMA_ARTIFACT_NOT_TAPEOUT_STANDARD";
 // the Phase 9 replay enforces.
 export const SUPERSEDED_V2_CAPSULE_ROOT = "0x8bd61a4db9634c6a2a9ed35cd7733b5eab0be198f26233538b3bcfe788a73e95";
 export const SUPERSEDED_V3_CAPSULE_ROOT = "0x9dea74a2d220e99b5a14315880ff894dbdc66e7b9d75bf987721b58453d11d7f";
+export const SUPERSEDED_V4_CAPSULE_ROOT = "0x7ad5870a0b3dfd164b75c8aa955e48682c3e36831c04f75a6ccd67aaa988b49f";
 
 const hex32Schema = z.string().regex(/^0x[0-9a-f]{64}$/, "expected 32 bytes of lowercase hex");
 
@@ -371,12 +372,13 @@ function predecessorCheck(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void
   const firstCapsule = capsule.predecessor.capsuleRoot === null && capsule.predecessor.objectId === null;
   const supersedesKnown =
     capsule.predecessor.capsuleRoot === SUPERSEDED_V2_CAPSULE_ROOT ||
-    capsule.predecessor.capsuleRoot === SUPERSEDED_V3_CAPSULE_ROOT;
+    capsule.predecessor.capsuleRoot === SUPERSEDED_V3_CAPSULE_ROOT ||
+    capsule.predecessor.capsuleRoot === SUPERSEDED_V4_CAPSULE_ROOT;
   checks.push({
     id: "predecessor.chain",
     result: firstCapsule || supersedesKnown ? "PASS" : "FAIL",
     detail:
-      "predecessor is honestly null (first capsule) or a superseded capsule root in this chain (v2 or v3) — no other predecessor is accepted"
+      "predecessor is honestly null (first capsule) or a superseded capsule root in this chain (v2, v3 or v4) — no other predecessor is accepted"
   });
 }
 

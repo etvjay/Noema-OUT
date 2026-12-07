@@ -7,12 +7,13 @@ import {
   NOEMA_V3_HASHING_VERSION,
   SUPERSEDED_V2_CAPSULE_ROOT,
   SUPERSEDED_V3_CAPSULE_ROOT,
+  SUPERSEDED_V4_CAPSULE_ROOT,
   verifyNoemaV3Capsule
 } from "./v3.js";
 
-const REAL_CAPSULE_ROOT = "0x7ad5870a0b3dfd164b75c8aa955e48682c3e36831c04f75a6ccd67aaa988b49f";
-const REAL_OBJECT_ROOT = "0xfb384aa65057ac170ff43b04d6933c4c1f3a6353e65145b19a37dec3224690a5";
-const REAL_EVIDENCE_ROOT = "0x13cdce5978efd5c88b2ac42398c691918558db980d54ab4ba2f7f1488fc1411a";
+const REAL_CAPSULE_ROOT = "0x4898ebca4289462f915af4ccfbf6e369dbfd08eb7ac9a7f9a5d295f45724dabc";
+const REAL_OBJECT_ROOT = "0x8e69e4d56a96714fe5bd8b7e03f4daaf07b2c6322d3fcc275af2020d5aa2b0a2";
+const REAL_EVIDENCE_ROOT = "0xefb8f1d308104099f493262c14b14aeac9f7b82c78e0e4b09fd75fc12d9ec778";
 
 function realCapsule(): unknown {
   const path = fileURLToPath(new URL("../../../apps/web/src/data/nvdax-capsule.json", import.meta.url));
@@ -47,7 +48,7 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.recomputedEvidenceRoot).toBe(REAL_EVIDENCE_ROOT);
     expect(result.issues).toEqual([]);
     expect(result.capsule?.subject.objectId).toBe("obj:nvdax-2026");
-    expect(result.capsule?.subject.objectVersion).toBe(4);
+    expect(result.capsule?.subject.objectVersion).toBe(5);
     expect(result.checks.length).toBe(23);
     expect(result.checks.every((check) => check.result === "PASS")).toBe(true);
   });
@@ -207,12 +208,25 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.overall).toBe("FAIL");
   });
 
-  it("accepts the v3 capsule root as a predecessor (the real capsule's link)", () => {
+  it("accepts the v3 capsule root as a predecessor (earlier link in the chain)", () => {
     const capsule = mutatedCapsule();
     capsule["predecessor"] = {
       capsuleRoot: SUPERSEDED_V3_CAPSULE_ROOT,
       objectId: "obj:nvdax-2026",
       note: "Supersedes the v3 capsule."
+    };
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "predecessor.chain")).toBe("PASS");
+    // The seal itself no longer matches — the predecessor is part of the sealed body.
+    expect(result.overall).toBe("FAIL");
+  });
+
+  it("accepts the v4 capsule root as a predecessor (the real capsule's link)", () => {
+    const capsule = mutatedCapsule();
+    capsule["predecessor"] = {
+      capsuleRoot: SUPERSEDED_V4_CAPSULE_ROOT,
+      objectId: "obj:nvdax-2026",
+      note: "Supersedes the v4 capsule."
     };
     const result = verifyNoemaV3Capsule(capsule);
     expect(checkById(result, "predecessor.chain")).toBe("PASS");
