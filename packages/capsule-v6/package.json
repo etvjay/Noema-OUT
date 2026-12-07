@@ -1,1 +1,23 @@
-{"dependencies":{"canonicalize":"^2.1.0","zod":"^4.4.3"},"description":"Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).","devDependencies":{"@types/node":"^24.19.4","tsx":"^4.19.2","typescript":"^5.9.3","viem":"^2.55.13"},"name":"noema-capsule-v6-replay","private":true,"scripts":{"replay":"tsx cli/replay-capsule.ts","typecheck":"tsc --noEmit"},"type":"module","version":"0.0.0"}
+{
+  "dependencies": {
+    "canonicalize": "^2.1.0",
+    "zod": "^4.4.3"
+  },
+  "description": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "viem": "^2.55.13",
+    "vitest": "^4.0.18"
+  },
+  "name": "noema-capsule-v6-replay",
+  "private": true,
+  "scripts": {
+    "replay": "tsx cli/replay-capsule.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}
