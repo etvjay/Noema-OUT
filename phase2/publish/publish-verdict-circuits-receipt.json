@@ -1,0 +1,142 @@
+{
+  "chainId": 196,
+  "wallet": "0xD8E03769d8620af7a11f485C48FC076Fc15cbf46",
+  "processor": "0x7d846A3eBEc0139047247aD7ed32e24E4885b74a",
+  "transistors": "0xBE8fa0Be40d50f8Bfb805A127B379999AD5b0eC7",
+  "steps": [
+    {
+      "label": "approve-transistors",
+      "hash": "0xae828f7966cf30b9c1b97cc43295b10561971b8c70085839df8701608e2d5b8d",
+      "block": 77876360,
+      "status": "success"
+    },
+    {
+      "label": "mint-94",
+      "hash": "0xc8db5eab098c83681c31a6db83d1e3b5792e9fb03ed2c0a85185d1b085b1f0e3",
+      "block": 77876362,
+      "status": "success"
+    },
+    {
+      "label": "tapeout-NVDAX",
+      "hash": "0xec592a9b5c1cf9e880ff57feeafa760ebd93febc3141d85789304a284a66395c",
+      "block": 77876365,
+      "status": "success"
+    },
+    {
+      "label": "tapeout-OUSG",
+      "hash": "0x47c8ed8fb4ac15cebaee937a91384854af39a5d27b16019f64f26b2a95526116",
+      "block": 77876369,
+      "status": "success"
+    },
+    {
+      "label": "tapeout-NVDAON",
+      "hash": "0xd1c5e2f0c9bf4328c212f1c7c65cdb4e4d1ac6929ff6a604b9de110ed4de58d6",
+      "block": 77876372,
+      "status": "success"
+    },
+    {
+      "label": "tapeout-USDY",
+      "hash": "0xacfc1e9814fd8a157b3637a60f801eee472a3b349649b1b3d189b4d83d15af88",
+      "block": 77876376,
+      "status": "success"
+    },
+    {
+      "label": "tapeout-XAUT",
+      "hash": "0x20913839847366a0d02ee10e73c7e8576b3e40b015781e73e9d5a9d0a3e93c4a",
+      "block": 77876381,
+      "status": "success"
+    }
+  ],
+  "circuits": {
+    "NVDAX": {
+      "objectId": "obj:nvdax-2026",
+      "circuitId": 2,
+      "tapeoutHash": "0xec592a9b5c1cf9e880ff57feeafa760ebd93febc3141d85789304a284a66395c",
+      "tapeoutBlock": 77876365,
+      "nIn": 15,
+      "gateCount": 28,
+      "transistorsBurned": 28,
+      "evalSealed": "0x00",
+      "evalSealedVerdict": 0,
+      "expectedVerdict": 0,
+      "evalAllOnes": "0x01",
+      "evalAllOnesVerdict": 1
+    },
+    "OUSG": {
+      "objectId": "obj:ousg-2026",
+      "circuitId": 3,
+      "tapeoutHash": "0x47c8ed8fb4ac15cebaee937a91384854af39a5d27b16019f64f26b2a95526116",
+      "tapeoutBlock": 77876369,
+      "nIn": 7,
+      "gateCount": 12,
+      "transistorsBurned": 12,
+      "evalSealed": "0x00",
+      "evalSealedVerdict": 0,
+      "expectedVerdict": 0,
+      "evalAllOnes": "0x01",
+      "evalAllOnesVerdict": 1
+    },
+    "NVDAON": {
+      "objectId": "obj:nvdaon-2026",
+      "circuitId": 4,
+      "tapeoutHash": "0xd1c5e2f0c9bf4328c212f1c7c65cdb4e4d1ac6929ff6a604b9de110ed4de58d6",
+      "tapeoutBlock": 77876372,
+      "nIn": 8,
+      "gateCount": 14,
+      "transistorsBurned": 14,
+      "evalSealed": "0x00",
+      "evalSealedVerdict": 0,
+      "expectedVerdict": 0,
+      "evalAllOnes": "0x01",
+      "evalAllOnesVerdict": 1
+    },
+    "USDY": {
+      "objectId": "obj:usdy-2026",
+      "circuitId": 5,
+      "tapeoutHash": "0xacfc1e9814fd8a157b3637a60f801eee472a3b349649b1b3d189b4d83d15af88",
+      "tapeoutBlock": 77876376,
+      "nIn": 17,
+      "gateCount": 32,
+      "transistorsBurned": 32,
+      "evalSealed": "0x00",
+      "evalSealedVerdict": 0,
+      "expectedVerdict": 0,
+      "evalAllOnes": "0x01",
+      "evalAllOnesVerdict": 1
+    },
+    "XAUT": {
+      "objectId": "obj:xaut-2026",
+      "circuitId": 6,
+      "tapeoutHash": "0x20913839847366a0d02ee10e73c7e8576b3e40b015781e73e9d5a9d0a3e93c4a",
+      "tapeoutBlock": 77876381,
+      "nIn": 5,
+      "gateCount": 8,
+      "transistorsBurned": 8,
+      "evalSealed": "0x01",
+      "evalSealedVerdict": 1,
+      "expectedVerdict": 1,
+      "evalAllOnes": "0x01",
+      "evalAllOnesVerdict": 1
+    }
+  },
+  "precheck": {
+    "block": 77876355,
+    "bemBase": "2820642",
+    "okbBase": "11174804278740214",
+    "transistorsId0": "0",
+    "allowanceBase": "0",
+    "protocolFeeBase": "1000000",
+    "nextId": 1
+  },
+  "mintBalanceId0": "94",
+  "final": {
+    "bemBase": "1820642",
+    "okbBase": "4645975457298773",
+    "transistorsId0": "0",
+    "nextId": 6
+  },
+  "spend": {
+    "bemBase": "1000000",
+    "okbBase": "6528828821441441"
+  }
+}
