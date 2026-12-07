@@ -1,0 +1,20 @@
+{
+  "chainId": 196,
+  "wallet": "0xD8E03769d8620af7a11f485C48FC076Fc15cbf46",
+  "processor": "0x7d846A3eBEc0139047247aD7ed32e24E4885b74a",
+  "transistors": "0xBE8fa0Be40d50f8Bfb805A127B379999AD5b0eC7",
+  "circuitId": 1,
+  "tapeoutHash": "0x1aa85134c3cfced6fce87784c74c9d04fa758ccf45239de016e982e4d1cb976c",
+  "tapeoutBlock": 77871310,
+  "status": "success",
+  "nextIdAfter": 1,
+  "evalTruthTable": {
+    "0x00": "0x00",
+    "0x01": "0x00",
+    "0x02": "0x00",
+    "0x03": "0x01"
+  },
+  "evalVerified": "AND, not XOR \u2014 live eth_call, 2026-12-07",
+  "bemSpentBase": 11000000,
+  "bemRemainingBase": 2820642
+}
