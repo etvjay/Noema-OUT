@@ -211,6 +211,27 @@ describe("verifyNoemaV3Capsule", () => {
     expect(result.overall).toBe("FAIL");
   });
 
+  // A null capsule root is a first capsule only when the predecessor names
+  // its own object (the USDY v1 capsule names obj:usdy-2026) or nothing at
+  // all. Naming a different object is not a first capsule.
+  it.each([
+    ["its own object", "obj:nvdax-2026", "PASS"],
+    ["a different object", "obj:other-2026", "FAIL"]
+  ])("accepts a null capsule root whose predecessor names %s", (label, predecessorObjectId, expected) => {
+    const capsule = mutatedCapsule();
+    capsule["predecessor"] = {
+      capsuleRoot: null,
+      objectId: predecessorObjectId,
+      note: "No predecessor capsule — first capsule for this object."
+    };
+    (capsule["fixture"] as Record<string, unknown>)["supersedes"] = null;
+    const result = verifyNoemaV3Capsule(capsule);
+    expect(checkById(result, "fixture.supersedes")).toBe(expected);
+    expect(checkById(result, "predecessor.chain")).toBe(expected);
+    // The seal itself no longer matches — the predecessor and fixture are part of the sealed body.
+    expect(result.overall).toBe("FAIL");
+  });
+
   it("rejects null supersedes when the predecessor is not null", () => {
     const capsule = mutatedCapsule();
     (capsule["fixture"] as Record<string, unknown>)["supersedes"] = null;

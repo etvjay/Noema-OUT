@@ -326,6 +326,22 @@ function sameJson(a: unknown, b: unknown): boolean {
 }
 
 /**
+ * First capsule for its object: no predecessor capsule exists. The chain is a
+ * chain of capsule roots, so what matters is that predecessor.capsuleRoot is
+ * null — a null root cannot point anywhere. The predecessor may name its own
+ * object (the USDY v1 capsule names obj:usdy-2026) or record null (OUSG,
+ * NVDAON, XAUT). An objectId naming a different object is still not a first
+ * capsule: the predecessor would be pointing at another object's chain.
+ * Amended 2026-12-07 (merge lane, first USDY capsule).
+ */
+function isFirstCapsule(capsule: NoemaV3Capsule): boolean {
+  return (
+    capsule.predecessor.capsuleRoot === null &&
+    (capsule.predecessor.objectId === null || capsule.predecessor.objectId === capsule.subject.objectId)
+  );
+}
+
+/**
  * fixture.supersedes rule (amended 2026-12-07, Phase 8b): a real capsule names
  * the superseded fixture capsule root — or, exactly when it is the first capsule
  * for its object (predecessor honestly null), it honestly records null because
@@ -336,7 +352,7 @@ function supersedesIsHonest(capsule: NoemaV3Capsule): boolean {
   if (capsule.fixture.supersedes !== null) {
     return /^0x[0-9a-fA-F]{64}$/.test(capsule.fixture.supersedes);
   }
-  return capsule.predecessor.capsuleRoot === null && capsule.predecessor.objectId === null;
+  return isFirstCapsule(capsule);
 }
 
 function envelopeChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
@@ -433,7 +449,7 @@ function evidenceViewChecks(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): vo
 }
 
 function predecessorCheck(capsule: NoemaV3Capsule, checks: NoemaV3Check[]): void {
-  const firstCapsule = capsule.predecessor.capsuleRoot === null && capsule.predecessor.objectId === null;
+  const firstCapsule = isFirstCapsule(capsule);
   const supersedesKnown =
     capsule.predecessor.capsuleRoot === SUPERSEDED_V2_CAPSULE_ROOT ||
     capsule.predecessor.capsuleRoot === SUPERSEDED_V3_CAPSULE_ROOT ||
