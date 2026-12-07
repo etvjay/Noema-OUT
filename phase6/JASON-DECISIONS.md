@@ -44,14 +44,17 @@ Draft as written:
 > auditors who need to know what was known, and when; developers who
 > reference assets by identifier. Reach: direct outreach to portfolio and
 > risk leads at teams that hold custodied collateral or bond-like positions.
-> No outreach has been done yet. Reach as built has three channels, all
-> working locally and none yet hosted or public: (a) the workbench — five
+> No outreach has been done yet. Reach as built has three channels: (a) the workbench — five
 > sealed objects at `/objects`, live Evaluate panel, compare view at
-> `/verdicts`; (b) the MCP server — `resolve` / `evidence` / `verify` over
-> stdio, Streamable HTTP transport and REST mirror **designed but not
-> built**; (c) the evaluator — the live verdict circuits. No DeWEB site, no
-> public repo yet; today a user reaches the product by cloning the repo and
-> running it locally. **Price, named first teams, and any validated
+> `/verdicts`, hosted live at `http://64.177.224.185` (TLS mirror
+> `https://noema.64-177-224-185.sslip.io`), deployed 7 Dec 2026 ~20:20 WAT
+> and verified live; (b) the MCP server — `resolve` / `evidence` / `verify` /
+> `object` over stdio, Streamable HTTP transport and REST mirror, deployed
+> live at `http://64.177.224.185/mcp` the same day, with the agent API at
+> `/agent` (`/ask`, `/decide`, live on Nebius DeepSeek since ~20:29 WAT);
+> (c) the evaluator — the live verdict circuits. No DeWEB site, no
+> public repo yet; a user reaches the product at the live link above, or by
+> cloning the repo and running it locally. **Price, named first teams, and any validated
 > willingness to pay remain unfilled — this draft names no team and no
 > price.**
 
@@ -181,11 +184,15 @@ field when pasting.
 
 ## Explicitly NOT decided tonight (do not let these block the filing)
 
-- **Hosted MCP / REST API**: designed only, never approved, never built.
-  Too late to build and deploy before the deadline. The pack now says
-  "designed, not built" honestly. Deferred past the event.
-- **Agent layer** (Gemini ADK proposal): proposal only, unapproved,
-  nothing built. Deferred.
+- **Hosted MCP / REST API**: BUILT AND DEPLOYED 7 Dec 2026 ~20:20 WAT on the
+  existing Vultr VPS (`http://64.177.224.185/mcp`, verified live; record in
+  `phase13-vultr/VULTR-DEPLOY.md`). No longer deferred.
+- **Agent layer**: BUILT AND DEPLOYED the same day — Nebius DeepSeek backend,
+  live eval 13/13 with zero transient faults, decision models + `/decide`
+  live at `/agent`, agent in live mode since ~20:29 WAT (key pasted on the
+  box). The UI wiring to put Ask on the front page is still not built (see
+  `phase10/AGENT-UI-WIRING.md`); that is a post-filing build. No longer
+  deferred as a backend.
 - **Issuer ask** (`phase8/ISSUER-ASK.md`): drafted, unsent, still cites v5
   roots. A reply cannot arrive before the deadline. Sending it is still
   worthwhile for the record, but it closes nothing before filing.
