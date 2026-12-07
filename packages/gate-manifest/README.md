@@ -4,6 +4,8 @@
 
 Phase 4 is read-only. It adds receipts, a manifest, and checks under `packages/gate-manifest/`. It changes nothing in `tapeout/`, `noema-private/`, or `okx-tapeout-docs/`.
 
+> Note: this package verifies the full workspace build. Its manifest and gate suites read inputs that are not in this public repo (the TapeOut QA record, the private hashing spec, third-party doc copies, and the full phase dirs), so they do not pass here. They run in the workspace. The receipt and hashing suites in this package do pass here.
+
 ## Result
 
 | Item | Result |

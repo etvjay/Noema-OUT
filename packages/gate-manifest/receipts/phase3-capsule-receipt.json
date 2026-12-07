@@ -2,7 +2,7 @@
   "schemaVersion": "phase4-capsule-receipt/v1",
   "label": "Proposed Noema artifact, NOT an official TapeOut standard. Factory provenance: WAIVED (not PASS).",
   "capsule": {
-    "path": "phase3/phase3-capsule.json",
+    "path": "packages/capsule-replay/capsule.json",
     "sha256": "a95231a7c3e651db24091d7a2fec7aee13e7cb5527c98dcffb542b5c287a17e3",
     "bytes": 22511,
     "schemaVersion": "evidence-capsule/v3-noema-proposed",
@@ -63,7 +63,7 @@
   },
   "externalPin": {
     "published": false,
-    "statement": "Recorded in-repo only (phase5/src/pins.ts), not yet published outside the repository (Phase 4 item 46). Internal checks cannot detect a consistent rewrite of the capsule, its roots, and this receipt together. A second party detects it only by comparing the commitment values with values pinned outside this repository.",
+    "statement": "Recorded in-repo only (packages/replay-demo/src/pins.ts), not yet published outside the repository (Phase 4 item 46). Internal checks cannot detect a consistent rewrite of the capsule, its roots, and this receipt together. A second party detects it only by comparing the commitment values with values pinned outside this repository.",
     "verifyWith": "npm run receipt:verify -- --expect-object-root=<objectRoot> --expect-capsule-root=<capsuleRoot> --expect-commitment=<commitmentDigest>"
   }
 }

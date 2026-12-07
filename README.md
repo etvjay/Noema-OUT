@@ -69,6 +69,10 @@ npm run replay -- --tamper=forged --pinned
 # expected: exit 1, OVERALL FAIL 24 of 26 (pin:object-root, pin:capsule-root)
 ```
 
+## What does not run in this repo
+
+The gate-manifest suite (`packages/gate-manifest`, `npm test`) verifies the full workspace build. It reads inputs that are not in this public repo (the TapeOut QA record, the private hashing spec, third-party doc copies, and the full phase dirs), and its manifest indexes the whole workspace. Its manifest and gate suites do not pass here, and that is expected: they run in the workspace, not in this repo. The receipt and hashing suites in that package do pass here. The checks that run here are the demo, the replays, the O2 replay, and the other packages' suites.
+
 ## Licence
 
 Apache-2.0. See `LICENSE`. Upstream Noema is Apache-2.0 (commit `649971f4`); the vendored copy in `tapeout/vendor/noema` is published under that licence.
